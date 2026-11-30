@@ -230,13 +230,17 @@ export function WarrantyPageV2() {
               )}
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={routes.usedCars} className="btn-compact w-auto self-start bg-white text-[#002852] hover:bg-[#E7F1F8]">
+              <Button
+                href={routes.usedCars}
+                variant="secondary"
+                className="w-auto self-start bg-white! text-[#002852]! hover:bg-[#E7F1F8]!"
+              >
                 Browse covered cars
               </Button>
               <Button
                 href={routes.warrantyClaims}
                 variant="secondary"
-                className="btn-compact w-auto self-start border border-white/35 bg-transparent text-white hover:bg-white/10"
+                className="w-auto self-start border-white/50! bg-transparent! text-white! hover:bg-white/10! hover:text-white!"
               >
                 Make a claim
               </Button>

@@ -51,47 +51,64 @@ function BrandLogo({
 }
 
 /**
- * Each file includes different padding. These frames crop to the artwork
- * and give every mark the same 4rem height.
+ * Artwork bounds inside each file, in the file's own pixels.
+ * Marks share a 4rem height, except Audi: the rings are much wider than
+ * they are tall, so that height makes the logo dominate the card.
+ * Mercedes uses the star only — the card already prints the name.
  */
-const CARD_LOGO_FRAME: Record<string, { box: string; img: string }> = {
+const CARD_LOGO_HEIGHT = 4;
+
+const CARD_LOGO_ART: Record<
+  string,
+  {
+    image: { w: number; h: number };
+    art: { x: number; y: number; w: number; h: number };
+    height?: number;
+  }
+> = {
   Audi: {
-    box: "relative block h-16 w-24 overflow-hidden",
-    img: "absolute top-1/2 left-0 h-24 w-24 max-w-none -translate-y-1/2",
+    image: { w: 24, h: 24 },
+    art: { x: 0, y: 7.848, w: 24, h: 8.304 },
+    height: 2.15,
   },
   "Mercedes-Benz": {
-    box: "relative block h-16 w-16 overflow-hidden",
-    img: "absolute max-w-none",
+    image: { w: 312, h: 190 },
+    art: { x: 102, y: 12, w: 108, h: 107 },
   },
   Porsche: {
-    box: "relative block h-16 w-[3.125rem] overflow-hidden",
-    img: "absolute max-w-none",
+    image: { w: 280, h: 280 },
+    art: { x: 39, y: 10, w: 203, h: 261 },
   },
-};
-
-const CARD_LOGO_CROP: Record<string, { width: number; height: number; left: number; top: number }> = {
-  "Mercedes-Benz": { width: 186.5, height: 113.6, left: -61, top: -7.2 },
-  Porsche: { width: 68.7, height: 68.7, left: -9.6, top: -2.5 },
 };
 
 function CardBrandLogo({ src, name }: { src: string; name: string }) {
-  const frame = CARD_LOGO_FRAME[name] ?? {
-    box: "relative block h-16 w-16",
-    img: "h-16 w-16 object-contain",
-  };
-  const crop = CARD_LOGO_CROP[name];
+  const spec = CARD_LOGO_ART[name];
+  const crop = spec
+    ? {
+        x: spec.art.x / spec.image.w,
+        y: spec.art.y / spec.image.h,
+        w: spec.art.w / spec.image.w,
+        h: spec.art.h / spec.image.h,
+        aspect: spec.art.w / spec.art.h,
+        height: spec.height ?? CARD_LOGO_HEIGHT,
+      }
+    : { x: 0, y: 0, w: 1, h: 1, aspect: 1, height: CARD_LOGO_HEIGHT };
+  const xPos = crop.w >= 0.999 ? 0 : (crop.x / (1 - crop.w)) * 100;
+  const yPos = crop.h >= 0.999 ? 0 : (crop.y / (1 - crop.h)) * 100;
 
   return (
-    <span className={frame.box}>
-      {/* Brand files are static public assets, some cropped by hand to a shared height. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        className={frame.img}
-        style={crop ? { width: crop.width, height: crop.height, left: crop.left, top: crop.top } : undefined}
-      />
-    </span>
+    <span
+      aria-hidden
+      className="block max-w-full bg-no-repeat"
+      style={{
+        width: "100%",
+        maxWidth: `${crop.aspect * crop.height}rem`,
+        aspectRatio: String(crop.aspect),
+        backgroundImage: `url("${src}")`,
+        backgroundSize: `${100 / crop.w}% ${100 / crop.h}%`,
+        backgroundPosition: `${xPos}% ${yPos}%`,
+      }}
+    />
   );
 }
 

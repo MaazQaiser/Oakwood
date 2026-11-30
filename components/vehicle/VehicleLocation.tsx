@@ -7,7 +7,13 @@ import { getLocationUrl, supportRoutes } from "@/config/routes";
 import { toTelHref } from "@/lib/format/phone";
 import type { VehicleDetail } from "@/types/vehicle-detail";
 
-export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
+export function VehicleLocation({
+  vehicle,
+  bleed = false,
+}: {
+  vehicle: VehicleDetail;
+  bleed?: boolean;
+}) {
   const location = getStockLocation(vehicle.locationSlug);
   const profile = getShowroomProfile(vehicle.locationSlug);
   const name = location?.name ?? vehicle.locationName;
@@ -34,9 +40,13 @@ export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
   return (
     <section
       aria-labelledby="vehicle-location-heading"
-      className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 bg-[#002852] px-[var(--oak-page-x)] py-10 text-white md:py-12"
+      className={
+        bleed
+          ? "vdp-listing__banner relative left-1/2 w-screen max-w-none -translate-x-1/2 bg-[#002852] p-0 text-white"
+          : "w-full bg-[#002852] p-0 text-white"
+      }
     >
-      <div className="mx-auto w-full max-w-[var(--oak-width-wide)]">
+      <div className="mx-auto w-full max-w-[var(--oak-width-wide)] px-[var(--oak-page-x)] py-10 md:py-12">
         <h2 id="vehicle-location-heading" className="text-h3 text-white">
           {vehicle.availability === "available"
             ? `Available at Oakwood ${name}`
