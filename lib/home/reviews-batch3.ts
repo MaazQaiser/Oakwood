@@ -69,8 +69,13 @@ export const HOME_BATCH3_REVIEWS: HomepageReview[] = [
   },
 ];
 
-/** Family images first, then the rest of Eve’s WeTransfer set. */
+/** Showroom night shot first, so it is visible before the carousel advances. */
 export const HOME_HANDOVER_PHOTOS: HandoverPhoto[] = [
+  {
+    id: "ready-01",
+    src: "/images/handover/handover-11-ready.jpg",
+    alt: "A Mercedes ready for collection outside Oakwood Motor Company at night",
+  },
   {
     id: "family-01",
     src: "/images/handover/handover-01-family.jpg",
@@ -124,11 +129,6 @@ export const HOME_HANDOVER_PHOTOS: HandoverPhoto[] = [
     id: "customer-02",
     src: "/images/handover/handover-10-customer.jpg",
     alt: "Customer with their Mercedes outside Oakwood Motor Company",
-  },
-  {
-    id: "ready-01",
-    src: "/images/handover/handover-11-ready.jpg",
-    alt: "A car ready for handover outside Oakwood Motor Company",
   },
 ];
 

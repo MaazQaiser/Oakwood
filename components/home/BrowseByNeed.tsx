@@ -3,7 +3,6 @@ import { Container, Section } from "@/components/layout/Container";
 import { Card } from "@/components/cards/Card";
 import { OakwoodPhotoSlot } from "@/components/media/OakwoodPhotoSlot";
 import { SectionIntro } from "@/components/home/SectionIntro";
-import { homeNeedCardStats } from "@/lib/home/inventory";
 import { needPhotography } from "@/lib/home/photography";
 import { needCategories } from "@/lib/mock/home";
 
@@ -16,8 +15,6 @@ export function CategoryCard({
   title: string;
   href: string;
 }) {
-  const stats = homeNeedCardStats(id);
-
   return (
     <Link href={href} className="block h-full no-underline">
       <Card
@@ -36,12 +33,6 @@ export function CategoryCard({
         <h3 className="mt-3 text-base font-bold leading-tight text-ink sm:text-lg">
           {title}
         </h3>
-        {stats.seats ? (
-          <p className="mt-1 text-sm text-muted">{stats.seats}</p>
-        ) : null}
-        <p className="mt-2 text-sm font-semibold text-[#0097DB] underline underline-offset-2">
-          {stats.shopLabel}
-        </p>
       </Card>
     </Link>
   );
