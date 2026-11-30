@@ -1,22 +1,36 @@
 import Link from "next/link";
 import { Card } from "@/components/cards/Card";
-import { Container, Grid, Section } from "@/components/layout/Container";
+import { Container, Section } from "@/components/layout/Container";
+import { cn } from "@/lib/cn";
 import type { SupportPathway } from "@/types/support";
 
 export function SupportHub({
   title,
   pathways,
+  band = false,
 }: {
   title: string;
   pathways: SupportPathway[];
+  band?: boolean;
 }) {
   return (
-    <Section>
+    <Section className={band ? "bg-[#ECF3F8]" : undefined}>
       <Container>
         <h2 className="text-h2">{title}</h2>
-        <Grid columns="cards" className="mt-6">
+        <div
+          className={cn(
+            "mt-6 grid gap-4",
+            band
+              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+              : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3",
+          )}
+        >
           {pathways.map((pathway) => (
-            <Card as="article" key={pathway.href} className="h-full">
+            <Card
+              as="article"
+              key={pathway.href}
+              className={cn(band && "border-0 bg-white shadow-sm")}
+            >
               <h3 className="text-h4">
                 <Link
                   href={pathway.href}
@@ -28,7 +42,7 @@ export function SupportHub({
               <p className="mt-2 text-body-sm text-muted">{pathway.body}</p>
             </Card>
           ))}
-        </Grid>
+        </div>
       </Container>
     </Section>
   );

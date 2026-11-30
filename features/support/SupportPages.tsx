@@ -33,7 +33,6 @@ import {
   CONTACT_SECTION_TITLE,
   FAQ_H1,
   FAQ_INTRO,
-  SUPPORT_HUB_EYEBROW,
   SUPPORT_HUB_H1,
   SUPPORT_HUB_INTRO,
 } from "@/lib/support/copy";
@@ -111,21 +110,21 @@ export function SupportContactPage({
     : undefined;
 
   return (
-    <PageShell
-      breadcrumbs={createBreadcrumbs([
-        { label: "Home", href: routes.home },
-        { label: "Contact", href: routes.contact },
-      ])}
-    >
+    <>
       <SupportViewTracker page="contact" />
       <PageBanner
+        tone="dark"
         title={SUPPORT_HUB_H1}
         description={SUPPORT_HUB_INTRO}
       />
-      <SupportHub title="Choose a topic" pathways={supportPathways} />
       <div id="contact">
         <ContactOptions telephone={telephone} directionsHref={directionsHref} />
       </div>
+      <SupportHub
+        title="Looking for something else? Choose a topic"
+        pathways={supportPathways}
+        band
+      />
       <Section>
         <Container>
           <h2 className="text-h2">Locations</h2>
@@ -173,7 +172,7 @@ export function SupportContactPage({
         label={CONTACT_SECTION_TITLE}
         telephone={telephone}
       />
-    </PageShell>
+    </>
   );
 }
 

@@ -35,6 +35,7 @@ export function PageBanner({
   children,
   width = "wide",
   hideTitle = false,
+  tone = "light",
 }: {
   title: string;
   description?: ReactNode;
@@ -45,6 +46,7 @@ export function PageBanner({
   children?: ReactNode;
   width?: keyof typeof widthClass;
   hideTitle?: boolean;
+  tone?: "light" | "dark";
 }) {
   const scoped = useContext(PageBannerCrumbs);
   const crumbs = breadcrumbs ?? scoped;
@@ -52,7 +54,10 @@ export function PageBanner({
   return (
     <section
       className={cn(
-        "relative -mt-[calc(var(--oak-header-height)-0.75rem)] overflow-hidden bg-[#ECF3F8]",
+        "relative -mt-[calc(var(--oak-header-height)-0.75rem)] overflow-hidden",
+        tone === "dark"
+          ? "bg-[linear-gradient(145deg,#001c3d_0%,#002852_46%,#0a4d86_100%)]"
+          : "bg-[#ECF3F8]",
         "px-[var(--oak-page-x)] pt-[calc(var(--oak-header-height)+2.5rem)]",
         "lg:-mt-[calc(var(--oak-header-height)-1rem)] lg:px-0",
         hideTitle ? "pb-8 lg:pb-10" : "pb-14 lg:min-h-[18rem] lg:pb-20",
@@ -70,7 +75,8 @@ export function PageBanner({
         ) : (
           <h1
             className={cn(
-              "max-w-3xl text-[2.15rem] font-medium leading-[1.15em] tracking-[-0.03em] text-ink sm:text-[2.75rem]",
+              "max-w-3xl text-[2.15rem] font-medium leading-[1.15em] tracking-[-0.03em] sm:text-[2.75rem]",
+              tone === "dark" ? "text-white" : "text-ink",
               crumbs?.length ? "mt-6" : "mt-0",
             )}
           >
@@ -78,7 +84,12 @@ export function PageBanner({
           </h1>
         )}
         {description ? (
-          <div className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-[#8b95a3]">
+          <div
+            className={cn(
+              "mt-5 max-w-xl text-[0.95rem] leading-relaxed",
+              tone === "dark" ? "text-white/80" : "text-[#8b95a3]",
+            )}
+          >
             {description}
           </div>
         ) : null}
