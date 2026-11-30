@@ -1,31 +1,18 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { HomeFinanceStrip } from "@/components/home/HomeFinanceStrip";
 import { HomeHeroOffers } from "@/components/home/HomeHeroOffers";
 import { HomeProofStrip } from "@/components/home/HomeProofStrip";
-import {
-  HomeQuickSearch,
-  HomeSearchBar,
-  type QuickFilters,
-} from "@/components/home/HomeSearchBar";
+import { HomeQuickSearch, HomeSearchBar } from "@/components/home/HomeSearchBar";
 import { cn } from "@/lib/cn";
 import { HOME_HERO_DESCRIPTION, HOME_HERO_HEADING } from "@/lib/home/copy";
 
 export function HomeHero() {
-  const [quick, setQuick] = useState<QuickFilters>({
-    bodyStyle: "",
-    fuel: "",
-    transmission: "",
-  });
-
   return (
     <>
-      <CurrentHero quick={quick} />
+      <CurrentHero />
       <Container className="flex flex-col gap-5 pb-8 pt-6 sm:gap-6 lg:gap-8 lg:pb-10 lg:pt-8">
-        <HomeQuickSearch value={quick} onChange={setQuick} />
+        <HomeQuickSearch />
         <HomeHeroOffers />
         <HomeProofStrip />
         {/* One finance claims line + eligibility CTA; footer CTA is the second. */}
@@ -36,7 +23,7 @@ export function HomeHero() {
   );
 }
 
-function CurrentHero({ quick }: { quick: QuickFilters }) {
+function CurrentHero() {
   return (
     <section
       className={cn(
@@ -91,7 +78,7 @@ function CurrentHero({ quick }: { quick: QuickFilters }) {
 
           {/* Mobile Spacing mock: title → search → copy. Desktop photo is absolute. */}
           <div className="relative mt-6 w-full md:mt-5 lg:mt-6">
-            <HomeSearchBar className="relative z-20" compact quick={quick} />
+            <HomeSearchBar className="relative z-20" compact />
           </div>
 
           <p className="mt-5 max-w-[22rem] text-[0.95rem] leading-relaxed text-muted md:hidden">

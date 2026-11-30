@@ -2,6 +2,27 @@ export const VE_CARD_HEADING = "Not sure what your car is worth?";
 
 export const VE_CARD_SUPPORT = "Get a free valuation for your part exchange.";
 
+export const VE_VDP_HEADING = "What's your car worth?";
+
+export const VE_VDP_SUPPORT =
+  "Value your current car. You can use that estimate towards the deposit on this one.";
+
+export const VE_VDP_REG_LABEL = "Vehicle registration";
+
+export const VE_VDP_MILES_LABEL = "Current mileage";
+
+export const VE_VDP_REG_PLACEHOLDER = "e.g. AB66 PEP";
+
+export const VE_VDP_MILES_PLACEHOLDER = "e.g. 42,000";
+
+export const VE_START_HEADING = "Value my car";
+
+export const VE_START_BODY =
+  "Your registration and mileage are ready for the next step. The valuation questions have not started, and no price has been calculated.";
+
+export const VE_START_MISSING =
+  "Enter a registration and mileage on a vehicle page to start a valuation.";
+
 export const VE_CARD_REASSURANCE =
   "You do not need to give your name or email to see an indicative valuation.";
 

@@ -78,6 +78,8 @@ export const routes = {
   sellMyCar: "/sell-my-car",
   partExchange: "/partex.php",
   valuation: "/valuation",
+  /** VDP entry hands registration and mileage here. Later prompts own the questions. */
+  valuationStart: "/valuation/start",
   valuationResult: "/valuation/result",
 
   aftersales: "/aftersales",
@@ -479,6 +481,20 @@ export function getBlogTopicUrl(topic?: string): string {
 
 export function getValuationUrl(result = false): string {
   return result ? routes.valuationResult : routes.valuation;
+}
+
+/** Prepared registration and mileage for the next valuation step. No price is calculated. */
+export function getVdpValuationStartUrl(input: {
+  registration: string;
+  mileage: number;
+  stockId: string;
+}): string {
+  const params = new URLSearchParams({
+    registration: input.registration,
+    mileage: String(input.mileage),
+    stock: input.stockId,
+  });
+  return `${routes.valuationStart}?${params.toString()}`;
 }
 
 export type AftersalesBookingType = "service" | "mot" | "diagnostic";

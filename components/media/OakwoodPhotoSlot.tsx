@@ -8,12 +8,14 @@ export function OakwoodPhotoSlot({
   className,
   fill = false,
   caption = "end",
+  fit = "cover",
 }: {
   slot: OakwoodImageSlot;
   sizes?: string;
   className?: string;
   fill?: boolean;
   caption?: "start" | "end";
+  fit?: "cover" | "contain";
 }) {
   const captionAlign =
     caption === "start" ? "justify-start" : "justify-end";
@@ -26,7 +28,7 @@ export function OakwoodPhotoSlot({
           alt={slot.alt ?? slot.intended}
           fill
           sizes={sizes}
-          className="object-cover"
+          className={fit === "contain" ? "object-contain" : "object-cover"}
         />
       </div>
     );

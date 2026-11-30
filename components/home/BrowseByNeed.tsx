@@ -1,46 +1,47 @@
 import Link from "next/link";
-import { Container, Grid, Section } from "@/components/layout/Container";
+import { Container, Section } from "@/components/layout/Container";
 import { Card } from "@/components/cards/Card";
 import { OakwoodPhotoSlot } from "@/components/media/OakwoodPhotoSlot";
-import { IconArrow } from "@/components/ui/icons";
 import { SectionIntro } from "@/components/home/SectionIntro";
+import { homeNeedCardStats } from "@/lib/home/inventory";
 import { needPhotography } from "@/lib/home/photography";
 import { needCategories } from "@/lib/mock/home";
-
-function CategoryTitle({ title }: { title: string }) {
-  return (
-    <h3 className="flex items-center gap-1 whitespace-nowrap text-h5 leading-none text-navy">
-      {title}
-      <IconArrow className="shrink-0 text-primary" />
-    </h3>
-  );
-}
 
 export function CategoryCard({
   id,
   title,
-  description,
   href,
 }: {
   id: string;
   title: string;
-  description: string;
   href: string;
 }) {
+  const stats = homeNeedCardStats(id);
+
   return (
-    <Link href={href} className="block h-full">
-      <Card as="article" className="flex h-full flex-col overflow-hidden border-0 shadow-sm" padded={false}>
-        <div className="relative aspect-[16/10] overflow-hidden bg-page-tint">
+    <Link href={href} className="block h-full no-underline">
+      <Card
+        as="article"
+        className="flex h-full flex-col items-center overflow-hidden border-0 bg-white px-3 py-4 text-center shadow-sm sm:px-4 sm:py-5"
+        padded={false}
+      >
+        <div className="relative h-16 w-full sm:h-24 lg:h-28">
           <OakwoodPhotoSlot
             slot={needPhotography(id)}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            fit="contain"
+            sizes="(max-width: 1024px) 50vw, 33vw"
           />
         </div>
-        <div className="flex flex-1 flex-col p-5">
-          <CategoryTitle title={title} />
-          <p className="mt-2 text-body-sm text-muted">{description}</p>
-        </div>
+        <h3 className="mt-3 text-base font-bold leading-tight text-ink sm:text-lg">
+          {title}
+        </h3>
+        {stats.seats ? (
+          <p className="mt-1 text-sm text-muted">{stats.seats}</p>
+        ) : null}
+        <p className="mt-2 text-sm font-semibold text-[#0097DB] underline underline-offset-2">
+          {stats.shopLabel}
+        </p>
       </Card>
     </Link>
   );
@@ -57,7 +58,7 @@ export function BrowseByNeed() {
         <SectionIntro align="center" heading="Shop by what you need">
           Start with the type of car that suits your everyday life.
         </SectionIntro>
-        <Grid columns="budget" className="mt-8 gap-3! lg:gap-4!">
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {needCategories
             .filter((category) => category.id !== "low-mileage")
             .map((category) => (
@@ -65,11 +66,10 @@ export function BrowseByNeed() {
                 key={category.id}
                 id={category.id}
                 title={category.title}
-                description={category.description}
                 href={category.href}
               />
             ))}
-        </Grid>
+        </div>
       </Container>
     </Section>
   );

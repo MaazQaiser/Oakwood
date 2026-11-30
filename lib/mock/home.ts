@@ -76,15 +76,15 @@ export const budgetBands = [
 export const needCategories = [
   {
     id: "small",
-    title: "Small cars",
+    title: "Hatchback",
     description: "Easy to park and economical to run.",
-    href: getSearchUrl({ body_style: "hatchback", need: "small" }),
+    href: getSearchUrl({ body_style: "Hatchback" }),
   },
   {
     id: "family",
-    title: "Family cars",
+    title: "Estate",
     description: "More space for everyday journeys.",
-    href: getSearchUrl({ need: "family" }),
+    href: getSearchUrl({ body_style: "Estate" }),
   },
   {
     id: "suv",
@@ -112,9 +112,9 @@ export const needCategories = [
   },
   {
     id: "vans",
-    title: "Vans",
-    description: "Practical vehicles for work and business.",
-    href: routes.usedVans,
+    title: "MPV",
+    description: "More seats for passengers and luggage.",
+    href: getSearchUrl({ body_style: "MPV" }),
   },
 ];
 

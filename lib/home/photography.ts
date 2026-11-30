@@ -1,5 +1,4 @@
 import type { OakwoodImageSlot } from "@/lib/media/oakwood";
-import { needCategoryImage } from "@/lib/media/stock";
 import type { Vehicle } from "@/types/vehicle";
 import { listVehicles } from "@/lib/vehicles/query";
 
@@ -22,34 +21,44 @@ export const HOME_SHOWROOM_IMAGES: Record<string, OakwoodImageSlot> = {
   },
 };
 
+const HOME_NEED_SRC: Record<string, string> = {
+  small: "/images/shop-by-need/side-hatchback.jpg",
+  family: "/images/shop-by-need/side-estate.jpg",
+  suv: "/images/shop-by-need/side-suv.jpg",
+  automatic: "/images/shop-by-need/side-saloon.jpg",
+  "hybrid-electric": "/images/shop-by-need/side-electric.jpg",
+  "low-mileage": "/images/shop-by-need/side-hatchback.jpg",
+  vans: "/images/shop-by-need/side-mpv.jpg",
+};
+
 export const HOME_NEED_IMAGES: Record<string, OakwoodImageSlot> = {
   small: {
-    label: "Small cars",
-    intended: "Oakwood small cars in stock",
+    label: "Hatchback",
+    intended: "A white hatchback",
   },
   family: {
-    label: "Family cars",
-    intended: "Oakwood family cars in stock",
+    label: "Estate",
+    intended: "A white estate",
   },
   suv: {
     label: "SUVs",
-    intended: "Oakwood SUVs in stock",
+    intended: "A white SUV",
   },
   automatic: {
     label: "Automatic cars",
-    intended: "Oakwood automatic cars in stock",
+    intended: "A white saloon",
   },
   "hybrid-electric": {
     label: "Hybrid and electric",
-    intended: "Oakwood hybrid and electric cars in stock",
+    intended: "A white electric car",
   },
   "low-mileage": {
     label: "Low mileage",
-    intended: "Oakwood low-mileage cars in stock",
+    intended: "A white hatchback",
   },
   vans: {
-    label: "Vans",
-    intended: "Oakwood vans in stock",
+    label: "MPV",
+    intended: "A white MPV",
   },
 };
 
@@ -111,7 +120,7 @@ export function needPhotography(id: string): OakwoodImageSlot {
 
   return {
     ...slot,
-    src: needCategoryImage(id),
+    src: HOME_NEED_SRC[id] ?? HOME_NEED_SRC.small,
     alt: slot.intended,
   };
 }

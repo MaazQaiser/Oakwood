@@ -4,6 +4,7 @@ import { FinanceRateCta } from "@/components/finance/FinanceRateCta";
 import { DealAdjustLayer } from "@/components/vehicle/deal-panel/DealAdjustLayer";
 import { DealCoverLayer } from "@/components/vehicle/deal-panel/DealCoverLayer";
 import { DealPaymentLayer } from "@/components/vehicle/deal-panel/DealPaymentLayer";
+import { VdpValuationEntryCard } from "@/components/vehicle/VdpValuationEntryCard";
 import { VehicleTalkCards } from "@/components/vehicle/VehicleTalkCards";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
 
@@ -26,6 +27,7 @@ export function VehicleDealPanel({ listingClosed }: { listingClosed?: boolean })
 
   return (
     <div className="flex flex-col gap-4">
+      <VdpValuationEntryCard />
       <section id="vdp-deal-panel" aria-labelledby="make-it-a-deal-heading" className="flex flex-col gap-3">
         <h2
           id="make-it-a-deal-heading"

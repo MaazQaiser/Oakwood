@@ -23,7 +23,7 @@ const PROOF_ICONS = {
 
 function GoogleStars({ rating }: { rating: number }) {
   return (
-    <span className="mt-1.5 flex items-center gap-0.5" aria-hidden>
+            <span className="mt-1.5 flex items-center justify-center gap-0.5" aria-hidden>
       {Array.from({ length: 5 }, (_, index) => {
         const fill = Math.min(1, Math.max(0, rating - index));
         return (
@@ -73,7 +73,7 @@ export function HomeProofStrip({ className }: { className?: string }) {
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center md:h-11 md:w-11">
               <Icon />
             </span>
-            <div className="min-w-0">
+            <div className="w-full min-w-0 text-center">
               <p
                 className={cn(
                   "m-0 font-semibold leading-tight tracking-[-0.02em] text-primary tabular-nums",

@@ -238,7 +238,7 @@ function ReviewQuoteCard({ review }: { review: HomepageReview }) {
   const icon = REVIEW_SOURCE_ICON[review.source];
 
   return (
-    <article className="relative flex h-full flex-col rounded-[22px] bg-white p-5 shadow-[0_14px_34px_rgba(0,40,82,0.08)] sm:p-6">
+    <article className="relative flex h-full flex-col rounded-[22px] bg-white p-5 sm:p-6">
       <Image
         src={icon.src}
         alt={icon.label}

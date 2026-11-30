@@ -16,7 +16,19 @@ import { createBreadcrumbs } from "@/lib/seo";
 import { createFaqJsonLd } from "@/lib/seo/json-ld";
 import type { BookingListEntry } from "@/types/booking";
 
-function BrandLogo({ src, name }: { src: string; name: string }) {
+function BrandLogo({
+  src,
+  name,
+  layout = "tile",
+}: {
+  src: string;
+  name: string;
+  layout?: "tile" | "card";
+}) {
+  if (layout === "card") {
+    return <CardBrandLogo src={src} name={name} />;
+  }
+
   // Original brand colours on transparent marks — no tint filter.
   const wrap = "relative block h-16 w-16 shrink-0 sm:h-20 sm:w-20";
   const imgClass = "object-contain";
@@ -34,6 +46,51 @@ function BrandLogo({ src, name }: { src: string; name: string }) {
   return (
     <span className={wrap}>
       <Image src={src} alt={`${name} logo`} fill sizes="80px" className={imgClass} />
+    </span>
+  );
+}
+
+/**
+ * Each file includes different padding. These frames crop to the artwork
+ * and give every mark the same 4rem height.
+ */
+const CARD_LOGO_FRAME: Record<string, { box: string; img: string }> = {
+  Audi: {
+    box: "relative block h-16 w-24 overflow-hidden",
+    img: "absolute top-1/2 left-0 h-24 w-24 max-w-none -translate-y-1/2",
+  },
+  "Mercedes-Benz": {
+    box: "relative block h-16 w-16 overflow-hidden",
+    img: "absolute max-w-none",
+  },
+  Porsche: {
+    box: "relative block h-16 w-[3.125rem] overflow-hidden",
+    img: "absolute max-w-none",
+  },
+};
+
+const CARD_LOGO_CROP: Record<string, { width: number; height: number; left: number; top: number }> = {
+  "Mercedes-Benz": { width: 186.5, height: 113.6, left: -61, top: -7.2 },
+  Porsche: { width: 68.7, height: 68.7, left: -9.6, top: -2.5 },
+};
+
+function CardBrandLogo({ src, name }: { src: string; name: string }) {
+  const frame = CARD_LOGO_FRAME[name] ?? {
+    box: "relative block h-16 w-16",
+    img: "h-16 w-16 object-contain",
+  };
+  const crop = CARD_LOGO_CROP[name];
+
+  return (
+    <span className={frame.box}>
+      {/* Brand files are static public assets, some cropped by hand to a shared height. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        className={frame.img}
+        style={crop ? { width: crop.width, height: crop.height, left: crop.left, top: crop.top } : undefined}
+      />
     </span>
   );
 }
@@ -160,7 +217,7 @@ export function ServicePageV2({
                 key={brand.name}
                 className="flex flex-col items-start rounded-[22px] border border-[#E7EEF4] bg-white p-5 shadow-[0_10px_24px_rgba(16,40,72,0.06)]"
               >
-                <BrandLogo src={brand.logo} name={brand.name} />
+                <BrandLogo src={brand.logo} name={brand.name} layout="card" />
                 <span className="mt-4 text-base font-semibold text-[#002852]">
                   {brand.name}
                 </span>
