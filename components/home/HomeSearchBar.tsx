@@ -19,9 +19,9 @@ import {
   HOME_HERO_FILTER_SELECT_MAKE,
   HOME_HERO_FILTER_SELECT_MODEL,
   HOME_HERO_PRIMARY,
-  HOME_HERO_QUICK_BODY,
-  HOME_HERO_QUICK_FUEL,
-  HOME_HERO_QUICK_GEARBOX,
+  HOME_HERO_QUICK_AUTOMATIC,
+  HOME_HERO_QUICK_ELECTRIC,
+  HOME_HERO_QUICK_SPORTAGE,
   HOME_HERO_QUICK_SEARCH,
 } from "@/lib/home/copy";
 import type { SearchQuery } from "@/lib/validation/search";
@@ -220,9 +220,18 @@ export function HomeSearchBar({
 }
 
 const QUICK_CTAS = [
-  HOME_HERO_QUICK_BODY,
-  HOME_HERO_QUICK_FUEL,
-  HOME_HERO_QUICK_GEARBOX,
+  {
+    label: HOME_HERO_QUICK_AUTOMATIC,
+    href: getSearchUrl({ transmission: "Automatic" }),
+  },
+  {
+    label: HOME_HERO_QUICK_ELECTRIC,
+    href: getSearchUrl({ fuel: "Electric" }),
+  },
+  {
+    label: HOME_HERO_QUICK_SPORTAGE,
+    href: getSearchUrl({ make: "kia", model: "sportage" }),
+  },
 ] as const;
 
 export function HomeQuickSearch({ className }: { className?: string }) {
@@ -241,20 +250,20 @@ export function HomeQuickSearch({ className }: { className?: string }) {
         {HOME_HERO_QUICK_SEARCH}
       </h2>
       <div className="mt-3 grid grid-cols-3 gap-2">
-        {QUICK_CTAS.map((label) => (
+        {QUICK_CTAS.map((item) => (
           <Link
-            key={label}
-            href={getSearchUrl()}
+            key={item.label}
+            href={item.href}
             onClick={() =>
               trackEvent(analyticsEvents.searchSubmitted, {
                 category: "car",
                 source: "home_quick_search",
-                q: label,
+                q: item.label,
               })
             }
-            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[#D7E0E8] bg-white px-1.5 text-center text-[0.8rem] leading-tight font-semibold whitespace-nowrap text-ink no-underline hover:border-[#002852] hover:bg-[#ECF3F8] sm:px-2 sm:text-sm"
+            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[#D7E0E8] bg-white px-1.5 text-center text-[0.8rem] leading-tight font-semibold text-ink no-underline hover:border-[#002852] hover:bg-[#ECF3F8] sm:px-2 sm:text-sm"
           >
-            {label}
+            {item.label}
           </Link>
         ))}
       </div>

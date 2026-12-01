@@ -100,11 +100,6 @@ export const supportFaqCategories: Array<{
 
 export const supportPathways: SupportPathway[] = [
   {
-    href: `${routes.contact}#contact`,
-    title: "Contact Oakwood",
-    body: "Call, send a message, or request a callback.",
-  },
-  {
     href: routes.help,
     title: "Help and support",
     body: "Published answers about buying, finance, reservations and aftersales.",

@@ -32,9 +32,9 @@ export const HOME_HERO_FILTER_MAX_MONTHLY = "Monthly budget";
 export const HOME_HERO_FILTER_SELECT_MAKE = "Select make";
 export const HOME_HERO_FILTER_SELECT_MODEL = "Select model";
 export const HOME_HERO_QUICK_SEARCH = "Quick Search";
-export const HOME_HERO_QUICK_BODY = "Body type";
-export const HOME_HERO_QUICK_FUEL = "Fuel";
-export const HOME_HERO_QUICK_GEARBOX = "Gearbox";
+export const HOME_HERO_QUICK_AUTOMATIC = "Automatic car";
+export const HOME_HERO_QUICK_ELECTRIC = "Electric car";
+export const HOME_HERO_QUICK_SPORTAGE = "Kia Sportage";
 export const HOME_HERO_FILTER_CTA = "Show all cars";
 export const HOME_HERO_CHIP_UNDER_10K = "Under £10k";
 export const HOME_HERO_CHIP_SUV = "SUV";
@@ -79,8 +79,7 @@ export const HOME_PROOF_ITEMS = [
   {
     id: "guarantee",
     lead: "30 Day Guarantee",
-    /** Prefer guaranteeCopy.proofDetail at render time — kept short here to avoid a circular import. */
-    detail: "Live with it, then swap or get your money back",
+    detail: "Swap or get your money back.",
     accent: false,
   },
   {

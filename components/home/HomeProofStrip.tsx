@@ -9,7 +9,6 @@ import {
 import { cn } from "@/lib/cn";
 import { HOME_PROOF_ITEMS } from "@/lib/home/copy";
 import { homeStockProofLead } from "@/lib/home/inventory";
-import { guaranteeCopy } from "@/lib/guarantee/copy";
 import { mockReviews } from "@/lib/mock/home";
 
 const PROOF_ICONS = {
@@ -68,20 +67,13 @@ export function HomeProofStrip({ className }: { className?: string }) {
         return (
           <li
             key={point.id}
-            className="flex min-w-0 flex-col items-start gap-4 rounded-[20px] bg-white px-3.5 py-4 shadow-[0_10px_24px_rgba(16,40,72,0.06)] md:gap-5 md:px-3.5 md:py-5"
+            className="flex min-w-0 flex-col items-center gap-4 rounded-[20px] bg-white px-3.5 py-4 shadow-[0_10px_24px_rgba(16,40,72,0.06)] md:gap-5 md:px-3.5 md:py-5"
           >
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center md:h-11 md:w-11">
               <Icon />
             </span>
-            <div className="w-full min-w-0 text-center">
-              <p
-                className={cn(
-                  "m-0 font-semibold leading-tight tracking-[-0.02em] text-primary tabular-nums",
-                  point.accent
-                    ? "text-[1.35rem] md:text-[1.5rem]"
-                    : "text-[0.95rem] md:text-base",
-                )}
-              >
+            <div className="flex w-full min-w-0 flex-col items-center text-center">
+              <p className="m-0 text-[0.95rem] font-semibold leading-tight tracking-[-0.02em] text-primary md:text-base">
                 {isReviews
                   ? mockReviews.rating.toFixed(1)
                   : isStock
@@ -90,7 +82,7 @@ export function HomeProofStrip({ className }: { className?: string }) {
               </p>
               {isReviews ? <GoogleStars rating={mockReviews.rating} /> : null}
               <p className="m-0 mt-1 text-[0.7rem] leading-snug text-secondary md:text-xs">
-                {point.id === "guarantee" ? guaranteeCopy.proofDetail : point.detail}
+                {point.detail}
               </p>
             </div>
           </li>

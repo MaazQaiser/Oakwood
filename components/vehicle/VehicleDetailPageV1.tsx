@@ -102,11 +102,11 @@ export function VehicleDetailPageV1({
                 {!closed ? <VehiclePriceDropAlert vehicle={vehicle} /> : null}
               </div>
             </aside>
-            <VehicleLocation vehicle={vehicle} bleed />
-            <div className="vdp-listing__main min-w-0">
-              <SimilarVehicles vehicles={similar} />
-            </div>
           </div>
+        </Container>
+        <VehicleLocation vehicle={vehicle} />
+        <Container width="wide" className="pt-10 md:pt-12">
+          <SimilarVehicles vehicles={similar} />
         </Container>
       </Section>
       {!closed ? <MobileVehicleActionBar /> : null}
