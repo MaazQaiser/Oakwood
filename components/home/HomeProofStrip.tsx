@@ -1,87 +1,69 @@
-import {
-  IconAaBadge,
-  IconGoogleReview,
-  IconGuaranteeBadge,
-  IconProofLocations,
-  IconProofStock,
-  IconWarrantyBadge,
-} from "@/components/home/HomeProofIcons";
+import { IconGuaranteeBadge, IconProofStock } from "@/components/home/HomeProofIcons";
 import { cn } from "@/lib/cn";
 import { HOME_PROOF_ITEMS } from "@/lib/home/copy";
-import { homeStockProofLead } from "@/lib/home/inventory";
-import { mockReviews } from "@/lib/mock/home";
+import { countAvailableStock, homeStockProofLead } from "@/lib/home/inventory";
 
-const PROOF_ICONS = {
-  reviews: IconGoogleReview,
-  aa: IconAaBadge,
-  warranty: IconWarrantyBadge,
-  guarantee: IconGuaranteeBadge,
-  stock: IconProofStock,
-  locations: IconProofLocations,
-} as const;
-
-function GoogleStars({ rating }: { rating: number }) {
+function IconZero() {
   return (
-            <span className="mt-1.5 flex items-center justify-center gap-0.5" aria-hidden>
-      {Array.from({ length: 5 }, (_, index) => {
-        const fill = Math.min(1, Math.max(0, rating - index));
-        return (
-          <span key={index} className="relative inline-block h-3.5 w-3.5">
-            <svg viewBox="0 0 20 20" className="absolute inset-0 text-[#D0D5DD]">
-              <path
-                fill="currentColor"
-                d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8L1.6 7.6l5.8-.8L10 1.5z"
-              />
-            </svg>
-            <span
-              className="absolute inset-0 overflow-hidden"
-              style={{ width: `${fill * 100}%` }}
-            >
-              <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 text-[#FABB05]">
-                <path
-                  fill="currentColor"
-                  d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8L1.6 7.6l5.8-.8L10 1.5z"
-                />
-              </svg>
-            </span>
-          </span>
-        );
-      })}
-    </span>
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#E7F3C4" />
+      <text
+        x="20"
+        y="25"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="700"
+        fill="#002852"
+      >
+        0%
+      </text>
+    </svg>
   );
 }
 
+const PROOF_ICONS = {
+  stock: IconProofStock,
+  zero: IconZero,
+  promise: IconGuaranteeBadge,
+} as const;
+
 export function HomeProofStrip({ className }: { className?: string }) {
+  const stockCount = countAvailableStock();
+
   return (
     <ul
       aria-label="Oakwood at a glance"
       className={cn(
-        "my-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:my-6 md:grid-cols-3 lg:grid-cols-6 md:gap-3",
+        "grid w-full overflow-hidden rounded-[28px] bg-white shadow-[0_16px_40px_rgba(16,40,72,0.08)] ring-1 ring-[#E7EEF4] sm:grid-cols-3",
         className,
       )}
     >
-      {HOME_PROOF_ITEMS.map((point) => {
+      {HOME_PROOF_ITEMS.map((point, index) => {
         const Icon = PROOF_ICONS[point.id];
-        const isReviews = point.id === "reviews";
-        const isStock = point.id === "stock";
+        const lead =
+          point.id === "stock"
+            ? homeStockProofLead()
+            : point.id === "zero"
+              ? stockCount > 0
+                ? `${stockCount} at 0%`
+                : point.lead
+              : point.lead;
         return (
           <li
             key={point.id}
-            className="flex min-w-0 flex-col items-center gap-4 rounded-[20px] bg-white px-3.5 py-4 shadow-[0_10px_24px_rgba(16,40,72,0.06)] md:gap-5 md:px-3.5 md:py-5"
+            className={cn(
+              "flex min-w-0 items-center gap-4 px-5 py-5 sm:flex-col sm:px-6 sm:py-7 sm:text-center",
+              index > 0 && "border-t border-[#E7EEF4] sm:border-t-0 sm:border-l",
+            )}
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center md:h-11 md:w-11">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center">
               <Icon />
             </span>
-            <div className="flex w-full min-w-0 flex-col items-center text-center">
-              <p className="m-0 text-[0.95rem] font-semibold leading-tight tracking-[-0.02em] text-primary md:text-base">
-                {isReviews
-                  ? mockReviews.rating.toFixed(1)
-                  : isStock
-                    ? homeStockProofLead()
-                    : point.lead}
+            <div className="min-w-0">
+              <p className="m-0 text-base font-semibold leading-tight tracking-[-0.02em] text-navy">
+                {lead}
               </p>
-              {isReviews ? <GoogleStars rating={mockReviews.rating} /> : null}
-              <p className="m-0 mt-1 text-[0.7rem] leading-snug text-secondary md:text-xs">
+              <p className="m-0 mt-1 text-xs leading-snug text-secondary">
                 {point.detail}
               </p>
             </div>

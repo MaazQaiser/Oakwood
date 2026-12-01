@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/Feedback";
@@ -9,31 +10,67 @@ import { SectionIntro } from "@/components/home/SectionIntro";
 import { useCustomerFinance } from "@/features/eligibility/CustomerFinanceProvider";
 import { getDepositGap, getFinanceDisplayState } from "@/lib/finance/display";
 import { getIllustratedMonthly } from "@/lib/finance/illustration";
-import { featuredVehicles } from "@/lib/mock/home";
+import { mockVehicles } from "@/lib/mock/data";
 import { getSearchUrl, routes } from "@/config/routes";
+import { cn } from "@/lib/cn";
+
+const STOCK_FILTERS = [
+  { id: "all", label: "All cars" },
+  { id: "electric", label: "Electric" },
+  { id: "suv", label: "SUV" },
+  { id: "automatic", label: "Automatic" },
+] as const;
+
+type StockFilter = (typeof STOCK_FILTERS)[number]["id"];
+
+function matchesFilter(
+  vehicle: (typeof mockVehicles)[number],
+  filter: StockFilter,
+) {
+  if (filter === "electric") return vehicle.fuelType === "Electric";
+  if (filter === "suv") return vehicle.bodyStyle === "SUV";
+  if (filter === "automatic") return vehicle.transmission === "Automatic";
+  return true;
+}
 
 export function FeaturedVehicles() {
   const { mode, maxAdvance, deposit, term, setAssumptionsOpen } = useCustomerFinance();
+  const [filter, setFilter] = useState<StockFilter>("all");
   const eligible = mode === "personalised";
   const ineligible = mode === "ineligible";
+  const featuredVehicles = useMemo(
+    () =>
+      mockVehicles
+        .filter(
+          (vehicle) =>
+            vehicle.category === "car" &&
+            vehicle.availability === "available" &&
+            vehicle.locationSlug !== "bolton" &&
+            matchesFilter(vehicle, filter),
+        )
+        .slice(0, 6),
+    [filter],
+  );
+  const viewAllHref =
+    filter === "electric"
+      ? getSearchUrl({ fuel: "Electric" })
+      : filter === "suv"
+        ? getSearchUrl({ body_style: "SUV" })
+        : filter === "automatic"
+          ? getSearchUrl({ transmission: "Automatic" })
+          : routes.usedCars;
 
   return (
-    <Section id="featured-stock" aria-label="Featured stock">
+    <Section id="featured-stock" aria-label="Cars in stock">
       <Container>
         <SectionIntro
           heading={
-            eligible ? (
-              "Cars that fit your finance profile"
-            ) : (
-              <>
-                Cars worth taking a <span className="whitespace-nowrap">look at</span>
-              </>
-            )
+            eligible ? "Cars that fit your finance profile" : "Cars in stock"
           }
           action={
             featuredVehicles.length > 0 ? (
               <div className="hidden md:block">
-                <Button href={routes.usedCars} variant="outline">
+                <Button href={viewAllHref} variant="outline">
                   View all cars
                 </Button>
               </div>
@@ -42,8 +79,30 @@ export function FeaturedVehicles() {
         >
           {eligible
             ? "These vehicles are within the finance profile you've already checked."
-            : "A selection of cars from our current stock."}
+            : "Filter the cars available now in Bury and Chorley."}
         </SectionIntro>
+
+        <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter stock">
+          {STOCK_FILTERS.map((item) => {
+            const selected = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setFilter(item.id)}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold",
+                  selected
+                    ? "bg-[#002852] text-white"
+                    : "bg-white text-[#002852] ring-1 ring-[#D7E0E8]",
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
 
         {ineligible ? (
           <div className="mt-6">
@@ -72,7 +131,7 @@ export function FeaturedVehicles() {
             className="mt-8"
             title="No featured cars to show right now."
             actions={
-              <Button href={routes.usedCars} variant="outline">
+              <Button href={viewAllHref} variant="outline">
                 View all cars
               </Button>
             }
@@ -116,7 +175,7 @@ export function FeaturedVehicles() {
         )}
         {featuredVehicles.length > 0 ? (
         <div className="mt-8 md:hidden">
-          <Button href={routes.usedCars} variant="outline">
+          <Button href={viewAllHref} variant="outline">
             View all cars
           </Button>
         </div>

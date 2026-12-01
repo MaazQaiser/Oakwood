@@ -1,7 +1,6 @@
 import { showrooms } from "@/config/locations";
 import { routes, trustRoutes } from "@/config/routes";
 import {
-  HOME_PROOF_POINTS,
   HOME_WARRANTY_AA_UPGRADE,
   HOME_WARRANTY_INCLUDED,
 } from "@/lib/home/copy";
@@ -22,16 +21,15 @@ export interface WhyOakwoodTechnician {
   photoSrc?: string;
 }
 
-export const WHY_OAKWOOD_HEADING = "Why Oakwood";
+export const WHY_OAKWOOD_HEADING = "Why people buy here";
 
 export const WHY_OAKWOOD_INTRO_LEAD =
-  "Oakwood Motor Company has been selling used cars since 2003.";
+  "Over 20 years of selling used cars from Bury and Chorley.";
 
 export const WHY_OAKWOOD_INTRO_BODY =
-  "We've handed over thousands of cars, keep 500+ in stock, and put every one through an over 130-point AA inspection before it reaches the forecourt.";
+  "AA inspection, warranty, our own workshop and interest free credit, on the cars we sell.";
 
-export const WHY_OAKWOOD_INTRO_CLOSE =
-  "Preparation happens in our own centre, and aftersales runs from our own workshop in Bury and Chorley — so support stays with us after you drive away.";
+export const WHY_OAKWOOD_INTRO_CLOSE = "Open seven days.";
 
 export const WHY_OAKWOOD_PREVIEW_ELIGIBILITY =
   "Preview eligibility is simulated — no live credit check yet.";
@@ -39,7 +37,7 @@ export const WHY_OAKWOOD_PREVIEW_ELIGIBILITY =
 export const WHY_OAKWOOD_CMS_NOTICE = CMS_TRUST_NOTICE;
 
 /** Published on the homepage proof strip. Not a cars-handed-over figure. */
-export const WHY_OAKWOOD_CARS = HOME_PROOF_POINTS[0];
+export const WHY_OAKWOOD_CARS = "Cars in stock";
 
 export const WHY_OAKWOOD_AA_INSPECTED = "Every car AA inspected";
 

@@ -4,7 +4,7 @@ import { LocationMap } from "@/components/locations/LocationMap";
 import { formatShowroomAddress } from "@/config/locations";
 import { LOCATION_HOURS_NOTICE } from "@/lib/locations/content";
 import { getDirectionsUrl } from "@/lib/locations/directions";
-import { countLocationStock } from "@/lib/locations/stock";
+import { listVehicles } from "@/lib/vehicles/query";
 import type { ShowroomProfile } from "@/types/locations";
 
 export function LocationCard({
@@ -19,7 +19,11 @@ export function LocationCard({
   headingLevel?: "h2" | "h3";
 }) {
   const address = formatShowroomAddress(profile);
-  const stockCount = countLocationStock(profile.slug);
+  const stockCount = listVehicles("car").filter(
+    (vehicle) =>
+      vehicle.locationSlug === profile.slug &&
+      vehicle.availability === "available",
+  ).length;
   const Heading = headingLevel;
   const directions = getDirectionsUrl(profile);
 
@@ -41,11 +45,23 @@ export function LocationCard({
         <p className="mt-1 min-h-5 text-body-sm tabular-nums">
           {profile.telephone ?? "\u00a0"}
         </p>
-        <p className="mt-2 text-body-sm text-muted">
-          {profile.hoursStatus === "published" && profile.openingHours[0]
-            ? `${profile.openingHours[0].days}: ${profile.openingHours[0].hours}`
-            : LOCATION_HOURS_NOTICE}
-        </p>
+        <div className="mt-2 text-body-sm text-muted">
+          {profile.hoursStatus === "published" &&
+          profile.openingHours.some((row) => row.department === "sales") ? (
+            <>
+              {profile.openingHours
+                .filter((row) => row.department === "sales")
+                .map((row) => (
+                  <p key={row.days}>
+                    {row.days}: {row.hours}
+                  </p>
+                ))}
+              <p className="mt-1 font-medium text-ink">Open seven days.</p>
+            </>
+          ) : (
+            <p>{LOCATION_HOURS_NOTICE}</p>
+          )}
+        </div>
         <p className="mt-2 text-body-sm text-muted">
           Used cars, finance, part exchange, servicing, MOT and warranty.
         </p>

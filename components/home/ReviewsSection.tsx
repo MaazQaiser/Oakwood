@@ -106,7 +106,7 @@ export function ReviewsSection() {
     <Section
       id="reviews"
       aria-label="Reviews"
-      className="relative overflow-hidden bg-[#ECF3F8] py-12! sm:py-14! lg:py-16!"
+      className="relative overflow-x-clip bg-[#ECF3F8] scroll-mt-[calc(var(--oak-header-height)+1.5rem)] pt-[calc(var(--oak-header-height)+1.25rem)]! pb-12! sm:pb-14! lg:pb-16!"
     >
       <Container className="relative">
         <SectionIntro heading={HOME_REVIEWS_TITLE}>

@@ -1,26 +1,10 @@
 import Image from "next/image";
-import { Container } from "@/components/layout/Container";
-import { HomeFinanceStrip } from "@/components/home/HomeFinanceStrip";
-import { HomeHeroOffers } from "@/components/home/HomeHeroOffers";
-import { HomeProofStrip } from "@/components/home/HomeProofStrip";
-import { HomeQuickSearch, HomeSearchBar } from "@/components/home/HomeSearchBar";
+import { HomeSearchBar } from "@/components/home/HomeSearchBar";
 import { cn } from "@/lib/cn";
 import { HOME_HERO_DESCRIPTION, HOME_HERO_HEADING } from "@/lib/home/copy";
 
 export function HomeHero() {
-  return (
-    <>
-      <CurrentHero />
-      <Container className="flex flex-col gap-5 pb-8 pt-6 sm:gap-6 lg:gap-8 lg:pb-10 lg:pt-8">
-        <HomeQuickSearch />
-        <HomeHeroOffers />
-        <HomeProofStrip />
-        {/* One finance claims line + eligibility CTA; footer CTA is the second. */}
-        {/* Rate CTA lives at the foot of the homepage only — not in the hero. */}
-        <HomeFinanceStrip showEligibilityCta={false} />
-      </Container>
-    </>
-  );
+  return <CurrentHero />;
 }
 
 function CurrentHero() {
@@ -33,7 +17,6 @@ function CurrentHero() {
         "lg:min-h-[calc(100dvh-4rem)] lg:pb-14",
       )}
     >
-      {/* Desktop / tablet photo plane */}
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[72%] md:block lg:w-[78%]">
         <Image
           src="/images/hero/open-sky.png"
@@ -71,12 +54,10 @@ function CurrentHero() {
             {HOME_HERO_HEADING}
           </h1>
 
-          {/* Desktop/tablet: subheading under the title, beside the photo. */}
           <p className="mt-5 hidden max-w-[22rem] text-[0.95rem] leading-relaxed text-muted md:block">
             {HOME_HERO_DESCRIPTION}
           </p>
 
-          {/* Mobile Spacing mock: title → search → copy. Desktop photo is absolute. */}
           <div className="relative mt-6 w-full md:mt-5 lg:mt-6">
             <HomeSearchBar className="relative z-20" compact />
           </div>

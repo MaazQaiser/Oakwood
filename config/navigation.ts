@@ -33,7 +33,6 @@ export const primaryNavigation: NavigationGroup[] = [
     children: [
       { id: "used-cars", label: "Used cars", href: routes.usedCars },
       { id: "electric-cars", label: "Electric cars", href: routes.electricCars },
-      { id: "used-vans", label: "Used vans", href: routes.usedVans },
       { id: "price-drops", label: "Price drops", href: routes.priceDrops },
       {
         id: "bury-stock",
@@ -171,7 +170,6 @@ export const footerNavigation: NavigationGroup[] = [
     href: routes.usedCars,
     children: [
       { id: "used-cars", label: "Used cars", href: routes.usedCars },
-      { id: "used-vans", label: "Used vans", href: routes.usedVans },
       { id: "electric-cars", label: "Electric cars", href: routes.electricCars },
       { id: "price-drops", label: "Price drops", href: routes.priceDrops },
       { id: "saved-cars", label: "Saved cars", href: routes.savedCars },

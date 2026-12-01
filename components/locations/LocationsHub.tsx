@@ -428,7 +428,7 @@ export function LocationsHub({
       <PageBanner
         breadcrumbs={breadcrumbs}
         title="Two showrooms, 500 cars, open seven days"
-        description="Bury and Chorley, and over 25 years of doing this. Every car AA inspected before it is advertised, six month warranty as standard, and no admin fees on any of them."
+        description="Bury and Chorley, and over 20 years of doing this. Every car AA inspected before it is advertised, six month warranty as standard, and no admin fees on any of them."
       >
         <OpenNowPill state={openState} />
         <div className="mt-6">

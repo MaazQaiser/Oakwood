@@ -147,7 +147,7 @@ export const OAKWOOD_REASONS = [
     body: "Including manufacturer servicing, whether you bought the car from us or not.",
   },
   {
-    title: "Over 25 years of doing this",
+    title: "Over 20 years of doing this",
     body: "Two showrooms, 500 cars, and finance from 9.4% APR with interest free available on any car in stock.",
   },
 ] as const;

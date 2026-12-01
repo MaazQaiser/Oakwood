@@ -10,6 +10,8 @@ import { MobileNav } from "@/components/navigation/MobileNav";
 import { CustomerFinanceControl } from "@/components/finance/CustomerFinanceControl";
 import { financeCta } from "@/config/navigation";
 import { showrooms } from "@/config/locations";
+import { routes } from "@/config/routes";
+import { IconPhone } from "@/components/ui/icons";
 
 const headerPhone = showrooms.find((item) => item.telephone)?.telephone;
 
@@ -60,6 +62,23 @@ export function SiteHeader() {
           </div>
           <DesktopNav />
           <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-4">
+            <Button
+              href={routes.usedCars}
+              variant="outline"
+              size="sm"
+              className="h-10! min-h-10! px-3! text-[0.8rem]! sm:px-4! sm:text-sm!"
+            >
+              Used cars
+            </Button>
+            {headerPhone ? (
+              <a
+                href={`tel:${headerPhone.replace(/\s/g, "")}`}
+                aria-label={`Call Oakwood on ${headerPhone}`}
+                className="grid h-10 w-10 place-items-center rounded-full bg-[#ECF3F8] text-[#002852] no-underline min-[1380px]:hidden"
+              >
+                <IconPhone width={18} height={18} />
+              </a>
+            ) : null}
             {headerPhone ? (
               <a
                 href={`tel:${headerPhone.replace(/\s/g, "")}`}

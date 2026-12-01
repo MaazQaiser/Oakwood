@@ -44,9 +44,9 @@ const chorley = {
 } as const;
 
 const bolton = {
-  locationSlug: "bolton",
-  locationName: "Bolton",
-  regionSlug: "greater-manchester",
+  locationSlug: "chorley",
+  locationName: "Chorley",
+  regionSlug: "lancashire",
 } as const;
 
 const stockVehicles: Vehicle[] = [
@@ -122,7 +122,7 @@ const stockVehicles: Vehicle[] = [
     priceDroppedAt: "2026-11-15",
     monthlyPayment: 329,
     listedAt: "2026-09-01",
-    ...bolton,
+    ...chorley,
     availability: "available",
     evRangeMiles: 316,
     evChargeHours: 0.5,

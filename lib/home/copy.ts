@@ -59,39 +59,21 @@ export const HOME_HERO_PX_REG_PLACEHOLDER = "e.g. AB66 PEP";
 
 export const HOME_PROOF_ITEMS = [
   {
-    id: "reviews",
-    lead: "4.8",
-    detail: "Google reviews",
-    accent: true,
-  },
-  {
-    id: "aa",
-    lead: "AA inspected",
-    detail: "Checked, prepared and ready to drive",
-    accent: false,
-  },
-  {
-    id: "warranty",
-    lead: "6-month warranty",
-    detail: "AA warranty available up to 4 years",
-    accent: false,
-  },
-  {
-    id: "guarantee",
-    lead: "30 Day Guarantee",
-    detail: "Swap or get your money back.",
-    accent: false,
-  },
-  {
     id: "stock",
-    lead: "500+ cars in stock",
-    detail: "Ready to view and drive away",
+    lead: "Cars in stock",
+    detail: "Bury and Chorley",
     accent: false,
   },
   {
-    id: "locations",
-    lead: "Two showrooms",
-    detail: "Bury, Chorley + own workshop",
+    id: "zero",
+    lead: "0% on any car",
+    detail: "Every car in stock qualifies",
+    accent: false,
+  },
+  {
+    id: "promise",
+    lead: "14 days",
+    detail: "To change your mind. An exchange, not a refund.",
     accent: false,
   },
 ] as const;

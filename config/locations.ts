@@ -120,7 +120,7 @@ export function formatShowroomAddress(location: Location): string {
       .join(", ");
   }
   if (location.slug === "bury") {
-    return ["Whitelegge Street", location.postcode, location.region]
+    return ["26 Whitelegge St", location.postcode, location.region]
       .filter(Boolean)
       .join(", ");
   }
