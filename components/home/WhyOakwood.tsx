@@ -60,16 +60,13 @@ export function WhyOakwood() {
           </p>
         </div>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {USPS.map((item, index) => (
+          {USPS.map((item) => (
             <li key={item.title}>
               <Link
                 href={item.href}
                 className="group flex h-full flex-col rounded-[24px] bg-[#F7FAFC] px-5 py-6 no-underline ring-1 ring-[#E7EEF4] transition hover:bg-white hover:shadow-[0_14px_32px_rgba(16,40,72,0.06)]"
               >
-                <span className="text-sm font-semibold tracking-[0.08em] text-[#0097DB]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-navy">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-secondary">{item.body}</p>

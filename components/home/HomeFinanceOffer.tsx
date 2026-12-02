@@ -24,8 +24,8 @@ export function HomeFinanceOffer() {
       featured: false,
     },
     {
-      title: `Reserve for £${reservationConfig.amount}`,
-      body: `Hold the car while you decide. The £${reservationConfig.amount} is a card authorisation, not a payment taken today.`,
+      title: `Hold a car for £${reservationConfig.amount}`,
+      body: `Reserve it while you decide. The £${reservationConfig.amount} is a card authorisation, not a payment taken today.`,
       href: routes.usedCars,
       label: "Find a car to reserve",
       featured: false,

@@ -10,8 +10,8 @@ export const HOME_SHOWROOM_IMAGES: Record<string, OakwoodImageSlot> = {
   bury: {
     label: "Bury showroom",
     intended: "Oakwood Motor Company Bury showroom",
-    src: "/images/hero/showroom-customer.png",
-    alt: "A customer with a car in the showroom",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "Oakwood Motor Company in Bury",
   },
   chorley: {
     label: "Chorley showroom",
@@ -70,8 +70,8 @@ export const HOME_FINANCE_IMAGES = {
   customer: {
     label: "Customer handover",
     intended: "Oakwood customer at Bury or Chorley",
-    src: "/images/hero/showroom-customer.png",
-    alt: "A customer with a car in the showroom",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "A customer collecting a car outside Oakwood Motor Company",
   },
 } as const satisfies Record<string, OakwoodImageSlot>;
 
@@ -79,14 +79,14 @@ export const HOME_REVIEW_IMAGES = {
   "driving-away": {
     label: "Driving away",
     intended: "Oakwood customer driving away from Bury",
-    src: "/images/hero/open-sky.png",
-    alt: "A smiling customer beside a car under an open sky",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "A customer collecting a car outside Oakwood Motor Company",
   },
   "showroom-handover": {
     label: "Showroom handover",
     intended: "Oakwood customer handover at Bury",
-    src: "/images/hero/showroom-customer.png",
-    alt: "A customer with a car in the showroom",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "A customer collecting a car outside Oakwood Motor Company",
   },
 } as const satisfies Record<string, OakwoodImageSlot>;
 

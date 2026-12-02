@@ -27,6 +27,8 @@ function createVehicle(
         stockId: vehicle.stockId,
         bodyStyle: vehicle.bodyStyle,
         category: vehicle.category,
+        makeSlug: vehicle.makeSlug,
+        modelSlug: vehicle.modelSlug,
       }),
   };
 }

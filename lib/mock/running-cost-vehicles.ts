@@ -60,6 +60,8 @@ function toVehicle(car: RunningCostCar, index: number): Vehicle {
       stockId,
       bodyStyle: car.bodyStyle,
       category: "car",
+      makeSlug,
+      modelSlug,
     }),
     roadTaxCost: car.roadTax,
     avilooCertificate: car.fuelType === "Electric",

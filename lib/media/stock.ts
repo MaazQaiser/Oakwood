@@ -18,7 +18,7 @@ export const stockImages = {
   carRear: "/images/stock/car-rear.jpg",
   carInterior: "/images/stock/car-interior.jpg",
   carDashboard: "/images/stock/car-dashboard.jpg",
-  dealershipBury: "/images/stock/dealership-01.jpg",
+  dealershipBury: "/images/handover/handover-07-handshake.jpg",
   dealershipChorley: "/images/stock/dealership-02.jpg",
   lifestyleDrive: "/images/stock/lifestyle-drive.jpg",
   lifestyleUk: "/images/stock/lifestyle-uk.jpg",
@@ -26,6 +26,15 @@ export const stockImages = {
   family: "/images/stock/family.jpg",
   keys: "/images/stock/lifestyle-uk.jpg",
 } as const;
+
+/** Oakwood photo-booth shots, keyed by make and model. */
+const boothByModel: Record<string, string> = {
+  "mercedes-benz/c-class": "/images/booth/mercedes-c-class.jpg",
+  "audi/a3": "/images/booth/audi-a3.jpg",
+  "audi/q4-e-tron": "/images/booth/audi-q4-e-tron.jpg",
+  "tesla/model-3": "/images/booth/tesla-model-3.jpg",
+  "volkswagen/id-3": "/images/booth/volkswagen-id3.jpg",
+};
 
 const bodyPools: Record<string, string[]> = {
   Hatchback: [
@@ -52,7 +61,15 @@ export function vehicleCardImage(input: {
   stockId: string;
   bodyStyle: string;
   category?: string;
+  makeSlug?: string;
+  modelSlug?: string;
 }): string {
+  const booth =
+    input.makeSlug && input.modelSlug
+      ? boothByModel[`${input.makeSlug}/${input.modelSlug}`]
+      : undefined;
+  if (booth) return booth;
+
   if (input.category === "van" || input.bodyStyle === "Van") {
     return pickStockImage(input.stockId, bodyPools.Van);
   }

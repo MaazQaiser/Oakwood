@@ -5,17 +5,14 @@ import { getPromiseStockUrl } from "@/config/routes";
 
 const POINTS = [
   {
-    step: "01",
     title: "14 days or 500 miles",
     body: "Whichever comes first, so you can live with the car before you commit.",
   },
   {
-    step: "02",
     title: "No exchange fee",
     body: "Changing the car does not add a charge for using the promise.",
   },
   {
-    step: "03",
     title: "An exchange, not a refund",
     body: "You swap into another Oakwood car. It is not a money-back guarantee.",
   },
@@ -48,16 +45,13 @@ export function HomeExchangePromise() {
             </span>
           </Link>
         </div>
-        <ol className="mt-8 grid gap-3 md:grid-cols-3">
+        <ul className="mt-8 grid gap-3 md:grid-cols-3">
           {POINTS.map((point) => (
             <li
-              key={point.step}
+              key={point.title}
               className="rounded-[24px] bg-white px-5 py-6 shadow-[0_10px_28px_rgba(16,40,72,0.05)]"
             >
-              <p className="text-sm font-semibold tracking-[0.08em] text-[#0097DB]">
-                {point.step}
-              </p>
-              <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-navy">
+              <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy">
                 {point.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-secondary">
@@ -65,7 +59,7 @@ export function HomeExchangePromise() {
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Container>
     </Section>
   );

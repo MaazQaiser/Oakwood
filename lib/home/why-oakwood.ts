@@ -79,22 +79,22 @@ export const WHY_OAKWOOD_IMAGES: WhyOakwoodImageSlot[] = [
     id: "workshop",
     label: "Workshop",
     intended: "Oakwood's own workshop",
-    src: "/images/stock/dealership-01.jpg",
-    alt: "Vehicles being prepared at Oakwood",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "Oakwood Motor Company service department in Bury",
   },
   {
     id: "showrooms",
     label: "Showrooms",
     intended: "Oakwood Bury and Chorley",
-    src: "/images/hero/showroom-customer.png",
-    alt: "A customer with a car in the showroom",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "Oakwood Motor Company in Bury",
   },
   {
     id: "technicians",
     label: "Technicians",
     intended: "Oakwood technicians and workshop staff",
-    src: "/images/hero/open-sky.png",
-    alt: "A smiling customer beside a car under an open sky",
+    src: "/images/handover/handover-07-handshake.jpg",
+    alt: "A customer collecting a car outside Oakwood Motor Company",
   },
 ];
 

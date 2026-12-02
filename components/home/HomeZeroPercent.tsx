@@ -32,10 +32,7 @@ export function HomeZeroPercent() {
             </Link>
           </div>
           <div className="rounded-[24px] bg-white p-6 text-[#002852] shadow-[0_18px_40px_rgba(0,0,0,0.16)] sm:p-7">
-            <p className="text-xs font-semibold tracking-[0.08em] text-[#5d6b7a] uppercase">
-              Worked example
-            </p>
-            <p className="mt-3 text-[3.25rem] font-semibold leading-none tracking-[-0.04em]">
+            <p className="text-[3.25rem] font-semibold leading-none tracking-[-0.04em]">
               £0
             </p>
             <p className="mt-2 text-sm text-[#5d6b7a]">interest over 18 months</p>

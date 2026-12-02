@@ -135,8 +135,8 @@ export const HOME_AFTERSALES_WORKSHOP = "Own workshop · Bury and Chorley";
 export const HOME_AFTERSALES_IMAGE = {
   label: "Workshop",
   intended: "Oakwood's own workshop",
-  src: "/images/stock/dealership-01.jpg" as string | undefined,
-  alt: "Vehicles being prepared at Oakwood" as string | undefined,
+  src: "/images/handover/handover-07-handshake.jpg" as string | undefined,
+  alt: "Oakwood Motor Company service department in Bury" as string | undefined,
 };
 
 export const HOME_AFTERSALES_SERVICES = [
