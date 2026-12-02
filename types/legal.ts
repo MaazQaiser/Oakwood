@@ -9,7 +9,7 @@ export type LegalDocumentSlug =
   | "cancellation-refund"
   | "delivery"
   | "accessibility"
-  | "30-day-guarantee";
+  | "14-day-exchange";
 
 export interface LegalSubsection {
   id: string;

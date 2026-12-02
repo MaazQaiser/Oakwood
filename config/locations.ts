@@ -43,7 +43,6 @@ function profileFor(slug: string, extras: Omit<ShowroomProfile, keyof Location>)
 
 const SHOWROOM_SERVICES: ShowroomProfile["services"] = [
   "used-cars",
-  "used-vans",
   "finance",
   "part-exchange",
   "servicing",

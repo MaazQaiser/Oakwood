@@ -7,7 +7,6 @@ import {
   freeCollectionRadiusLabel,
   guaranteeMileageLabel,
   guaranteePeriodLabel,
-  refundAdminFeeLabel,
   refundPaymentDaysLabel,
   returnWithinHoursLabel,
 } from "@/lib/guarantee/format";
@@ -16,7 +15,6 @@ import type { LegalDocument } from "@/types/legal";
 const period = guaranteePeriodLabel();
 const miles = guaranteeMileageLabel();
 const excess = excessMileageChargeLabel();
-const adminFee = refundAdminFeeLabel();
 const freeRadius = freeCollectionRadiusLabel();
 const collectionRate = collectionChargePerMileLabel();
 const refundDays = refundPaymentDaysLabel();
@@ -24,21 +22,20 @@ const returnHours = returnWithinHoursLabel();
 
 export function buildGuaranteeTermsDocument(): LegalDocument {
   return {
-    slug: "30-day-guarantee",
+    slug: "14-day-exchange",
     title: guaranteeCopy.programmeName,
     path: routes.thirtyDayGuaranteeTerms,
     canonicalPath: routes.thirtyDayGuaranteeTerms,
     metaTitle: guaranteeCopy.programmeName,
     metaDescription: guaranteeCopy.metaDescription,
-    hubLabel: "30 Day Guarantee terms",
-    hubDescription: `Voluntary ${period} exchange or money-back terms for eligible Oakwood cars.`,
+    hubLabel: "14 Day Exchange Promise terms",
+    hubDescription: `Voluntary ${period} exchange terms for eligible Oakwood cars. An exchange, not a refund.`,
     intro:
-      "30 Day Exchange or Money Back Guarantee, offered by Oakwood Motor Company. These terms use the live guarantee configuration published on this website.",
-    parent: { label: "30 Day Guarantee", href: routes.thirtyDayGuarantee },
+      "14 Day Exchange Promise, offered by Oakwood Motor Company. These terms use the live promise configuration published on this website. It is an exchange, not a refund.",
+    parent: { label: "14 Day Exchange Promise", href: routes.thirtyDayGuarantee },
     missing: [
       "Solicitor and compliance sign-off against Consumer Duty and the CPRs.",
       "Published damage charge schedule at SMART repair rates.",
-      "Lender confirmation for day 15 to 30 settlement and commission clawback.",
     ],
     sections: [
       {
@@ -53,9 +50,9 @@ export function buildGuaranteeTermsDocument(): LegalDocument {
         id: "who-covered",
         title: "2. Who and what is covered",
         paragraphs: [
-          "The guarantee applies to vehicles marked with the 30 Day Guarantee badge, bought by a consumer for private use.",
+          "The promise applies to vehicles marked with the 14 Day Exchange badge, bought by a consumer for private use from Oakwood Bury or Oakwood Chorley.",
           "It does not apply to trade sales, business purchases, vehicles sold as seen, or vehicles used for hire and reward (taxi, private hire, courier or delivery work) during the guarantee period.",
-          `You may receive ${guaranteeConfig.maxRefundsPerCustomer} refund under this guarantee in any ${guaranteeConfig.refundsPerCustomerMonths} month period. Exchanges are not limited.`,
+          "There is no limit on how many exchanges you can request under this promise.",
         ],
       },
       {
@@ -63,7 +60,7 @@ export function buildGuaranteeTermsDocument(): LegalDocument {
         title: "3. The guarantee period",
         paragraphs: [
           "The period starts on the day you collect the vehicle or it is delivered to you, as shown on your handover document.",
-          `It ends after ${period} or once the vehicle has covered ${miles} above the handover mileage, whichever comes first. Past ${miles} you may still use the guarantee within ${period}, with excess miles charged at ${excess} per mile.`,
+          `It ends after ${period} or once the vehicle has covered ${miles} above the handover mileage, whichever comes first. From 501 miles to ${guaranteeConfig.excessMileageLimit} miles, each mile over ${miles} is charged at ${excess}. Above ${guaranteeConfig.excessMileageLimit} miles the exchange is not available.`,
           "To use the guarantee, you must submit our online guarantee request form before the period ends. The date of your request is the date the form is submitted. If you cannot use the form, your sales advisor will complete it with you by phone.",
         ],
       },
@@ -71,8 +68,8 @@ export function buildGuaranteeTermsDocument(): LegalDocument {
         id: "options",
         title: "4. Your options",
         paragraphs: [
-          "Exchange: you may exchange the vehicle for any other vehicle in our stock. Any price difference is paid by you or refunded to you. No admin fee applies to an exchange. The replacement vehicle does not carry a new 30 day guarantee.",
-          `Refund: you may return the vehicle for a refund of the price paid, less the deductions in clause 6 and an admin fee of ${adminFee}.`,
+          "Exchange: you may exchange the vehicle for any other eligible vehicle in our stock at Bury or Chorley. Any price difference is paid by you or paid back to you. No exchange fee applies. This promise is an exchange, not a refund.",
+          "The replacement vehicle does not start a new 14 Day Exchange Promise.",
         ],
       },
       {
@@ -92,42 +89,41 @@ export function buildGuaranteeTermsDocument(): LegalDocument {
           "We inspect the vehicle on return against the handover condition report and photos you signed for, and the handover mileage.",
           "We may deduct: the cost of damage not recorded at handover, at the rates in our published damage charge schedule; excess mileage under clause 3.2; missing keys or items at replacement cost; and the cost of refuelling or recharging to the level at handover.",
           "We do not deduct for fair wear and tear consistent with the mileage covered.",
-          "We will tell you every deduction, with photos, before we pay the refund.",
+          "We will tell you every deduction, with photos, before the exchange is completed.",
           "The guarantee does not apply if the vehicle has been modified, involved in an accident, written off by an insurer, or has had its registration changed during the period. Any fault present at handover is dealt with under your statutory rights, not these terms.",
         ],
       },
       {
-        id: "refunds",
-        title: "7. Refunds",
+        id: "settlement",
+        title: "7. How the exchange is settled",
         paragraphs: [
-          `We pay refunds within ${refundDays} of the vehicle being returned and inspected, to the payment method you used.`,
-          "The refund covers the vehicle price paid by you, your reservation deposit, and any refundable products under clause 9, less deductions and the admin fee.",
-          "Delivery charges are refunded only where you are cancelling within your 14 day statutory cancellation right for a distance sale.",
+          `Once the vehicle is back and inspected, we complete the exchange, or pay any price difference back to you, within ${refundDays}.`,
+          "Any price difference is the price of the replacement vehicle against the price you paid for the original, less the deductions in clause 6. There is no exchange fee.",
+          "This promise does not refund the purchase. A statutory cancellation of a distance sale is handled separately, under the Consumer Contracts Regulations 2013.",
         ],
       },
       {
         id: "finance",
         title: "8. Vehicles bought on finance",
         paragraphs: [
-          "Exchange: we will submit a finance proposal for the replacement vehicle. Approval is at the lender's discretion. If finance is declined, you may choose a refund instead.",
-          "Refund within 14 days of your credit agreement: you are entitled to withdraw from the agreement under section 66A of the Consumer Credit Act 1974. We will settle the credit with the lender for you, including any interest accrued.",
-          "Refund from day 15 to day 30: we will settle your finance agreement in full with the lender, including any interest accrued, so nothing remains owed to the lender on that agreement.",
-          "In both cases we refund the money you paid to us directly, such as your deposit, less the deductions in clause 6 and the admin fee.",
+          "We submit a finance proposal for the replacement vehicle. Approval is at the lender's discretion.",
+          "Your right to withdraw from a credit agreement under section 66A of the Consumer Credit Act 1974 is separate from this promise. If you use that right, we settle the credit with the lender, including interest accrued.",
+          "On an exchange we settle the original agreement with the lender and arrange the replacement. Any money you paid us directly, such as a deposit, is applied to the new deal, less the deductions in clause 6.",
         ],
       },
       {
         id: "part-exchange",
         title: "9. Part exchange",
         paragraphs: [
-          "We do not guarantee to return your part exchange vehicle. We refund the agreed part exchange value in money instead.",
-          "If we settled outstanding finance on your part exchange, that settlement is not refunded, and any negative equity added to the deal is deducted from your refund.",
+          "We do not return your part exchange vehicle. Its agreed value stays in the new deal.",
+          "If we settled outstanding finance on your part exchange, that settlement stays in place. Any negative equity stays on the new deal.",
         ],
       },
       {
         id: "products",
         title: "10. Additional products",
         paragraphs: [
-          "Products sold with the vehicle, such as warranty, GAP insurance and paint protection, are cancelled when the vehicle is refunded. Each is refunded according to its own cancellation terms.",
+          "Products sold with the vehicle, such as warranty, GAP insurance and paint protection, move or end with the exchange according to their own terms.",
           "If we transferred a private registration to the vehicle at your request, any DVLA fee to move it back is payable by you.",
         ],
       },
@@ -141,8 +137,8 @@ export function buildGuaranteeTermsDocument(): LegalDocument {
       },
     ],
     related: [
-      { href: routes.thirtyDayGuarantee, label: "30 Day Guarantee" },
-      { href: routes.thirtyDayGuaranteeRequest, label: "Guarantee request form" },
+      { href: routes.thirtyDayGuarantee, label: "14 Day Exchange Promise" },
+      { href: routes.thirtyDayGuaranteeRequest, label: "Change of mind exchange" },
       { href: routes.vehiclePurchaseTerms, label: "Purchase terms" },
       { href: routes.distanceSelling, label: "Distance selling" },
       { href: routes.contact, label: "Contact Oakwood" },

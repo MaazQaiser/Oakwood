@@ -32,6 +32,21 @@ const nextConfig: NextConfig = {
         destination: "/problem-with-your-car",
         permanent: true,
       },
+      {
+        source: "/30-day-guarantee",
+        destination: "/14-day-exchange",
+        permanent: true,
+      },
+      {
+        source: "/30-day-guarantee/request",
+        destination: "/14-day-exchange/request",
+        permanent: true,
+      },
+      {
+        source: "/legal/30-day-guarantee",
+        destination: "/legal/14-day-exchange",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

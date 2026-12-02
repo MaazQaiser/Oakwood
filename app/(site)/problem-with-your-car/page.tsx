@@ -6,7 +6,7 @@ export const metadata = createPageMetadata({
   title: "Problem with your car",
   path: routes.problemWithYourCar,
   description:
-    "Report a problem with a car you bought from Oakwood — warranty faults, put-it-right cases, or 30 day guarantee requests.",
+    "Report a problem with a car you bought from Oakwood — warranty faults, put-it-right cases, or a 14 day exchange request.",
 });
 
 export default async function Page({

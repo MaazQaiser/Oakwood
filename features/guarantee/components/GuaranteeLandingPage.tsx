@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { IconArrow } from "@/components/ui/icons";
 import { Container, Section } from "@/components/layout/Container";
 import { FAQAccordion } from "@/features/support/components/FAQAccordion";
-import { routes } from "@/config/routes";
+import { getPromiseStockUrl, routes } from "@/config/routes";
 import { cn } from "@/lib/cn";
 import { guaranteeCopy } from "@/lib/guarantee/copy";
 import { createBreadcrumbs } from "@/lib/seo";
@@ -116,7 +116,7 @@ export function GuaranteeLandingPage() {
     <PageBannerScope
       breadcrumbs={createBreadcrumbs([
         { label: "Home", href: routes.home },
-        { label: "30 Day Guarantee", href: routes.thirtyDayGuarantee },
+        { label: "14 Day Exchange Promise", href: routes.thirtyDayGuarantee },
       ])}
     >
       <JsonLd data={createFaqJsonLd(faqItems)} />
@@ -126,7 +126,7 @@ export function GuaranteeLandingPage() {
         actions={
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <HeroCta
-              href={routes.usedCars}
+              href={getPromiseStockUrl()}
               label={guaranteeCopy.browseCta}
               variant="primary"
             />
@@ -335,7 +335,7 @@ export function GuaranteeLandingPage() {
             })}
           </div>
           <p className="mt-8">
-            <Button href={routes.usedCars}>{guaranteeCopy.browseCta}</Button>
+            <Button href={getPromiseStockUrl()}>{guaranteeCopy.browseCta}</Button>
           </p>
         </Container>
       </Section>

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
 import { Field, Input, Select, Textarea } from "@/components/forms/FormControls";
@@ -22,7 +23,6 @@ import {
   collectionChargeForDistance,
   excessMilesUsed,
   formatGuaranteeMoney,
-  refundAdminFeeLabel,
 } from "@/lib/guarantee/format";
 import { GUARANTEE_HANDOVERS } from "@/lib/guarantee/handovers";
 import { mockVehicles } from "@/lib/mock/data";
@@ -59,6 +59,7 @@ function readFileAsDataUrl(file: File): Promise<string> {
 }
 
 export function GuaranteeRequestForm() {
+  const router = useRouter();
   const { stockIds } = useSavedVehicles();
   const [pending, startTransition] = useTransition();
   const [registration, setRegistration] = useState("");
@@ -83,6 +84,8 @@ export function GuaranteeRequestForm() {
     charge: number;
   } | null>(null);
   const [preferredDate, setPreferredDate] = useState(tomorrowIso());
+  const [orderNumber, setOrderNumber] = useState("");
+  const [bestContactTime, setBestContactTime] = useState("");
   const [insured, setInsured] = useState(false);
   const [noAccident, setNoAccident] = useState(false);
   const [allKeys, setAllKeys] = useState(false);
@@ -161,6 +164,16 @@ export function GuaranteeRequestForm() {
       setError("Match a registration and choose a reason before submitting.");
       return;
     }
+    if (reason === "fault") {
+      router.push(`${routes.problemWithYourCar}?need=put-right`);
+      return;
+    }
+    if (mileageSummary && !mileageSummary.eligible) {
+      setError(
+        `Above ${guaranteeConfig.excessMileageLimit} miles this exchange is not available.`,
+      );
+      return;
+    }
     setError(null);
     startTransition(() => {
       void submitGuaranteeRequestAction({
@@ -169,7 +182,9 @@ export function GuaranteeRequestForm() {
         email,
         mobile,
         currentMileage: Number(currentMileage),
-        choice,
+        choice: "exchange",
+        orderNumber: orderNumber.trim() || undefined,
+        bestContactTime: bestContactTime.trim() || undefined,
         reason,
         reasonDetail: reason === "other" ? reasonDetail : undefined,
         photos,
@@ -205,10 +220,10 @@ export function GuaranteeRequestForm() {
           prototype, keep this reference and open the staff screen to progress
           the request.
         </p>
-        <ol className="list-decimal space-y-2 pl-5 text-body-sm text-muted">
+          <ol className="list-decimal space-y-2 pl-5 text-body-sm text-muted">
           <li>A sales advisor calls within 1 working day.</li>
-          <li>Return is booked once the exchange conversation is complete.</li>
-          <li>Refunds, if chosen, follow inspection.</li>
+          <li>You agree the replacement car. There is no exchange fee.</li>
+          <li>The return is booked once that conversation is complete.</li>
         </ol>
         <div className="flex flex-wrap gap-3">
           <Button href={routes.guaranteeRequests}>Open staff requests</Button>
@@ -236,19 +251,16 @@ export function GuaranteeRequestForm() {
               </button>
               {" — "}
               {item.saleType === "retail"
-                ? item.previousGuaranteeRefundAtIso
-                  ? "prior refund (exchange only)"
-                  : item.finance
-                    ? "finance + part exchange"
-                    : item.handoverDateIso <
-                        new Date(
-                          Date.now() -
-                            guaranteeConfig.periodDays * 86400000,
-                        )
-                          .toISOString()
-                          .slice(0, 10)
-                      ? `outside ${guaranteeConfig.periodDays} days`
-                      : "eligible cash"
+                ? item.finance
+                  ? "finance + part exchange"
+                  : item.handoverDateIso <
+                      new Date(
+                        Date.now() - guaranteeConfig.periodDays * 86400000,
+                      )
+                        .toISOString()
+                        .slice(0, 10)
+                    ? `outside ${guaranteeConfig.periodDays} days`
+                    : "eligible"
                 : item.saleType}
             </li>
           ))}
@@ -274,13 +286,6 @@ export function GuaranteeRequestForm() {
             tone={eligibility.ok ? "info" : "warning"}
           >
             <p>{eligibility.message}</p>
-            {eligibility.refundBlockedByPriorRefund ? (
-              <p className="mt-2">
-                A refund has already been used in the last{" "}
-                {guaranteeConfig.refundsPerCustomerMonths} months. Exchange is
-                still available.
-              </p>
-            ) : null}
           </Alert>
         ) : null}
       </section>
@@ -308,6 +313,21 @@ export function GuaranteeRequestForm() {
                 onChange={(e) => setMobile(e.target.value)}
               />
             </Field>
+            <Field label="Order number (optional)" htmlFor="guar-order">
+              <Input
+                id="guar-order"
+                value={orderNumber}
+                onChange={(e) => setOrderNumber(e.target.value)}
+              />
+            </Field>
+            <Field label="Best contact time (optional)" htmlFor="guar-time">
+              <Input
+                id="guar-time"
+                value={bestContactTime}
+                onChange={(e) => setBestContactTime(e.target.value)}
+                placeholder="For example, weekday afternoons"
+              />
+            </Field>
             <Field label="Current mileage" htmlFor="guar-miles">
               <Input
                 id="guar-miles"
@@ -318,50 +338,29 @@ export function GuaranteeRequestForm() {
             </Field>
             {mileageSummary ? (
               <p className="text-body-sm text-muted">
-                {mileageSummary.used} miles used against{" "}
-                {guaranteeConfig.mileageAllowance}. Excess{" "}
-                {mileageSummary.excess} mile(s)
-                {routeIsStatutory
-                  ? " — no excess charge on a statutory route."
-                  : mileageSummary.excess > 0
-                    ? ` · ${formatGuaranteeMoney(mileageSummary.charge)} charge on a refund.`
-                    : "."}
+                {mileageSummary.eligible
+                  ? mileageSummary.excess > 0
+                    ? `${mileageSummary.used} miles used. ${formatGuaranteeMoney(mileageSummary.charge)} at £1 per mile from 501 to ${guaranteeConfig.excessMileageLimit}.`
+                    : `${mileageSummary.used} miles used, within the ${guaranteeConfig.mileageAllowance} mile allowance.`
+                  : `${mileageSummary.used} miles used. Above ${guaranteeConfig.excessMileageLimit} miles this exchange is not available.`}
               </p>
             ) : null}
 
-            <fieldset className="space-y-2">
-              <legend className="text-label">Exchange or refund</legend>
-              <label className="flex items-center gap-2 text-body-sm">
-                <input
-                  type="radio"
-                  name="choice"
-                  checked={choice === "exchange"}
-                  onChange={() => setChoice("exchange")}
-                />
-                Exchange (listed first, no admin fee)
-              </label>
-              <label className="flex items-center gap-2 text-body-sm">
-                <input
-                  type="radio"
-                  name="choice"
-                  checked={choice === "refund"}
-                  disabled={Boolean(eligibility.refundBlockedByPriorRefund)}
-                  onChange={() => setChoice("refund")}
-                />
-                Refund
-                {eligibility.refundBlockedByPriorRefund
-                  ? " (not available — prior refund in 12 months)"
-                  : ` (${refundAdminFeeLabel()} admin fee)`}
-              </label>
-            </fieldset>
+            <p className="text-body-sm text-muted">
+              This request is an exchange, with no exchange fee. It is not a refund.
+            </p>
 
             <Field label="Reason" htmlFor="guar-reason">
               <Select
                 id="guar-reason"
                 value={reason}
-                onChange={(e) =>
-                  setReason(e.target.value as GuaranteeReasonCode | "")
-                }
+                onChange={(e) => {
+                  const next = e.target.value as GuaranteeReasonCode | "";
+                  setReason(next);
+                  if (next === "fault") {
+                    router.push(`${routes.problemWithYourCar}?need=put-right`);
+                  }
+                }}
               >
                 <option value="">Choose a reason</option>
                 {GUARANTEE_REASON_OPTIONS.map((option) => (
@@ -371,6 +370,22 @@ export function GuaranteeRequestForm() {
                 ))}
               </Select>
             </Field>
+            {reason === "fault" ? (
+              <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                <Link
+                  href={`${routes.problemWithYourCar}?need=put-right`}
+                  className="text-primary no-underline hover:underline"
+                >
+                  Report a fault
+                </Link>
+                <Link
+                  href={routes.distanceSelling}
+                  className="text-primary no-underline hover:underline"
+                >
+                  Cancel a distance purchase
+                </Link>
+              </div>
+            ) : null}
             {reason === "other" ? (
               <Field label="Tell us more" htmlFor="guar-detail">
                 <Textarea
@@ -381,12 +396,11 @@ export function GuaranteeRequestForm() {
               </Field>
             ) : null}
             {routeIsStatutory ? (
-              <Alert title="Statutory route" tone="info">
+              <Alert title="Use the fault route" tone="info">
                 <p>
-                  A fault or problem is logged as statutory. No admin fee or
-                  mileage deductions apply. Aftersales is alerted. You can also
-                  tell us about a statutory cancellation by phone, email or
-                  letter — the form is not required for that.
+                  A fault or problem is not handled on this exchange form. Use
+                  Report a fault. For a distance purchase, use Cancel a distance
+                  purchase.
                 </p>
               </Alert>
             ) : null}
@@ -594,9 +608,11 @@ export function GuaranteeRequestForm() {
             </Alert>
           ) : null}
 
-          <Button type="button" className="w-full" busy={pending} onClick={submit}>
-            Submit guarantee request
-          </Button>
+          {reason === "fault" ? null : (
+            <Button type="button" className="w-full" busy={pending} onClick={submit}>
+              Request an exchange
+            </Button>
+          )}
           <p className="text-caption text-muted">
             {guaranteeCopy.footerLine}{" "}
             <Link

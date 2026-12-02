@@ -2,7 +2,6 @@ import type { Location } from "@/types/vehicle";
 
 export type LocationServiceKey =
   | "used-cars"
-  | "used-vans"
   | "finance"
   | "part-exchange"
   | "servicing"

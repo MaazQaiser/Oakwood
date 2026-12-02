@@ -12,6 +12,7 @@ import { VehicleAvailabilityBadge } from "@/components/vehicle/VehicleAvailabili
 import { formatNumber, formatPounds } from "@/lib/format/money";
 import { getVehicleUrl } from "@/config/routes";
 import { isVehicleGuaranteeEligible } from "@/lib/guarantee/eligibility";
+import { guaranteeCopy } from "@/lib/guarantee/copy";
 import {
   hasVehiclePriceDrop,
   vehiclePriceDropAmount,
@@ -98,7 +99,7 @@ export function VehicleCard({
   financeActions,
   imagePriority = false,
   featured = false,
-  term = 48,
+  term = 60,
   financeType = "pcp",
   priceView = "monthly",
   copyInset = false,
@@ -179,7 +180,7 @@ export function VehicleCard({
           ) : null}
           {isVehicleGuaranteeEligible(vehicle) ? (
             <span className="inline-flex items-center rounded-full bg-navy px-2.5 py-1 text-caption font-semibold text-white">
-              30 Day Guarantee
+              {guaranteeCopy.badgeTitle}
             </span>
           ) : null}
         </div>

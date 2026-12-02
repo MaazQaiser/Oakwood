@@ -1,7 +1,9 @@
 import type { FinanceType } from "@/types/vehicle-detail";
 
 export const ILLUSTRATION_BASE_DEPOSIT = 1000;
-export const ILLUSTRATION_BASE_TERM = 48;
+/** Stock monthly figures are PCP quotes at this term and the base deposit. */
+export const ILLUSTRATION_BASE_TERM = 60;
+export const ILLUSTRATION_HP_TERM = 84;
 
 export function illustrateFinance({
   cashPrice,
@@ -30,7 +32,7 @@ export function illustrateFinance({
     Math.max(0, cashPrice - safeDeposit) + Math.max(0, negativeEquity);
   const baseFinanced = Math.max(1, cashPrice - ILLUSTRATION_BASE_DEPOSIT);
   const termFactor = ILLUSTRATION_BASE_TERM / Math.max(12, term);
-  const typeFactor = financeType === "pcp" ? 0.86 : 1;
+  const typeFactor = 1;
   const monthlyPayment = Math.max(
     1,
     Math.round(

@@ -22,7 +22,7 @@ export const aboutStory: TrustSection = {
 
 export const aboutWhatWeDo: TrustSection = {
   title: "What we do",
-  body: "Check finance eligibility without affecting your credit score, browse used cars and vans, build a deal, part-exchange your current car, reserve online, and book aftersales at our showrooms.",
+  body: "Check finance eligibility without affecting your credit score, browse used cars, build a deal, part-exchange your current car, reserve online, and book aftersales at our showrooms.",
 };
 
 export const aboutCustomerExperience: TrustSection = {

@@ -12,7 +12,10 @@ import { Button } from "@/components/ui/Button";
 import { getVehicleUrl } from "@/config/routes";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 import { getDepositGap, getFinanceDisplayState } from "@/lib/finance/display";
-import { getIllustratedMonthly } from "@/lib/finance/illustration";
+import {
+  ILLUSTRATION_BASE_TERM,
+  getIllustratedMonthly,
+} from "@/lib/finance/illustration";
 import { getVanSearchEvents } from "@/features/vans/analytics";
 import type { CustomerFinanceMode } from "@/features/eligibility/CustomerFinanceProvider";
 import type { ListingPriceView } from "@/lib/vehicles/searchCopy";
@@ -26,7 +29,7 @@ export function VehicleGrid({
   financeMode,
   maxAdvance,
   deposit = 0,
-  term = 48,
+  term = ILLUSTRATION_BASE_TERM,
   onAdjustDeposit,
   onViewAffordable,
   category = "car",

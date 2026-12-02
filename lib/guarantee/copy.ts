@@ -5,7 +5,6 @@ import {
   freeCollectionRadiusLabel,
   guaranteeMileageLabel,
   guaranteePeriodLabel,
-  refundAdminFeeLabel,
   refundPaymentDaysLabel,
   returnWithinHoursLabel,
 } from "@/lib/guarantee/format";
@@ -14,7 +13,6 @@ import { homeStockProofLead } from "@/lib/home/inventory";
 const period = () => guaranteePeriodLabel();
 const miles = () => guaranteeMileageLabel();
 const excess = () => excessMileageChargeLabel();
-const adminFee = () => refundAdminFeeLabel();
 const freeRadius = () => freeCollectionRadiusLabel();
 const collectionRate = () => collectionChargePerMileLabel();
 const refundDays = () => refundPaymentDaysLabel();
@@ -32,13 +30,13 @@ export function guaranteeStockShortLabel(): string {
 }
 
 export const guaranteeCopy = {
-  programmeName: "30 Day Exchange or Money Back Guarantee",
-  badgeTitle: "30 Day Exchange or Money Back",
+  programmeName: "14 Day Exchange Promise",
+  badgeTitle: "14 Day Exchange",
   get badgeDetail() {
-    return `Live with it for ${period()} or ${miles()}. Swap it or get your money back. Conditions apply.`;
+    return `Live with it for ${period()} or ${miles()}. Exchange it with no fee. This is an exchange, not a refund.`;
   },
   get vehiclePanel() {
-    return `Not sure? Take ${guaranteeConfig.periodDays} days. Swap to any car in stock with no fee, or return it for a refund. Finance handled for you.`;
+    return `Not sure? Take ${guaranteeConfig.periodDays} days or ${miles()}. Exchange it for another Oakwood car with no fee. This is an exchange, not a refund.`;
   },
   get checkoutTick() {
     return `I have read the ${guaranteeCopy.programmeName} terms. I understand they are in addition to my legal rights.`;
@@ -47,22 +45,22 @@ export const guaranteeCopy = {
     return `Your ${guaranteeConfig.periodDays} day guarantee starts on the day you collect or receive your car and ends after ${period()} or ${miles()}. To use it, complete the online guarantee request form.`;
   },
   get metaDescription() {
-    return `Every eligible Oakwood car comes with a 30 Day Exchange or Money Back Guarantee: ${period()} or ${miles()} to make sure it is right.`;
+    return `Every eligible Oakwood car comes with a 14 Day Exchange Promise: ${period()} or ${miles()}, no exchange fee. It is an exchange, not a refund.`;
   },
   get adLine() {
     return `${guaranteeConfig.periodDays} days to love it, or swap it. ${guaranteeStockShortLabel()} on finance.`;
   },
   get headline() {
-    return `Live with it for ${period()}. Not right? Swap it or get your money back.`;
+    return `Live with it for ${period()}. Not right? Exchange it.`;
   },
   get subheadline() {
-    return `Every eligible Oakwood car comes with our 30 Day Exchange or Money Back Guarantee, with up to ${miles()} to make sure it fits your life.`;
+    return `Every eligible Oakwood car comes with our 14 Day Exchange Promise, with up to ${miles()}. It is an exchange, not a refund.`;
   },
   get intro() {
-    return `A test drive round the block tells you very little. The school run, the commute, the weekend away tell you everything. That's why we give you ${guaranteeConfig.periodDays} days to live with your car. If it isn't right, choose another from our ${guaranteeStockShortLabel()}, or hand it back for a refund.`;
+    return `A test drive round the block tells you very little. The school run, the commute, the weekend away tell you everything. That's why we give you ${guaranteeConfig.periodDays} days or ${miles()} to live with your car. If it isn't right, exchange it for another from our ${guaranteeStockShortLabel()}. There is no exchange fee. This is an exchange, not a refund.`;
   },
-  browseCta: "Browse cars with the 30 Day Guarantee",
-  requestCta: "Start a guarantee request",
+  browseCta: "Browse eligible cars",
+  requestCta: "Request an exchange",
   get footerLine() {
     return `Conditions apply. ${guaranteeConfig.periodDays} days or ${miles()}, whichever comes first. See full terms.`;
   },
@@ -81,8 +79,8 @@ export const guaranteeCopy = {
         body: `Complete our online guarantee request form within ${guaranteeConfig.periodDays} days. You get a reference number straight away.`,
       },
       {
-        title: "Swap or refund",
-        body: `Pick another car from our stock with no admin fee, or return it for a refund, paid within ${refundDays()} of the car coming back.`,
+        title: "Exchange it",
+        body: "Pick another car from our stock. There is no exchange fee. This promise is an exchange, not a refund.",
       },
     ] as const;
   },
@@ -97,7 +95,7 @@ export const guaranteeCopy = {
     },
     {
       title: "No hidden deductions",
-      body: "We inspect the car against the handover photos and report you signed. Any charge is shown to you before your refund is paid.",
+      body: "We inspect the car against the handover photos and report you signed. Any charge is shown to you before the exchange is completed.",
     },
     {
       title: "Your legal rights stay in full",
@@ -110,7 +108,7 @@ export const guaranteeCopy = {
         id: "which-cars",
         question: "Which cars are covered?",
         answer:
-          "Every car showing the 30 Day Guarantee badge, bought by a private customer. Trade sales and cars sold as seen are not covered.",
+          "Every car showing the 14 Day Exchange badge, bought by a private customer from Bury or Chorley. Trade sales and cars sold as seen are not covered.",
       },
       {
         id: "when-starts",
@@ -120,24 +118,24 @@ export const guaranteeCopy = {
       {
         id: "over-miles",
         question: `What if I go over ${miles()}?`,
-        answer: `You can still use the guarantee. Each extra mile is charged at ${excess()} and taken off your refund.`,
+        answer: `The allowance is ${miles()}. From 501 to ${guaranteeConfig.excessMileageLimit} miles, each extra mile is charged at ${excess()}. Above ${guaranteeConfig.excessMileageLimit} miles the exchange is not available.`,
       },
       {
         id: "fee",
         question: "Is there a fee?",
-        answer: `No fee to exchange. A ${adminFee()} admin fee applies if you choose a refund instead.`,
+        answer: "No exchange fee. This promise is an exchange for another Oakwood car, not a refund.",
       },
       {
         id: "finance",
         question: "My car is on finance. What happens?",
         answer:
-          "If you exchange, we arrange finance on the new car, subject to the lender's approval. If you take a refund, we settle the agreement with the lender for you, including any interest, and refund your deposit less any deductions.",
+          "We arrange finance on the replacement car, subject to the lender's approval, and settle the original agreement with the lender. Your deposit is applied to the new deal, less any deductions we have shown you.",
       },
       {
         id: "part-exchange",
         question: "What about my part exchange?",
         answer:
-          "We will usually have sold it already, so we refund the agreed part exchange value in money rather than return the car.",
+          "We will usually have sold it already, so we do not return it. Its agreed value stays in the new deal.",
       },
       {
         id: "return",
@@ -145,15 +143,15 @@ export const guaranteeCopy = {
         answer: `You can return it to the site you bought from. We collect free within ${freeRadius()} of that site. Further than that, collection is ${collectionRate()} per mile for the round trip.`,
       },
       {
-        id: "refund-speed",
-        question: "How fast is my refund?",
-        answer: `Within ${refundDays()} of the car coming back and being inspected, to the payment method you used.`,
+        id: "settlement-speed",
+        question: "How quickly is the exchange completed?",
+        answer: `Within ${refundDays()} of the car coming back and being inspected. Any price difference is paid back to the payment method you used.`,
       },
       {
         id: "deductions",
         question: "What could be deducted?",
         answer:
-          "Only damage not shown on your handover report, extra miles, missing keys or items, and a car returned with less fuel or charge than at handover. We show you every charge before we pay the refund.",
+          "Only damage not shown on your handover report, extra miles, missing keys or items, and a car returned with less fuel or charge than at handover. We show you every charge before the exchange is completed.",
       },
       {
         id: "legal-rights",
@@ -169,15 +167,15 @@ export const guaranteeCopy = {
   get howItWorksJourneyStep() {
     return {
       number: "8",
-      title: "30 Day Guarantee",
-      copy: `Eligible cars come with ${period()} or ${miles()} to live with the car. Swap with no fee, or return for a refund. Conditions apply.`,
-      cta: "30 Day Guarantee",
+      title: "14 Day Exchange Promise",
+      copy: `Eligible cars come with ${period()} or ${miles()} to live with the car. Exchange it with no fee. This is an exchange, not a refund.`,
+      cta: "14 Day Exchange Promise",
     };
   },
   get whatToExpectSentence() {
     return ` Eligible cars include the ${guaranteeCopy.programmeName}: ${period()} or ${miles()}, whichever comes first.`;
   },
   get proofDetail() {
-    return `${period()} or ${miles()}. Swap or get your money back.`;
+    return `${period()} or ${miles()}. An exchange, not a refund.`;
   },
 };

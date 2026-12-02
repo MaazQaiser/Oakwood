@@ -62,7 +62,22 @@ export function getLocationName(locationSlug?: string): string | undefined {
     return undefined;
   }
 
-  return getStockLocation(locationSlug)?.name ?? titleFromSlug(locationSlug);
+  const names = locationSlug
+    .split(",")
+    .map((slug) => slug.trim())
+    .filter(Boolean)
+    .map((slug) => getStockLocation(slug)?.name ?? titleFromSlug(slug));
+
+  if (names.length === 0) {
+    return undefined;
+  }
+  if (names.length === 1) {
+    return names[0];
+  }
+  if (names.length === 2) {
+    return `${names[0]} and ${names[1]}`;
+  }
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
 export function getInventoryTitle(

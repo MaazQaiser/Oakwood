@@ -729,7 +729,7 @@ export const legalHubItems: LegalHubItem[] = [
     href: routes.problemWithYourCar,
     label: "Problem with your car?",
     description:
-      "How to raise a complaint, warranty claim or 30 day request. That page is the source of truth for complaint handling.",
+      "How to raise a complaint, warranty claim or 14 day exchange request. That page is the source of truth for complaint handling.",
   },
 ];
 
@@ -748,5 +748,5 @@ export const nestedLegalSlugs = [
   "reservation",
   "cancellation-refund",
   "delivery",
-  "30-day-guarantee",
+  "14-day-exchange",
 ] as const;

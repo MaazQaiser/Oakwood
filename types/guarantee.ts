@@ -90,6 +90,8 @@ export interface GuaranteeRequestRecord {
   name: string;
   email: string;
   mobile: string;
+  orderNumber?: string;
+  bestContactTime?: string;
   registration: string;
   currentMileage: number;
   excessMiles: number;

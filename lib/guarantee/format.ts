@@ -63,11 +63,13 @@ export function excessMilesUsed(
   currentMileage: number,
   handoverMileage: number,
   allowance: number = guaranteeConfig.mileageAllowance,
-): { used: number; excess: number; charge: number } {
+  limit: number = guaranteeConfig.excessMileageLimit,
+): { used: number; excess: number; charge: number; eligible: boolean } {
   const used = Math.max(0, currentMileage - handoverMileage);
-  const excess = Math.max(0, used - allowance);
-  const charge = excess * guaranteeConfig.excessMileageChargePerMile;
-  return { used, excess, charge };
+  const eligible = used <= limit;
+  const excess = eligible ? Math.max(0, used - allowance) : Math.max(0, used - allowance);
+  const charge = eligible ? excess * guaranteeConfig.excessMileageChargePerMile : 0;
+  return { used, excess, charge, eligible };
 }
 
 export function formatGuaranteeMoney(amount: number): string {

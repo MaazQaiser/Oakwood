@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container, Section } from "@/components/layout/Container";
 import { IconArrow } from "@/components/ui/icons";
-import { routes } from "@/config/routes";
+import { getPromiseStockUrl } from "@/config/routes";
 
 const POINTS = [
   {
@@ -39,7 +39,7 @@ export function HomeExchangePromise() {
             </p>
           </div>
           <Link
-            href={routes.usedCars}
+            href={getPromiseStockUrl()}
             className="inline-flex h-12 w-fit items-center gap-3 rounded-full bg-[#002852] py-1 pr-1 pl-5 text-sm font-semibold text-white no-underline hover:bg-[#001c3d]"
           >
             Browse cars

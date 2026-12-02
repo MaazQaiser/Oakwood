@@ -106,8 +106,8 @@ export const routes = {
   complaints: "/complaints",
   problemWithYourCar: "/problem-with-your-car",
   electricCars: "/electric-cars",
-  thirtyDayGuarantee: "/30-day-guarantee",
-  thirtyDayGuaranteeRequest: "/30-day-guarantee/request",
+  thirtyDayGuarantee: "/14-day-exchange",
+  thirtyDayGuaranteeRequest: "/14-day-exchange/request",
   guaranteeRequests: "/guarantee-requests",
   pricePromise: "/price-promise",
   careers: "/careers",
@@ -134,7 +134,7 @@ export const routes = {
   reservationTerms: "/legal/reservation",
   cancellationRefund: "/legal/cancellation-refund",
   deliveryTerms: "/legal/delivery",
-  thirtyDayGuaranteeTerms: "/legal/30-day-guarantee",
+  thirtyDayGuaranteeTerms: "/legal/14-day-exchange",
 
   designSystem: "/design-system",
 } as const;
@@ -264,6 +264,11 @@ export function getSearchUrl(
 
   const query = searchParams.toString();
   return query ? `${routes.search}?${query}` : routes.search;
+}
+
+/** Eligible 14 Day Exchange cars at the Bury and Chorley showrooms. */
+export function getPromiseStockUrl(): string {
+  return getSearchUrl({ promise: "1", location: "bury,chorley" });
 }
 
 export function getMakeUrl(

@@ -27,7 +27,7 @@ import {
 } from "@/lib/vehicles/search";
 import { getMakes, getModels, uniqueValues } from "@/lib/vehicles/labels";
 import { getSearchCopy } from "@/lib/vehicles/searchCopy";
-import { showrooms, stockLocations } from "@/config/locations";
+import { showrooms } from "@/config/locations";
 import { getEligibilityUrl } from "@/config/routes";
 import type { CustomerFinanceMode } from "@/features/eligibility/CustomerFinanceProvider";
 import type { VehicleCategory } from "@/types/vehicle";
@@ -86,7 +86,7 @@ export function FilterFields({
     category === "van"
       ? uniqueValues((vehicle) => vehicle.seats, category)
       : ["2", "4", "5", "7"];
-  const locations = category === "van" ? showrooms : stockLocations;
+  const locations = showrooms;
   const selectedFuels = splitFilterValues(query.fuel);
   const selectedTransmissions = splitFilterValues(query.transmission);
   const selectedBodies = splitFilterValues(query.body_style);

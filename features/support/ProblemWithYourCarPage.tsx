@@ -45,8 +45,8 @@ const CHOICES: Array<{
   },
   {
     id: "thirty-day",
-    title: "30 day swap or return",
-    body: "Use the 30 Day Guarantee request form if your car is eligible.",
+    title: "14 Day Exchange",
+    body: "Use the change of mind exchange form if your car is eligible. It is an exchange, not a refund.",
     hint: "Guarantee",
     icon: ArrowLeftRight,
     tone: "surface",
@@ -193,7 +193,18 @@ export function ProblemWithYourCarPage({
           </div>
 
           {selected === "put-right" ? (
-            <PutRightComplaintForm telephone={telephone} />
+            <div className="space-y-4">
+              <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                <span className="text-ink">Report a fault</span>
+                <Link
+                  href={routes.distanceSelling}
+                  className="text-primary no-underline hover:underline"
+                >
+                  Cancel a distance purchase
+                </Link>
+              </p>
+              <PutRightComplaintForm telephone={telephone} />
+            </div>
           ) : null}
 
           {selected === "warranty" ? (
@@ -209,13 +220,12 @@ export function ProblemWithYourCarPage({
           {selected === "thirty-day" ? (
             <article className="overflow-hidden rounded-[22px] border border-border/80 bg-[linear-gradient(145deg,var(--oak-navy)_0%,#004e82_100%)] p-6 text-white md:p-8">
               <p className="text-caption font-semibold uppercase tracking-[0.12em] text-white/65">
-                30 Day Guarantee
+                14 Day Exchange Promise
               </p>
-              <h3 className="mt-2 text-h3 text-white">Swap it or get your money back</h3>
+              <h3 className="mt-2 text-h3 text-white">Exchange it, with no fee</h3>
               <p className="mt-3 max-w-xl text-body-sm leading-relaxed text-white/85">
-                If your car is eligible, use the dedicated guarantee request form
-                so we can review swap or return options with a reference number
-                straight away.
+                If your car is eligible, request a change of mind exchange. It is
+                an exchange, not a refund. You get a reference number straight away.
               </p>
               <div className="mt-6">
                 <Button href={routes.thirtyDayGuaranteeRequest}>

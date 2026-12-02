@@ -33,7 +33,7 @@ export function checkGuaranteeEligibility(
         ok: false,
         reason: "sold_as_seen",
         message:
-          "This car was sold as seen, so the 30 Day Guarantee does not apply. Your statutory rights still stand.",
+          "This car was sold as seen, so the 14 Day Exchange Promise does not apply. Your statutory rights still stand.",
         sale,
       };
     }
@@ -41,7 +41,7 @@ export function checkGuaranteeEligibility(
       ok: false,
       reason: "trade",
       message:
-        "This was a trade sale, so the 30 Day Guarantee does not apply. Your statutory rights still stand.",
+        "This was a trade sale, so the 14 Day Exchange Promise does not apply. Your statutory rights still stand.",
       sale,
     };
   }

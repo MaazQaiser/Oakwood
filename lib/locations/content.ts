@@ -1,7 +1,6 @@
 import {
   getBookingUrl,
   getLocationStockUrl,
-  getUsedVansUrl,
   routes,
 } from "@/config/routes";
 import type { LocationServiceItem, LocationServiceKey } from "@/types/locations";
@@ -19,13 +18,6 @@ export const locationServiceCatalog: Record<LocationServiceKey, LocationServiceI
     copy: "Browse used cars available at this Oakwood location.",
     href: routes.usedCars,
     cta: "View cars",
-  },
-  "used-vans": {
-    key: "used-vans",
-    title: "Used vans",
-    copy: "See vans listed with Oakwood.",
-    href: getUsedVansUrl(),
-    cta: "View vans",
   },
   finance: {
     key: "finance",

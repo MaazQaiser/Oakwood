@@ -39,6 +39,7 @@ export interface SearchQuery {
   page?: string;
   need?: string;
   price_drops?: string;
+  promise?: string;
   min_range?: string;
   max_charge?: string;
   road_tax?: string;
@@ -88,6 +89,7 @@ const SEARCH_KEYS: Array<keyof SearchQuery> = [
   "page",
   "need",
   "price_drops",
+  "promise",
   "min_range",
   "max_charge",
   "road_tax",

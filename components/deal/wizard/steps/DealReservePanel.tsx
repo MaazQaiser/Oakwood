@@ -59,7 +59,7 @@ export function DealReservePanel({ onBack }: { onBack: () => void }) {
                   href={routes.thirtyDayGuaranteeTerms}
                   className="text-primary underline-offset-4 hover:underline"
                 >
-                  30 Day Guarantee terms
+                  14 Day Exchange Promise terms
                 </a>
               </>
             ) : null}

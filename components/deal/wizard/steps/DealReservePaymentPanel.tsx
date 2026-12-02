@@ -118,7 +118,7 @@ export function DealReservePaymentPanel({ onBack }: { onBack: () => void }) {
 
     if (!guaranteeTermsAccepted) {
       setGuaranteeTermsError(
-        "Read and accept the 30 Day Guarantee terms to continue.",
+        "Read and accept the 14 Day Exchange Promise terms to continue.",
       );
       return;
     }

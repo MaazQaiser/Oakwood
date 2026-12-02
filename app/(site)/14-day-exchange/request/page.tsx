@@ -7,23 +7,23 @@ import { createBreadcrumbs } from "@/lib/seo";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Guarantee request",
+  title: "Change of mind exchange",
   path: routes.thirtyDayGuaranteeRequest,
   description:
-    "Start a 30 Day Exchange or Money Back Guarantee request. You get a reference number straight away.",
+    "Request a 14 Day Exchange. You get a reference number straight away.",
 });
 
 export default function Page() {
   const breadcrumbs = createBreadcrumbs([
     { label: "Home", href: routes.home },
-    { label: "30 Day Guarantee", href: routes.thirtyDayGuarantee },
+    { label: "14 Day Exchange Promise", href: routes.thirtyDayGuarantee },
     { label: "Request", href: routes.thirtyDayGuaranteeRequest },
   ]);
 
   return (
     <>
       <PageBanner
-        title="Guarantee request"
+        title="Change of mind exchange"
         description={`Tell us online within the guarantee period. ${guaranteeCopy.badgeDetail}`}
         breadcrumbs={breadcrumbs}
         width="narrow"

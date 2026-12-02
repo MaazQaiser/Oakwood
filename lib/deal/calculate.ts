@@ -91,7 +91,7 @@ function mockMonthlyPayment(options: {
 }): number {
   const baseFinanced = Math.max(1, options.vehiclePrice - ILLUSTRATION_BASE_DEPOSIT);
   const termFactor = ILLUSTRATION_BASE_TERM / Math.max(12, options.term);
-  const typeFactor = options.financeType === "pcp" ? 0.86 : 1;
+  const typeFactor = 1;
   const aprFactor =
     options.apr && options.apr > 0 ? options.apr / MOCK_APR_BASE : 1;
   return Math.max(

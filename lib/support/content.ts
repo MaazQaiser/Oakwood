@@ -94,7 +94,7 @@ export const supportFaqCategories: Array<{
   { value: "servicing", label: "Servicing" },
   { value: "mot", label: "MOT" },
   { value: "warranty", label: "Warranty" },
-  { value: "guarantee", label: "30 Day Guarantee" },
+  { value: "guarantee", label: "14 Day Exchange Promise" },
   { value: "journey", label: "Your journey" },
 ];
 
@@ -137,7 +137,7 @@ export const supportPathways: SupportPathway[] = [
   {
     href: routes.problemWithYourCar,
     title: "Problem with your car?",
-    body: "Raise a complaint, warranty claim or 30 day request online.",
+    body: "Raise a complaint, warranty claim or 14 day exchange request online.",
   },
 ];
 
@@ -275,7 +275,7 @@ export const supportFaqs: SupportFaqItem[] = [
   ...guaranteeCopy.faqs.map((item) =>
     faq(`guarantee-${item.id}`, "guarantee", item.question, item.answer, {
       href: routes.thirtyDayGuarantee,
-      hrefLabel: "30 Day Guarantee",
+      hrefLabel: "14 Day Exchange Promise",
     }),
   ),
 ];

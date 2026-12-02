@@ -4,8 +4,10 @@
  * Do not copy these literals into product UI — import this config.
  */
 export const guaranteeConfig = {
-  periodDays: 30,
-  mileageAllowance: 750,
+  periodDays: 14,
+  mileageAllowance: 500,
+  /** Miles 501 to this figure are charged. Above this, the exchange is not available. */
+  excessMileageLimit: 750,
   excessMileageChargePerMile: 1,
   refundAdminFee: 99,
   exchangeAdminFee: 0,

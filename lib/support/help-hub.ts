@@ -113,10 +113,10 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     id: "guarantee",
-    name: "30 Day Guarantee",
+    name: "14 Day Exchange Promise",
     blurb: guaranteeCopy.subheadline,
     serviceLinks: [
-      { label: "30 Day Guarantee", href: routes.thirtyDayGuarantee },
+      { label: "14 Day Exchange Promise", href: routes.thirtyDayGuarantee },
       { label: "Request form", href: routes.thirtyDayGuaranteeRequest },
       { label: "Full terms", href: routes.thirtyDayGuaranteeTerms },
     ],
@@ -609,7 +609,7 @@ export const HELP_FAQS: HelpFaq[] = [
       question: item.question,
       answer: item.answer,
       link: {
-        label: "30 Day Guarantee",
+        label: "14 Day Exchange Promise",
         href: routes.thirtyDayGuarantee,
         verified: true,
       },

@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Guarantee requests",
   path: routes.guaranteeRequests,
-  description: "Staff board for 30 Day Guarantee requests.",
+  description: "Staff board for 14 Day Exchange Promise requests.",
   indexable: false,
 });
 

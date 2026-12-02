@@ -13,6 +13,7 @@ import {
 } from "@/lib/vehicles/labels";
 import { interpretNaturalLanguage } from "@/lib/vehicles/natural-language";
 import { hasVehiclePriceDrop } from "@/lib/vehicles/browse-segments";
+import { isGuaranteeEligible } from "@/lib/guarantee/eligibility";
 import { listVehicles } from "@/lib/vehicles/query";
 import type { Vehicle, VehicleCategory } from "@/types/vehicle";
 
@@ -169,6 +170,13 @@ export function filterVehicles(
     }
     if (!matchesAny(vehicle.locationSlug, locations) && !matchesAny(vehicle.locationName, locations)) {
       return false;
+    }
+    if (query.promise === "1") {
+      if (!isGuaranteeEligible(vehicle)) return false;
+      if (vehicle.category === "van") return false;
+      if (vehicle.locationSlug !== "bury" && vehicle.locationSlug !== "chorley") {
+        return false;
+      }
     }
     if (!matchesAny(vehicle.colour, colours)) {
       return false;

@@ -123,7 +123,7 @@ export const sectionMenus: Record<string, SectionMenuContent> = {
     ],
     cards: [
       {
-        title: "30 day guarantee",
+        title: "14 Day Exchange Promise",
         description: guaranteeCopy.proofDetail,
         href: routes.thirtyDayGuarantee,
         icon: "check",

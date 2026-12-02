@@ -70,7 +70,7 @@ export function ReservationPayment({ model }: { model: ReservationPageModel }) {
     setError(null);
     if (showGuaranteeTick && !guaranteeTermsAccepted) {
       setGuaranteeTermsError(
-        "Confirm you have read the 30 Day Guarantee terms.",
+        "Confirm you have read the 14 Day Exchange Promise terms.",
       );
       return;
     }
@@ -112,7 +112,7 @@ export function ReservationPayment({ model }: { model: ReservationPageModel }) {
           }
           if (result.reason === "guarantee_terms") {
             setGuaranteeTermsError(
-              "Confirm you have read the 30 Day Guarantee terms.",
+              "Confirm you have read the 14 Day Exchange Promise terms.",
             );
             return;
           }

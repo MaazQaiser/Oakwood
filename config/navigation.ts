@@ -176,7 +176,7 @@ export const footerNavigation: NavigationGroup[] = [
       { id: "compare", label: "Compare cars", href: routes.compare },
       {
         id: "thirty-day",
-        label: "30 day guarantee",
+        label: "14 Day Exchange Promise",
         href: routes.thirtyDayGuarantee,
       },
       {
@@ -265,7 +265,7 @@ export const footerNavigation: NavigationGroup[] = [
       { id: "about", label: "About", href: routes.about },
       {
         id: "thirty-day",
-        label: "30 Day Guarantee",
+        label: "14 Day Exchange Promise",
         href: routes.thirtyDayGuarantee,
       },
       { id: "reviews", label: "Reviews", href: routes.ourOnlineReviews },
@@ -297,7 +297,7 @@ export const legalNavigation: NavigationItem[] = [
   },
   {
     id: "thirty-day-terms",
-    label: "30 day guarantee terms",
+    label: "14 Day Exchange Promise terms",
     href: routes.thirtyDayGuaranteeTerms,
   },
   {

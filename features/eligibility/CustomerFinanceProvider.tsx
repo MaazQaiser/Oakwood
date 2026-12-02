@@ -120,7 +120,7 @@ export function CustomerFinanceProvider({
     (open: boolean) => {
       if (open) {
         // 24 months is the first stop. Opening there looks unset, so use the
-        // saved profile term, or the 48-month illustration when nothing longer is set.
+        // saved profile term, or the 60-month PCP illustration when nothing longer is set.
         setTerm((current) => {
           const saved = profileTerm ?? current;
           const next = normaliseAssumptionTerm(saved);

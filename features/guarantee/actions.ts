@@ -140,6 +140,8 @@ export async function submitGuaranteeRequestAction(input: {
   insured: boolean;
   noAccidentOrModification: boolean;
   allKeysAndItems: boolean;
+  orderNumber?: string;
+  bestContactTime?: string;
 }): Promise<
   | { ok: true; reference: string; id: string; record: GuaranteeRequestRecord }
   | { ok: false; message: string }
@@ -218,6 +220,12 @@ export async function submitGuaranteeRequestAction(input: {
 
   const sale = eligibility.sale;
   const mileage = excessMilesUsed(input.currentMileage, sale.handoverMileage);
+  if (!mileage.eligible && input.reason !== "fault") {
+    return {
+      ok: false,
+      message: `Above ${guaranteeConfig.excessMileageLimit} miles this exchange is not available.`,
+    };
+  }
   const route: GuaranteeRoute =
     input.reason === "fault" ? "statutory" : "guarantee";
   const now = Date.now();
@@ -237,6 +245,8 @@ export async function submitGuaranteeRequestAction(input: {
     name: input.name.trim(),
     email: input.email.trim().toLowerCase(),
     mobile: input.mobile.trim(),
+    orderNumber: input.orderNumber?.trim() || undefined,
+    bestContactTime: input.bestContactTime?.trim() || undefined,
     registration: sale.registration,
     currentMileage: input.currentMileage,
     excessMiles: mileage.excess,

@@ -6,8 +6,8 @@ export function VehicleCertBadges({ vehicle }: { vehicle: VehicleDetail }) {
   const badges = [
     isVehicleGuaranteeEligible(vehicle)
       ? {
-          mark: "30D",
-          title: "30 Day Guarantee",
+          mark: "14D",
+          title: guaranteeCopy.badgeTitle,
           detail: guaranteeCopy.proofDetail,
         }
       : null,
