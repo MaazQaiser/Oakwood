@@ -4,6 +4,7 @@ import { FinancialNumber } from "@/components/finance/FinancePrimitives";
 import { StatusDisclosureLink } from "@/components/finance/StatusDisclosureLink";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
 import { FINANCE_CALCULATOR_CONFIG } from "@/lib/finance/calculator-config";
+import { getRatesFromLabel } from "@/lib/finance/representative-example";
 import { formatApr, formatPounds, formatTerm } from "@/lib/format/money";
 import { cn } from "@/lib/cn";
 
@@ -49,7 +50,7 @@ export function VdpV2FinancePreview() {
   const aprLabel =
     FINANCE_CALCULATOR_CONFIG.representativeApr !== undefined
       ? formatApr(FINANCE_CALCULATOR_CONFIG.representativeApr)
-      : null;
+      : getRatesFromLabel(FINANCE_CALCULATOR_CONFIG.ratesFromApr);
 
   if (displayState === "missing") {
     return (

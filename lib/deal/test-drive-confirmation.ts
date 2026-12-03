@@ -1,4 +1,4 @@
-import { getShowroomProfile } from "@/config/locations";
+import { getGoogleBusinessProfile, getShowroomProfile } from "@/config/locations";
 import { eskimoIntegration } from "@/lib/api/integrations";
 import { LOCATION_ADDRESS_NOTICE } from "@/lib/locations/content";
 import { getDirectionsUrl } from "@/lib/locations/directions";
@@ -115,11 +115,12 @@ export function buildTestDriveConfirmation(
   const profile = getShowroomProfile(request.showroomSlug);
   if (!profile) return null;
 
-  const addressLines = [
-    `Oakwood ${profile.name}`,
-    profile.postcode,
-    profile.region,
-  ].filter((line): line is string => Boolean(line));
+  const listing = getGoogleBusinessProfile(profile.slug);
+  const addressLines = listing
+    ? [listing.name, listing.address]
+    : [profile.name, profile.postcode, profile.region].filter(
+        (line): line is string => Boolean(line),
+      );
   const mapsUrl = profile.postcode ? getDirectionsUrl(profile) : undefined;
   const video =
     videoSrc && videoSrc.trim()

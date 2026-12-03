@@ -10,7 +10,6 @@ import {
   getFinanceCalculatorUrl,
   getFinanceIntentUrl,
   getUsedCarsUrl,
-  getUsedVansUrl,
   routes,
 } from "@/config/routes";
 import type {
@@ -381,7 +380,7 @@ const pages: Record<FinanceIntentSlug, FinanceIntentPageContent> = {
       { href: getEligibilityUrl(), label: "Check my rate" },
       { href: getFinanceIntentUrl("first-time-buyer"), label: "First-time buyers" },
       { href: getFinanceCalculatorUrl(), label: "Finance calculator" },
-      { href: getUsedVansUrl(), label: "Browse used vans" },
+      { href: getUsedCarsUrl(), label: "Browse used cars" },
     ]),
   },
   "first-time-buyer": {
@@ -741,7 +740,6 @@ export const financeHubRelated: FinanceRelatedLink[] = [
   { href: getEligibilityUrl(), label: "Check my rate" },
   { href: getFinanceCalculatorUrl(), label: "Finance calculator" },
   { href: getUsedCarsUrl(), label: "Used cars" },
-  { href: getUsedVansUrl(), label: "Used vans" },
   { href: routes.partExchange, label: "Part exchange" },
   { href: getFinanceIntentUrl("hp"), label: "How HP works" },
   { href: getFinanceIntentUrl("pcp"), label: "How PCP works" },

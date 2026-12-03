@@ -1,5 +1,8 @@
 import { negativeEquityBlocksDeal } from "@/lib/deal/valuation";
-import { ILLUSTRATION_BASE_DEPOSIT, ILLUSTRATION_BASE_TERM } from "@/lib/finance/illustration";
+import {
+  ILLUSTRATION_BASE_DEPOSIT,
+  ILLUSTRATION_BASE_TERM,
+} from "@/lib/finance/assumptions";
 import {
   DEAL_PROVIDER_CONFIG,
   type DealProviderConfig,

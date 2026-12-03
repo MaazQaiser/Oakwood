@@ -21,7 +21,7 @@ import {
   HOME_HERO_FILTER_SELECT_MODEL,
 } from "@/lib/home/copy";
 import { getMakes, getModels } from "@/lib/vehicles/labels";
-import { listVehicles } from "@/lib/vehicles/query";
+import { listPublishedStock } from "@/lib/vehicles/published-stock";
 import { filterVehicles } from "@/lib/vehicles/search";
 import type { SearchQuery } from "@/lib/validation/search";
 
@@ -58,7 +58,7 @@ export function HomeFilterSearchCard({
   }, [queryText, make, model, mode, maxPrice, monthlyMax]);
 
   const matchCount = useMemo(
-    () => filterVehicles(listVehicles("car"), query).length,
+    () => filterVehicles(listPublishedStock(), query).length,
     [query],
   );
 

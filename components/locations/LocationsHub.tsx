@@ -20,6 +20,8 @@ import { cn } from "@/lib/cn";
 import { formatPounds } from "@/lib/format/money";
 import type { BreadcrumbItem } from "@/lib/seo";
 import { toTelHref } from "@/lib/format/phone";
+import { YEARS_TRADING_CLAIM_LOWER } from "@/lib/trust/record";
+import { countPublishedStock } from "@/lib/vehicles/published-stock";
 import {
   DAY_NAMES,
   FREE_DELIVERY_MILES,
@@ -427,8 +429,8 @@ export function LocationsHub({
     <>
       <PageBanner
         breadcrumbs={breadcrumbs}
-        title="Two showrooms, 500 cars, open seven days"
-        description="Bury and Chorley, and over 20 years of doing this. Every car AA inspected before it is advertised, six month warranty as standard, and no admin fees on any of them."
+        title={`Two showrooms, ${countPublishedStock()} cars, open seven days`}
+        description={`Bury and Chorley, and ${YEARS_TRADING_CLAIM_LOWER} of doing this. Every car AA inspected before it is advertised, six month warranty as standard, and no admin fees on any of them.`}
       >
         <OpenNowPill state={openState} />
         <div className="mt-6">
@@ -551,7 +553,7 @@ export function LocationsHub({
               },
               {
                 href: routes.usedCars,
-                title: "Browse all 500 cars",
+                title: `Browse all ${countPublishedStock()} cars`,
                 body: "Filter by what you want to pay a month",
               },
             ].map((step) => (

@@ -15,6 +15,11 @@ import { interpretNaturalLanguage } from "@/lib/vehicles/natural-language";
 import { hasVehiclePriceDrop } from "@/lib/vehicles/browse-segments";
 import { isGuaranteeEligible } from "@/lib/guarantee/eligibility";
 import { listVehicles } from "@/lib/vehicles/query";
+import {
+  ILLUSTRATION_BASE_DEPOSIT,
+  ILLUSTRATION_HP_TERM,
+  getIllustratedMonthly,
+} from "@/lib/finance/illustration";
 import type { Vehicle, VehicleCategory } from "@/types/vehicle";
 
 export const SEARCH_PAGE_SIZE = 8;
@@ -122,10 +127,12 @@ export function resolveSearchQuery(
 export function filterVehicles(
   vehicles: Vehicle[],
   query: SearchQuery,
-  options?: { maxAdvance?: number; deposit?: number },
+  options?: { maxAdvance?: number; deposit?: number; term?: number },
 ): Vehicle[] {
   const monthlyMax = toNumber(query.monthly_max ?? query.monthly);
   const monthlyMin = toNumber(query.monthly_min);
+  const quoteDeposit = options?.deposit ?? toNumber(query.deposit) ?? ILLUSTRATION_BASE_DEPOSIT;
+  const quoteTerm = options?.term ?? toNumber(query.term) ?? ILLUSTRATION_HP_TERM;
   const minPrice = toNumber(query.min_price);
   const maxPrice = toNumber(query.max_price);
   const minMileage = toNumber(query.min_mileage);
@@ -187,11 +194,14 @@ export function filterVehicles(
     if (maxPrice !== undefined && vehicle.cashPrice > maxPrice) {
       return false;
     }
-    if (monthlyMin !== undefined && vehicle.monthlyPayment < monthlyMin) {
-      return false;
-    }
-    if (monthlyMax !== undefined && vehicle.monthlyPayment > monthlyMax) {
-      return false;
+    if (monthlyMin !== undefined || monthlyMax !== undefined) {
+      const monthly = getIllustratedMonthly(vehicle, quoteDeposit, quoteTerm, "hp");
+      if (monthlyMin !== undefined && monthly < monthlyMin) {
+        return false;
+      }
+      if (monthlyMax !== undefined && monthly > monthlyMax) {
+        return false;
+      }
     }
     if (minMileage !== undefined && vehicle.mileage < minMileage) {
       return false;
@@ -246,8 +256,17 @@ export function filterVehicles(
 export function sortVehicles(
   vehicles: Vehicle[],
   sort: SearchSort,
-  options?: { preferAffordable?: boolean; maxAdvance?: number; deposit?: number },
+  options?: {
+    preferAffordable?: boolean;
+    maxAdvance?: number;
+    deposit?: number;
+    term?: number;
+  },
 ): Vehicle[] {
+  const quoteDeposit = options?.deposit ?? ILLUSTRATION_BASE_DEPOSIT;
+  const quoteTerm = options?.term ?? ILLUSTRATION_HP_TERM;
+  const monthlyOf = (vehicle: Vehicle) =>
+    getIllustratedMonthly(vehicle, quoteDeposit, quoteTerm, "hp");
   const ranked = [...vehicles];
 
   ranked.sort((a, b) => {
@@ -262,9 +281,9 @@ export function sortVehicles(
 
     switch (sort) {
       case "monthly_asc":
-        return a.monthlyPayment - b.monthlyPayment;
+        return monthlyOf(a) - monthlyOf(b);
       case "monthly_desc":
-        return b.monthlyPayment - a.monthlyPayment;
+        return monthlyOf(b) - monthlyOf(a);
       case "price_asc":
         return a.cashPrice - b.cashPrice;
       case "price_desc":
@@ -291,7 +310,7 @@ export function sortVehicles(
         return b.listedAt.localeCompare(a.listedAt);
       case "recommended":
       default:
-        return a.monthlyPayment - b.monthlyPayment;
+        return monthlyOf(a) - monthlyOf(b);
     }
   });
 
@@ -317,14 +336,18 @@ export function searchCatalog(
     catalog,
   );
   const sort = getSearchSort(resolved);
+  const quoteDeposit = options?.deposit ?? toNumber(resolved.deposit) ?? ILLUSTRATION_BASE_DEPOSIT;
+  const quoteTerm = toNumber(resolved.term) ?? ILLUSTRATION_HP_TERM;
   const filtered = filterVehicles(catalog, resolved, {
     maxAdvance: options?.maxAdvance,
-    deposit: options?.deposit,
+    deposit: quoteDeposit,
+    term: quoteTerm,
   });
   const vehicles = sortVehicles(filtered, sort, {
     preferAffordable: options?.preferAffordable,
     maxAdvance: options?.maxAdvance,
-    deposit: options?.deposit,
+    deposit: quoteDeposit,
+    term: quoteTerm,
   });
   const page = Math.max(1, toNumber(resolved.page) ?? 1);
   const pageCount = Math.max(1, Math.ceil(vehicles.length / pageSize));

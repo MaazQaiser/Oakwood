@@ -163,6 +163,7 @@ export function SearchExperience({
         filterVehicles(catalog, resolved, {
           maxAdvance,
           deposit: finance.deposit,
+          term: finance.term,
         }),
         unmatchedRemainder,
       ),
@@ -171,6 +172,7 @@ export function SearchExperience({
         preferAffordable: eligible,
         maxAdvance,
         deposit: finance.deposit,
+        term: finance.term,
       },
     );
   }, [
@@ -179,6 +181,7 @@ export function SearchExperience({
     maxAdvance,
     eligible,
     finance.deposit,
+    finance.term,
     unmatchedRemainder,
   ]);
 

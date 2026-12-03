@@ -1,3 +1,4 @@
+import { googleBusinessProfiles } from "@/config/locations";
 import { routes } from "@/config/routes";
 import { guaranteeCopy } from "@/lib/guarantee/copy";
 
@@ -166,14 +167,14 @@ export const HELP_FAQS: HelpFaq[] = [
     topicId: "buying",
     question: "Where can I view a car?",
     answer:
-      "Cars are at Oakwood Bury (BL8 1SW) and Oakwood Chorley (PR6 9RG). Each vehicle page shows which showroom has the car.",
+      `Cars are at ${googleBusinessProfiles.bury.name}, ${googleBusinessProfiles.bury.address}, and ${googleBusinessProfiles.chorley.name}, ${googleBusinessProfiles.chorley.address}. Each vehicle page shows which showroom has the car.`,
     link: { label: "Find a showroom", href: routes.locations, verified: false },
   },
   {
     id: "buy-where",
     topicId: "buying",
     question: "Where can I see the cars?",
-    answer: "Our cars are at Oakwood Bury (BL8 1SW) and Oakwood Chorley. Each vehicle page shows which showroom the car is at.",
+    answer: `Our cars are at ${googleBusinessProfiles.bury.name}, ${googleBusinessProfiles.bury.address}, and ${googleBusinessProfiles.chorley.name}, ${googleBusinessProfiles.chorley.address}. Each vehicle page shows which showroom the car is at.`,
     link: { label: "Find a showroom", href: "/locations", verified: false },
   },
   {
@@ -623,8 +624,8 @@ export const HELP_CONTACT_CARDS: HelpContactCard[] = [
     title: "Call a showroom",
     featured: true,
     branches: [
-      { name: "Oakwood Bury", phone: "0161 762 1000", telHref: "tel:01617621000", hours: "Mon to Sat, 09:00 to 18:00 · BL8 1SW" },
-      { name: "Oakwood Chorley", phone: "01257 826 530", telHref: "tel:01257826530", hours: "Mon to Sat, 09:00 to 18:00 · Lancashire" },
+      { name: googleBusinessProfiles.bury.name, phone: googleBusinessProfiles.bury.telephone, telHref: "tel:01617621000", hours: `Mon to Sat, 09:00 to 18:00 · ${googleBusinessProfiles.bury.address}` },
+      { name: googleBusinessProfiles.chorley.name, phone: googleBusinessProfiles.chorley.telephone, telHref: "tel:01257826530", hours: `Mon to Sat, 09:00 to 18:00 · ${googleBusinessProfiles.chorley.address}` },
     ],
   },
   {

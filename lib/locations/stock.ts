@@ -1,12 +1,8 @@
-import { listVehicles } from "@/lib/vehicles/query";
+import { listPublishedStock } from "@/lib/vehicles/published-stock";
 import type { Vehicle } from "@/types/vehicle";
 
 export function listLocationStock(locationSlug: string): Vehicle[] {
-  return listVehicles().filter(
-    (vehicle) =>
-      vehicle.locationSlug === locationSlug &&
-      vehicle.availability === "available",
-  );
+  return listPublishedStock({ locationSlug });
 }
 
 export function countLocationStock(locationSlug: string): number {

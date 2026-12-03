@@ -10,7 +10,7 @@ import { routes } from "@/config/routes";
 export function FinanceEligibilityCard() {
   const [monthly, setMonthly] = useState(200);
   const [deposit, setDeposit] = useState(1000);
-  const [term, setTerm] = useState(48);
+  const [term, setTerm] = useState(84);
 
   return (
     <Card className="border-0 p-6 shadow-sm md:p-8">
@@ -66,6 +66,8 @@ export function FinanceEligibilityCard() {
               <option value={36}>36 months</option>
               <option value={48}>48 months</option>
               <option value={60}>60 months</option>
+              <option value={72}>72 months</option>
+              <option value={84}>84 months</option>
             </Select>
           </Field>
           </div>

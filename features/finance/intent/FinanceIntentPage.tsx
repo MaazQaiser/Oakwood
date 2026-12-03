@@ -1,5 +1,5 @@
 import { FINANCE_INTENTS } from "@/config/finance";
-import { getEligibilityUrl, getFinanceCalculatorUrl, getFinanceIntentUrl, getUsedCarsUrl, getUsedVansUrl, routes } from "@/config/routes";
+import { getEligibilityUrl, getFinanceCalculatorUrl, getFinanceIntentUrl, getUsedCarsUrl, routes } from "@/config/routes";
 import { FinanceComparison } from "@/features/finance/intent/components/FinanceComparison";
 import { FinanceCTA } from "@/features/finance/intent/components/FinanceCTA";
 import { FinanceDisclaimer } from "@/features/finance/intent/components/FinanceDisclaimer";
@@ -93,7 +93,6 @@ export function FinanceIntentPage({
           { href: getEligibilityUrl(), label: "Check my rate" },
           { href: getFinanceCalculatorUrl(), label: "Finance calculator" },
           { href: getUsedCarsUrl(), label: "Used cars" },
-          { href: getUsedVansUrl(), label: "Used vans" },
           { href: routes.partExchange, label: "Part exchange" },
         ]}
       />

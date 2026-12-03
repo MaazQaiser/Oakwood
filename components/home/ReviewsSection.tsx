@@ -104,14 +104,18 @@ export function ReviewsSection() {
 
   return (
     <Section
-      id="reviews"
       aria-label="Reviews"
-      className="relative overflow-x-clip bg-[#ECF3F8] scroll-mt-[calc(var(--oak-header-height)+1.5rem)] pt-[calc(var(--oak-header-height)+1.25rem)]! pb-12! sm:pb-14! lg:pb-16!"
+      className="relative overflow-x-clip bg-[#ECF3F8] pt-[calc(var(--oak-header-height)+3rem)]! lg:pt-[calc(var(--oak-header-height)+3.25rem)]! pb-12! sm:pb-14! lg:pb-16!"
     >
       <Container className="relative">
-        <SectionIntro heading={HOME_REVIEWS_TITLE}>
-          {HOME_REVIEWS_SUBTITLE}
-        </SectionIntro>
+        <div
+          id="reviews"
+          className="scroll-mt-[calc(var(--oak-header-height)+2rem)] lg:scroll-mt-[calc(var(--oak-header-height)+2.25rem)]"
+        >
+          <SectionIntro heading={HOME_REVIEWS_TITLE}>
+            {HOME_REVIEWS_SUBTITLE}
+          </SectionIntro>
+        </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
           <div className="min-w-0">

@@ -1,3 +1,6 @@
+import { YEARS_TRADING_CLAIM } from "@/lib/trust/record";
+import { countPublishedStock } from "@/lib/vehicles/published-stock";
+
 /** Opening hours as [open, close] in whole hours. Index 0 is Sunday. */
 export const WEEKLY_HOURS: ReadonlyArray<readonly [number, number]> = [
   [10, 17],
@@ -147,7 +150,7 @@ export const OAKWOOD_REASONS = [
     body: "Including manufacturer servicing, whether you bought the car from us or not.",
   },
   {
-    title: "Over 20 years of doing this",
-    body: "Two showrooms, 500 cars, and finance from 9.4% APR with interest free available on any car in stock.",
+    title: `${YEARS_TRADING_CLAIM} of doing this`,
+    body: `Two showrooms, ${countPublishedStock()} cars, and finance from 9.4% APR with interest free available on any car in stock.`,
   },
 ] as const;

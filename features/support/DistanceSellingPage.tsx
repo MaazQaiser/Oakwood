@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Container, Section } from "@/components/layout/Container";
 import { IconArrow, IconCheck } from "@/components/ui/icons";
+import { googleBusinessProfiles } from "@/config/locations";
 import { routes } from "@/config/routes";
 import { createBreadcrumbs } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ const SECTIONS = [
     paragraphs: [
       "If you decide to cancel your contract, simply let us know with a clear statement before the 14-day cancellation period expires.",
       "You can contact us by post or email:",
-      "Oakwood Motor Company, Whitelegge Street, Bury, BL8 1SW",
+      `${googleBusinessProfiles.bury.name}, ${googleBusinessProfiles.bury.address}`,
       `Email: ${SUPPORT_EMAIL}`,
       "To meet the cancellation deadline, you only need to send your notice of cancellation before the 14-day period has ended.",
     ],
@@ -172,9 +173,9 @@ export function DistanceSellingPage() {
                 </span>
               </a>
               <p className="mt-5 text-sm text-white/65">
-                Oakwood Motor Company
+                {googleBusinessProfiles.bury.name}
                 <br />
-                Whitelegge Street, Bury, BL8 1SW
+                {googleBusinessProfiles.bury.address}
               </p>
             </section>
 

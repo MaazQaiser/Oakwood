@@ -8,7 +8,7 @@ export function getMockDeal(dealId = mockDealId): Deal {
     vehicleStockId: "7848117",
     financeType: "hp",
     deposit: 1000,
-    termMonths: 48,
+    termMonths: 84,
     products: [],
     state: "draft",
   };

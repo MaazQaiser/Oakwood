@@ -1,3 +1,6 @@
+import { YEARS_TRADING_CLAIM_LOWER } from "@/lib/trust/record";
+import { countPublishedStock } from "@/lib/vehicles/published-stock";
+
 const POINTS = [
   {
     title: "Independently inspected by the AA",
@@ -12,8 +15,8 @@ const POINTS = [
     body: "MOT, servicing, diagnostics and mechanical work at our own workshops. You are not handed to someone else once you drive away.",
   },
   {
-    title: "Over 500 cars, and finance people who know their job",
-    body: "Rates from 9.4% APR, and twenty years of placing the deals other dealers hand back.",
+    title: `${countPublishedStock()} cars, and finance people who know their job`,
+    body: `Rates from 9.4% APR, and ${YEARS_TRADING_CLAIM_LOWER} of placing the deals other dealers hand back.`,
   },
 ];
 

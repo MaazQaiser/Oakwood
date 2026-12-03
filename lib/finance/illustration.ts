@@ -1,9 +1,18 @@
+import { calculateDeal } from "@/lib/deal/calculate";
 import type { FinanceType } from "@/types/vehicle-detail";
+import {
+  ILLUSTRATION_BASE_DEPOSIT,
+  ILLUSTRATION_BASE_TERM,
+  ILLUSTRATION_HP_TERM,
+  ILLUSTRATION_PCP_MILEAGE,
+} from "@/lib/finance/assumptions";
 
-export const ILLUSTRATION_BASE_DEPOSIT = 1000;
-/** Stock monthly figures are PCP quotes at this term and the base deposit. */
-export const ILLUSTRATION_BASE_TERM = 60;
-export const ILLUSTRATION_HP_TERM = 84;
+export {
+  ILLUSTRATION_BASE_DEPOSIT,
+  ILLUSTRATION_BASE_TERM,
+  ILLUSTRATION_HP_TERM,
+  ILLUSTRATION_PCP_MILEAGE,
+};
 
 export function illustrateFinance({
   cashPrice,
@@ -12,6 +21,9 @@ export function illustrateFinance({
   term,
   financeType,
   negativeEquity = 0,
+  apr,
+  vehicleYear = 2021,
+  vehicleMileage = 0,
 }: {
   cashPrice: number;
   representativeMonthly: number;
@@ -19,6 +31,10 @@ export function illustrateFinance({
   term: number;
   financeType: FinanceType;
   negativeEquity?: number;
+  /** Personalised profile APR only. Omit for the catalogue quote. */
+  apr?: number;
+  vehicleYear?: number;
+  vehicleMileage?: number;
 }): {
   monthlyPayment: number;
   totalPayable: number;
@@ -28,25 +44,45 @@ export function illustrateFinance({
   financeType: FinanceType;
 } {
   const safeDeposit = Math.min(Math.max(0, Math.round(deposit)), cashPrice);
-  const amountFinanced =
-    Math.max(0, cashPrice - safeDeposit) + Math.max(0, negativeEquity);
-  const baseFinanced = Math.max(1, cashPrice - ILLUSTRATION_BASE_DEPOSIT);
-  const termFactor = ILLUSTRATION_BASE_TERM / Math.max(12, term);
-  const typeFactor = 1;
-  const monthlyPayment = Math.max(
-    1,
-    Math.round(
-      representativeMonthly * (amountFinanced / baseFinanced) * termFactor * typeFactor,
-    ),
+  const shortfall = Math.max(0, negativeEquity);
+  // 72 and 84 months are HP. Do not invent a PCP quote at those terms.
+  const resolvedType: FinanceType =
+    financeType === "pcp" && term > ILLUSTRATION_BASE_TERM ? "hp" : financeType;
+  const resolvedTerm =
+    resolvedType === "pcp" ? Math.min(term, ILLUSTRATION_BASE_TERM) : term;
+  const deal = calculateDeal(
+    {
+      vehiclePrice: cashPrice,
+      vehicleYear,
+      vehicleMileage,
+      representativeMonthly,
+      cashDeposit: safeDeposit,
+      pxValue: shortfall > 0 ? 0 : undefined,
+      pxSettlement: shortfall > 0 ? shortfall : undefined,
+      financeType: resolvedType,
+      term: resolvedTerm,
+      annualMileage:
+        resolvedType === "pcp" ? ILLUSTRATION_PCP_MILEAGE : undefined,
+      productIds: [],
+    },
+    apr && apr > 0
+      ? {
+          apr,
+          maximumAdvance: Number.POSITIVE_INFINITY,
+          maximumTerm: ILLUSTRATION_HP_TERM,
+          productType: resolvedType,
+          expiresAt: "",
+        }
+      : undefined,
   );
 
   return {
-    monthlyPayment,
-    totalPayable: monthlyPayment * term + safeDeposit,
-    amountFinanced,
-    deposit: safeDeposit,
-    term,
-    financeType,
+    monthlyPayment: deal.monthlyPayment,
+    totalPayable: deal.totalPayable,
+    amountFinanced: deal.amountFinanced,
+    deposit: deal.cashDeposit,
+    term: resolvedTerm,
+    financeType: resolvedType,
   };
 }
 
@@ -54,7 +90,8 @@ export function getIllustratedMonthly(
   vehicle: { cashPrice: number; monthlyPayment: number },
   deposit: number,
   term: number,
-  financeType: FinanceType = "pcp",
+  financeType: FinanceType = "hp",
+  apr?: number,
 ): number {
   return illustrateFinance({
     cashPrice: vehicle.cashPrice,
@@ -62,5 +99,6 @@ export function getIllustratedMonthly(
     deposit,
     term,
     financeType,
+    apr,
   }).monthlyPayment;
 }

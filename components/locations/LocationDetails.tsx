@@ -1,10 +1,11 @@
 import { Alert } from "@/components/ui/Alert";
-import { formatShowroomAddress } from "@/config/locations";
+import { formatShowroomAddress, getGoogleBusinessProfile } from "@/config/locations";
 import { LOCATION_ADDRESS_NOTICE, LOCATION_HOURS_NOTICE } from "@/lib/locations/content";
 import type { ShowroomProfile } from "@/types/locations";
 
 export function LocationDetails({ profile }: { profile: ShowroomProfile }) {
   const address = formatShowroomAddress(profile);
+  const listingName = getGoogleBusinessProfile(profile.slug)?.name ?? profile.name;
 
   return (
     <section aria-labelledby="location-details-heading">
@@ -14,7 +15,7 @@ export function LocationDetails({ profile }: { profile: ShowroomProfile }) {
       <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-surface">
         <div className="flex justify-between gap-4 px-4 py-3">
           <dt className="text-body-sm text-muted">Showroom</dt>
-          <dd className="text-body-sm">Oakwood Motor Company — {profile.name}</dd>
+          <dd className="text-body-sm">{listingName}</dd>
         </div>
         <div className="flex justify-between gap-4 px-4 py-3">
           <dt className="text-body-sm text-muted">Address</dt>

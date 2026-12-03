@@ -13,7 +13,7 @@ import { getVehicleUrl } from "@/config/routes";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 import { getDepositGap, getFinanceDisplayState } from "@/lib/finance/display";
 import {
-  ILLUSTRATION_BASE_TERM,
+  ILLUSTRATION_HP_TERM,
   getIllustratedMonthly,
 } from "@/lib/finance/illustration";
 import { getVanSearchEvents } from "@/features/vans/analytics";
@@ -29,7 +29,7 @@ export function VehicleGrid({
   financeMode,
   maxAdvance,
   deposit = 0,
-  term = ILLUSTRATION_BASE_TERM,
+  term = ILLUSTRATION_HP_TERM,
   onAdjustDeposit,
   onViewAffordable,
   category = "car",

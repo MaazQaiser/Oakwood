@@ -11,7 +11,7 @@ export const MILEAGE_OPTIONS = [
 ];
 
 export const DEPOSIT_OPTIONS = [0, 500, 1000, 2000, 3000, 5000];
-export const TERM_OPTIONS = [24, 36, 48, 60];
+export const TERM_OPTIONS = [24, 36, 48, 60, 72, 84];
 export const AGE_OPTIONS = [
   { label: "Any age", minYear: undefined },
   { label: "Up to 3 years old", years: 3 },

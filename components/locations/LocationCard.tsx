@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/cards/Card";
 import { LocationMap } from "@/components/locations/LocationMap";
-import { formatShowroomAddress } from "@/config/locations";
+import { formatShowroomAddress, getGoogleBusinessProfile } from "@/config/locations";
 import { LOCATION_HOURS_NOTICE } from "@/lib/locations/content";
 import { getDirectionsUrl } from "@/lib/locations/directions";
-import { listVehicles } from "@/lib/vehicles/query";
+import { countLocationStock } from "@/lib/locations/stock";
 import type { ShowroomProfile } from "@/types/locations";
 
 export function LocationCard({
@@ -19,11 +19,8 @@ export function LocationCard({
   headingLevel?: "h2" | "h3";
 }) {
   const address = formatShowroomAddress(profile);
-  const stockCount = listVehicles("car").filter(
-    (vehicle) =>
-      vehicle.locationSlug === profile.slug &&
-      vehicle.availability === "available",
-  ).length;
+  const listingName = getGoogleBusinessProfile(profile.slug)?.name;
+  const stockCount = countLocationStock(profile.slug);
   const Heading = headingLevel;
   const directions = getDirectionsUrl(profile);
 
@@ -37,7 +34,7 @@ export function LocationCard({
       <div className="flex flex-1 flex-col p-5">
         <Heading className="text-h5">{profile.name}</Heading>
         <p className="mt-1 text-body-sm text-muted">
-          Oakwood Motor Company — {profile.name}
+          {listingName ?? profile.name}
         </p>
         <p className="mt-2 min-h-5 text-body-sm">
           {address || profile.region}

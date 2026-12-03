@@ -45,12 +45,6 @@ const chorley = {
   regionSlug: "lancashire",
 } as const;
 
-const bolton = {
-  locationSlug: "chorley",
-  locationName: "Chorley",
-  regionSlug: "lancashire",
-} as const;
-
 const stockVehicles: Vehicle[] = [
   createVehicle({
     stockId: "7848117",
@@ -348,7 +342,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 14250,
     monthlyPayment: 199,
     listedAt: "2026-04-14",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -370,7 +364,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 20995,
     monthlyPayment: 269,
     listedAt: "2026-08-03",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -503,7 +497,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 17495,
     monthlyPayment: 229,
     listedAt: "2026-05-27",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -569,7 +563,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 23995,
     monthlyPayment: 299,
     listedAt: "2026-09-04",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -637,7 +631,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 17495,
     monthlyPayment: 229,
     listedAt: "2026-05-08",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -703,7 +697,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 16995,
     monthlyPayment: 225,
     listedAt: "2026-08-09",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({
@@ -769,7 +763,7 @@ const stockVehicles: Vehicle[] = [
     cashPrice: 14495,
     monthlyPayment: 195,
     listedAt: "2026-02-14",
-    ...bolton,
+    ...chorley,
     availability: "available",
   }),
   createVehicle({

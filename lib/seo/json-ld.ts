@@ -1,5 +1,5 @@
 import { getVehicleUrl, routes } from "@/config/routes";
-import { showrooms } from "@/config/locations";
+import { getGoogleBusinessProfile, showrooms } from "@/config/locations";
 import type { BreadcrumbItem } from "@/lib/seo";
 import type { ShowroomProfile } from "@/types/locations";
 import type { VehicleDetail } from "@/types/vehicle-detail";
@@ -20,6 +20,7 @@ export function createVehicleJsonLd(
 ) {
   const url = getVehicleUrl(vehicle);
   const bury = showrooms.find((item) => item.slug === "bury");
+  const buryProfile = getGoogleBusinessProfile("bury");
 
   const vehicleNode = {
     "@type": ["Vehicle", "Car"],
@@ -61,14 +62,14 @@ export function createVehicleJsonLd(
   const dealer = {
     "@type": "AutoDealer",
     "@id": `${routes.home}#dealer`,
-    name: "Oakwood Motor Company",
-    telephone: bury?.telephone,
-    address: bury
+    name: buryProfile?.name ?? "Oakwood Motor Company",
+    telephone: buryProfile?.telephone ?? bury?.telephone,
+    address: buryProfile
       ? {
           "@type": "PostalAddress",
-          addressLocality: bury.name,
-          postalCode: bury.postcode,
-          addressRegion: bury.region,
+          streetAddress: buryProfile.street,
+          addressLocality: "Bury",
+          postalCode: bury?.postcode,
           addressCountry: "GB",
         }
       : undefined,
@@ -119,17 +120,19 @@ export function createLocalBusinessJsonLd(
   profile: ShowroomProfile,
   path: string,
 ) {
+  const listing = getGoogleBusinessProfile(profile.slug);
+
   return {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
-    name: `Oakwood Motor Company ${profile.name}`,
+    name: listing?.name ?? profile.name,
     url: path,
-    telephone: profile.telephone,
+    telephone: listing?.telephone ?? profile.telephone,
     address: {
       "@type": "PostalAddress",
+      streetAddress: listing?.street,
       addressLocality: profile.name,
       postalCode: profile.postcode,
-      addressRegion: profile.region,
       addressCountry: "GB",
     },
   };

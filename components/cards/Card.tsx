@@ -100,7 +100,7 @@ export function VehicleCard({
   imagePriority = false,
   featured = false,
   term = 60,
-  financeType = "pcp",
+  financeType = "hp",
   priceView = "monthly",
   copyInset = false,
   onOpen,

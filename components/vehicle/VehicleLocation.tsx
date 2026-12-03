@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import {
+  formatShowroomAddress,
+  getGoogleBusinessProfile,
   getShowroomProfile,
   getStockLocation,
 } from "@/config/locations";
@@ -21,14 +23,11 @@ export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
     salesHours.length > 0
       ? salesHours.map((row) => `${row.days} ${row.hours}`).join(" · ")
       : null;
-  const query = [
-    "Oakwood Motor Company",
-    name,
-    location?.postcode,
-    location?.region,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const listing = location ? getGoogleBusinessProfile(location.slug) : undefined;
+  const address = location ? formatShowroomAddress(location) : "";
+  const query = listing
+    ? `${listing.name}, ${listing.address}`
+    : [name, location?.postcode, location?.region].filter(Boolean).join(" ");
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
   return (
@@ -48,8 +47,7 @@ export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
             : `This car is listed at Oakwood ${name}.`}
         </p>
         <p className="mt-3 text-body-sm text-white">
-          {[location?.postcode, location?.region].filter(Boolean).join(", ") ||
-            name}
+          {address || name}
         </p>
         {telephone ? (
           <p className="mt-1 text-body-sm">

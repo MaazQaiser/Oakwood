@@ -13,7 +13,11 @@ import { OpeningHours } from "@/components/locations/OpeningHours";
 import { ReviewSummary } from "@/components/trust/ReviewSummary";
 import { TrustViewTracker } from "@/components/trust/TrustViewTracker";
 import { Button } from "@/components/ui/Button";
-import { formatShowroomAddress, showroomProfiles } from "@/config/locations";
+import {
+  formatShowroomAddress,
+  getGoogleBusinessProfile,
+  showroomProfiles,
+} from "@/config/locations";
 import {
   getContactUrl,
   getLocationStockUrl,
@@ -76,7 +80,7 @@ function toHubShowroom(profile: ShowroomProfile): HubShowroom {
 
   return {
     slug: profile.slug as HubShowroom["slug"],
-    name: profile.name,
+    name: getGoogleBusinessProfile(profile.slug)?.name ?? profile.name,
     href: getLocationUrl(profile.slug),
     address: formatShowroomAddress(profile),
     telephone: profile.telephone,

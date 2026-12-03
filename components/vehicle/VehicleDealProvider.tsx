@@ -147,6 +147,9 @@ export function VehicleDealProvider({
     term: finance.term,
     financeType,
     negativeEquity,
+    vehicleYear: vehicle.year,
+    vehicleMileage: vehicle.mileage,
+    apr: finance.mode === "personalised" ? finance.apr : undefined,
   });
 
   const displayState = getFinanceDisplayState(

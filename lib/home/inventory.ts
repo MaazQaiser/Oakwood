@@ -1,10 +1,8 @@
-import { listVehicles } from "@/lib/vehicles/query";
+import { countPublishedStock } from "@/lib/vehicles/published-stock";
 import type { VehicleCategory } from "@/types/vehicle";
 
 export function countAvailableStock(category: VehicleCategory = "car"): number {
-  return listVehicles(category).filter(
-    (vehicle) => vehicle.availability === "available",
-  ).length;
+  return countPublishedStock({ category });
 }
 
 /** Homepage proof strip and guarantee copy — live mock stock count. */

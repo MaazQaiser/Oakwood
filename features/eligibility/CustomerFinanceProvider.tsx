@@ -14,7 +14,7 @@ import { getEligibilityUiState } from "@/features/eligibility/actions";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 import {
   ILLUSTRATION_BASE_DEPOSIT,
-  ILLUSTRATION_BASE_TERM,
+  ILLUSTRATION_HP_TERM,
 } from "@/lib/finance/illustration";
 
 export type CustomerFinanceMode =
@@ -49,11 +49,11 @@ interface CustomerFinanceUi {
 const CustomerFinanceContext = createContext<CustomerFinanceUi | null>(null);
 
 const ASSUMPTION_TERM_MIN = 24;
-const ASSUMPTION_TERM_MAX = 60;
+const ASSUMPTION_TERM_MAX = 84;
 const ASSUMPTION_TERM_STEP = 6;
 
 function normaliseAssumptionTerm(months: number): number {
-  const fallback = ILLUSTRATION_BASE_TERM;
+  const fallback = ILLUSTRATION_HP_TERM;
   const value = Number.isFinite(months) && months > 0 ? months : fallback;
   const clamped = Math.min(
     ASSUMPTION_TERM_MAX,
@@ -84,7 +84,7 @@ export function CustomerFinanceProvider({
   const [term, setTerm] = useState(
     initialProfile
       ? normaliseAssumptionTerm(initialProfile.term)
-      : ILLUSTRATION_BASE_TERM,
+      : ILLUSTRATION_HP_TERM,
   );
   const [assumptionsOpen, setAssumptionsOpenState] = useState(false);
   const [profileTerm, setProfileTerm] = useState<number | null>(
@@ -120,11 +120,11 @@ export function CustomerFinanceProvider({
     (open: boolean) => {
       if (open) {
         // 24 months is the first stop. Opening there looks unset, so use the
-        // saved profile term, or the 60-month PCP illustration when nothing longer is set.
+        // saved profile term, or 84-month HP when nothing longer is set.
         setTerm((current) => {
           const saved = profileTerm ?? current;
           const next = normaliseAssumptionTerm(saved);
-          return next <= ASSUMPTION_TERM_MIN ? ILLUSTRATION_BASE_TERM : next;
+          return next <= ASSUMPTION_TERM_MIN ? ILLUSTRATION_HP_TERM : next;
         });
         if (
           (mode === "personalised" || mode === "ineligible") &&

@@ -225,7 +225,14 @@ export function useFinanceCalculator(model: CalculatorPageModel) {
   const setFinanceType = useCallback(
     (financeType: FinanceProductType) => {
       markStarted();
-      setDraft((current) => ({ ...current, financeType }));
+      setDraft((current) => ({
+        ...current,
+        financeType,
+        term:
+          financeType === "pcp" && current.term > 60
+            ? 60
+            : current.term,
+      }));
       trackEvent(analyticsEvents.financeTypeChanged, { financeType });
     },
     [markStarted],

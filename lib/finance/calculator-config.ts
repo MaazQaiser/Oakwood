@@ -4,7 +4,7 @@ import {
 } from "@/lib/deal/provider-config";
 import {
   ILLUSTRATION_BASE_DEPOSIT,
-  ILLUSTRATION_BASE_TERM,
+  ILLUSTRATION_HP_TERM,
 } from "@/lib/finance/illustration";
 
 /**
@@ -43,7 +43,7 @@ export const FINANCE_CALCULATOR_CONFIG: FinanceCalculatorConfig = {
   source: "deal-provider",
   provider: DEAL_PROVIDER_CONFIG,
   defaultDeposit: ILLUSTRATION_BASE_DEPOSIT,
-  defaultTerm: ILLUSTRATION_BASE_TERM,
+  defaultTerm: ILLUSTRATION_HP_TERM,
   catalogueExampleStockId: "1000020",
   ratesFromApr: 9.4,
   zeroPercentOnSelectedCars: true,

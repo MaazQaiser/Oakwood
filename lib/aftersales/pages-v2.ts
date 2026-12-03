@@ -1,4 +1,5 @@
 import { getBookingUrl, routes } from "@/config/routes";
+import { YEARS_TRADING_CLAIM_LOWER } from "@/lib/trust/record";
 import type { AftersalesFaqItem } from "@/types/aftersales";
 
 export const WARRANTY_V2 = {
@@ -154,7 +155,7 @@ export const WARRANTY_V2 = {
 };
 
 export const SERVICE_V2 = {
-  usp: "Trusted by Thousands for Over 25 Years",
+  usp: `Trusted by thousands for ${YEARS_TRADING_CLAIM_LOWER}`,
   eyebrow: "Servicing and repairs",
   title: "Servicing and repairs, done properly",
   description:

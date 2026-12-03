@@ -1,14 +1,12 @@
+import { getGoogleBusinessProfile } from "@/config/locations";
 import type { Location } from "@/types/vehicle";
 
 function mapsQuery(location: Location): string {
-  return [
-    "Oakwood Motor Company",
-    location.name,
-    location.postcode,
-    location.region,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const profile = getGoogleBusinessProfile(location.slug);
+  if (profile) {
+    return `${profile.name}, ${profile.address}`;
+  }
+  return [location.name, location.postcode, location.region].filter(Boolean).join(" ");
 }
 
 export function getDirectionsUrl(location: Location): string {

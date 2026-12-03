@@ -1,9 +1,5 @@
 import { StatusDisclosureLink } from "@/components/finance/StatusDisclosureLink";
 import { cn } from "@/lib/cn";
-import {
-  ILLUSTRATION_BASE_TERM,
-  ILLUSTRATION_HP_TERM,
-} from "@/lib/finance/illustration";
 import { formatApr, formatPounds, formatTerm } from "@/lib/format/money";
 import { Skeleton } from "@/components/ui/Loading";
 import { Badge } from "@/components/ui/Badge";
@@ -104,7 +100,7 @@ export function MonthlyPayment({
       ((term !== undefined && financeType) || showDisclaimer) ? (
         <p className={cn("mt-1 text-caption text-muted", noteClassName)}>
           {term !== undefined && financeType
-            ? `${formatTerm(ILLUSTRATION_HP_TERM)} HP · ${formatTerm(ILLUSTRATION_BASE_TERM)} PCP`
+            ? `${formatTerm(term)} ${financeType === "pcp" ? "PCP" : "HP"}`
             : null}
           {term !== undefined && financeType && showDisclaimer ? " · " : null}
           {showDisclaimer ? (

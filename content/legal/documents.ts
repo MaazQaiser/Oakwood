@@ -13,6 +13,7 @@ import {
   RESERVATION_SESSION_COOKIE,
   RESERVATION_SESSION_TTL_MS,
 } from "@/features/reservation/store";
+import { googleBusinessProfiles } from "@/config/locations";
 import { reservationConfig } from "@/config/reservation";
 import { routes } from "@/config/routes";
 import { buildGuaranteeTermsDocument } from "@/lib/guarantee/terms";
@@ -281,7 +282,7 @@ export const distanceSellingDocument: LegalDocument = {
       title: "How to cancel your purchase",
       paragraphs: [
         "If you decide to cancel your contract, simply let us know with a clear statement before the 14-day cancellation period expires.",
-        "You can contact us by post or email at Oakwood Motor Company, Whitelegge Street, Bury, BL8 1SW, or Support@oakwoodmotorcompany.com.",
+        `You can contact us by post or email at ${googleBusinessProfiles.bury.name}, ${googleBusinessProfiles.bury.address}, or Support@oakwoodmotorcompany.com.`,
         "To meet the cancellation deadline, you only need to send your notice of cancellation before the 14-day period has ended.",
       ],
     },

@@ -5,6 +5,7 @@ import {
   HOME_WARRANTY_INCLUDED,
 } from "@/lib/home/copy";
 import { CMS_TRUST_NOTICE, preparationCopy } from "@/lib/trust/content";
+import { YEARS_TRADING_CLAIM } from "@/lib/trust/record";
 
 export interface WhyOakwoodImageSlot {
   id: "preparation" | "workshop" | "showrooms" | "technicians";
@@ -24,7 +25,7 @@ export interface WhyOakwoodTechnician {
 export const WHY_OAKWOOD_HEADING = "Why people buy here";
 
 export const WHY_OAKWOOD_INTRO_LEAD =
-  "Over 20 years of selling used cars from Bury and Chorley.";
+  `${YEARS_TRADING_CLAIM} of selling used cars from Bury and Chorley.`;
 
 export const WHY_OAKWOOD_INTRO_BODY =
   "AA inspection, warranty, our own workshop and interest free credit, on the cars we sell.";

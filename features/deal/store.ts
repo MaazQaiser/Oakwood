@@ -366,8 +366,8 @@ export function ensureDemoDeal(now = Date.now()): DealSessionRecord {
     {
       id: mockDealId,
       vehicleStockId: "7848117",
-      cashDeposit: 2000,
-      term: 48,
+      cashDeposit: 1000,
+      term: 84,
       financeType: "hp",
       annualMileage: 10000,
     },
