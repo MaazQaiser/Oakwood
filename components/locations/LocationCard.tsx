@@ -42,23 +42,31 @@ export function LocationCard({
         <p className="mt-1 min-h-5 text-body-sm tabular-nums">
           {profile.telephone ?? "\u00a0"}
         </p>
-        <div className="mt-2 text-body-sm text-muted">
-          {profile.hoursStatus === "published" &&
-          profile.openingHours.some((row) => row.department === "sales") ? (
-            <>
+        {profile.hoursStatus === "published" &&
+        profile.openingHours.some((row) => row.department === "sales") ? (
+          <div className="mt-3">
+            <p className="text-body-sm font-semibold tracking-[-0.02em] text-navy">
+              Open seven days
+            </p>
+            <dl className="mt-2 rounded-[16px] bg-[#F7FAFC] px-4 py-1">
               {profile.openingHours
                 .filter((row) => row.department === "sales")
                 .map((row) => (
-                  <p key={row.days}>
-                    {row.days}: {row.hours}
-                  </p>
+                  <div
+                    key={row.days}
+                    className="flex items-baseline justify-between gap-4 border-b border-[#E7EEF4] py-2 last:border-b-0"
+                  >
+                    <dt className="text-body-sm text-muted">{row.days}</dt>
+                    <dd className="shrink-0 whitespace-nowrap text-body-sm font-semibold tabular-nums text-navy">
+                      {row.hours}
+                    </dd>
+                  </div>
                 ))}
-              <p className="mt-1 font-medium text-ink">Open seven days.</p>
-            </>
-          ) : (
-            <p>{LOCATION_HOURS_NOTICE}</p>
-          )}
-        </div>
+            </dl>
+          </div>
+        ) : (
+          <p className="mt-2 text-body-sm text-muted">{LOCATION_HOURS_NOTICE}</p>
+        )}
         <p className="mt-2 text-body-sm text-muted">
           Used cars, finance, part exchange, servicing, MOT and warranty.
         </p>

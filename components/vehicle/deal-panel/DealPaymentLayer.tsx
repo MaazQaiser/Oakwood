@@ -110,12 +110,17 @@ export function DealPaymentLayer() {
           />
         )}
         {reservable ? (
-          <StartReservationButton
-            stockId={vehicle.stockId}
-            variant="secondary"
-            className="w-full min-h-12 rounded-[14px]! border-white/30! bg-white/[0.06]! text-white! hover:bg-white/[0.12]!"
-            label={`Reserve this car for ${amount}`}
-          />
+          <div>
+            <StartReservationButton
+              stockId={vehicle.stockId}
+              variant="secondary"
+              className="w-full min-h-12 rounded-[14px]! border-white/30! bg-white/[0.06]! text-white! hover:bg-white/[0.12]!"
+              label={`Reserve this car for ${amount}`}
+            />
+            <p className="mt-2 text-caption text-white/75">
+              Hold it while you decide. {reservationCopy.cardAuthorisation}. Off sale for {hold}.
+            </p>
+          </div>
         ) : null}
       </div>
       <p className="mt-3 text-caption text-white/70">

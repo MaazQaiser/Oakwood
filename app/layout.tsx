@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <SiteHeader />
           <main
             id="main-content"
-            className="flex-1 pb-[var(--oak-compare-offset,0px)]"
+            className="flex-1 pb-[calc(var(--oak-compare-offset,0px)+var(--oak-callbar-offset,0px))]"
           >
             {children}
           </main>

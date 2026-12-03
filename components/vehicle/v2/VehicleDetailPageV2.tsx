@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { StartVehicleDealButton } from "@/components/deal/StartDealButton";
 import { ValuationEntryCard } from "@/components/valuation-entry/ValuationEntryCard";
-import { VdpValuationEntryCard } from "@/components/vehicle/VdpValuationEntryCard";
 import {
   ReservedVehicleNotice,
   SoldVehicleNotice,
@@ -170,11 +169,6 @@ export function VehicleDetailPageV2({
             </aside>
           </div>
 
-          {reservable ? (
-            <div className="vdp-v2__section">
-              <VdpValuationEntryCard />
-            </div>
-          ) : null}
           <section
             aria-labelledby="vdp-v2-final-cta-heading"
             className="vdp-v2__section mx-auto w-full min-w-0 rounded-xl bg-[#EEF6FD] p-5"

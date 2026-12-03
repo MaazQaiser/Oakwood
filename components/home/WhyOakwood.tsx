@@ -4,7 +4,6 @@ import { routes } from "@/config/routes";
 import {
   WHY_OAKWOOD_HEADING,
   WHY_OAKWOOD_INTRO_BODY,
-  WHY_OAKWOOD_INTRO_CLOSE,
   WHY_OAKWOOD_INTRO_LEAD,
   WHY_OAKWOOD_LINKS,
 } from "@/lib/home/why-oakwood";
@@ -46,6 +45,12 @@ const USPS = [
     href: routes.interestFree,
     label: "See 0% finance",
   },
+  {
+    title: "Open seven days",
+    body: "Bury and Chorley. Monday to Saturday, 09:00 to 18:00. Sunday, 10:00 to 17:00.",
+    href: routes.locations,
+    label: "Showrooms",
+  },
 ] as const;
 
 export function WhyOakwood() {
@@ -56,7 +61,7 @@ export function WhyOakwood() {
           <p className="text-sm font-semibold text-[#00719f]">Oakwood</p>
           <h2 className="mt-2 text-h2 text-navy">{WHY_OAKWOOD_HEADING}</h2>
           <p className="mt-3 text-body text-muted">
-            {WHY_OAKWOOD_INTRO_LEAD} {WHY_OAKWOOD_INTRO_BODY} {WHY_OAKWOOD_INTRO_CLOSE}
+            {WHY_OAKWOOD_INTRO_LEAD} {WHY_OAKWOOD_INTRO_BODY}
           </p>
         </div>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

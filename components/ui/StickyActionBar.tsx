@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useLayoutEffect, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export function StickyActionBar({
@@ -10,6 +12,14 @@ export function StickyActionBar({
   className?: string;
   hiddenOnDesktop?: boolean;
 }) {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.oakPageBar = "true";
+    return () => {
+      delete root.dataset.oakPageBar;
+    };
+  }, []);
+
   return (
     <div
       className={cn(

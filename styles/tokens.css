@@ -112,6 +112,7 @@
   --oak-touch: 2.75rem;
   --oak-consent-offset: 0px;
   --oak-compare-offset: 0px;
+  --oak-callbar-offset: 0px;
 
   /* Breakpoints (reference; Tailwind theme maps these) */
   --oak-bp-sm: 40rem;

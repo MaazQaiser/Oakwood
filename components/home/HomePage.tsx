@@ -9,7 +9,6 @@ import { HomeFinanceOffer } from "@/components/home/HomeFinanceOffer";
 import { WhyOakwood } from "@/components/home/WhyOakwood";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { LocationSection } from "@/components/home/LocationSection";
-import { HomeMobileBar } from "@/components/home/HomeMobileBar";
 import { Container } from "@/components/layout/Container";
 
 export function HomePage() {
@@ -28,8 +27,6 @@ export function HomePage() {
       <WhyOakwood />
       <ReviewsSection />
       <LocationSection />
-      <div className="h-20 md:hidden" aria-hidden />
-      <HomeMobileBar />
     </>
   );
 }

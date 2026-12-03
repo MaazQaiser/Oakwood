@@ -30,8 +30,6 @@ export const WHY_OAKWOOD_INTRO_LEAD =
 export const WHY_OAKWOOD_INTRO_BODY =
   "AA inspection, warranty, our own workshop and interest free credit, on the cars we sell.";
 
-export const WHY_OAKWOOD_INTRO_CLOSE = "Open seven days.";
-
 export const WHY_OAKWOOD_PREVIEW_ELIGIBILITY =
   "Preview eligibility is simulated — no live credit check yet.";
 

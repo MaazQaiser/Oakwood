@@ -12,8 +12,7 @@ export function LocationSection() {
     <Section id="locations" aria-label="Locations">
       <Container>
         <SectionIntro align="center" heading="Open seven days">
-          Bury and Chorley are both open Monday to Saturday, 09:00 to 18:00,
-          and Sunday, 10:00 to 17:00.
+          Both showrooms, every day of the week.
         </SectionIntro>
         <Grid columns="two" className="mt-8">
           {showroomProfiles.map((profile) => (
