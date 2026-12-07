@@ -1,4 +1,3 @@
-import { vehicleCardImage } from "@/lib/media/stock";
 import { runningCostCars } from "@/lib/mock/running-costs";
 import type { RunningCostCar } from "@/lib/running-costs";
 import { buildVehicleSlug, slugifySegment } from "@/lib/vehicles/slug";
@@ -56,13 +55,6 @@ function toVehicle(car: RunningCostCar, index: number): Vehicle {
     locationName: location.locationName,
     regionSlug: location.regionSlug,
     availability: "available",
-    image: vehicleCardImage({
-      stockId,
-      bodyStyle: car.bodyStyle,
-      category: "car",
-      makeSlug,
-      modelSlug,
-    }),
     roadTaxCost: car.roadTax,
     avilooCertificate: car.fuelType === "Electric",
   };

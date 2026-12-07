@@ -186,6 +186,10 @@ export const sectionMenus: Record<string, SectionMenuContent> = {
         label: "Sell my car",
         href: routes.sellMyCar,
       },
+      {
+        label: "Value my car",
+        href: routes.valuationStart,
+      },
     ],
     cards: [
       {

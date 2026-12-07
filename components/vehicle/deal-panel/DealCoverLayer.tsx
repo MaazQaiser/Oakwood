@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AaWarrantyMark } from "@/components/brand/AaWarrantyMark";
 import { MOCK_OPTIONAL_PRODUCTS } from "@/lib/deal/products";
 import { formatPounds } from "@/lib/format/money";
 import { IconChevron } from "@/components/ui/icons";
@@ -63,8 +64,13 @@ export function DealCoverLayer() {
                 }
               />
               <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-semibold text-ink">{product.name}</span>
+                <span className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-semibold text-ink">
+                    {product.id === "aa-warranty" ? (
+                      <AaWarrantyMark className="h-8 w-8" decorative />
+                    ) : null}
+                    {product.name}
+                  </span>
                   <span className="text-body-sm font-semibold tabular-nums text-primary">
                     {formatPounds(product.price)}
                   </span>

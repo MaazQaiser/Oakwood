@@ -34,10 +34,6 @@ function defaultImages(vehicle: Vehicle): VehicleImage[] {
     "boot space",
   ];
 
-  if (hero.startsWith("/images/booth/")) {
-    return [image(hero, viewAlt(vehicle, views[0]))];
-  }
-
   return vehicleGalleryImages(hero).map((src, index) =>
     image(src, viewAlt(vehicle, views[index] ?? "view")),
   );

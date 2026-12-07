@@ -40,47 +40,53 @@ export function MobileVehicleActionBar() {
     return () => observer.disconnect();
   }, []);
 
-  if (!visible) {
-    return null;
-  }
-
   return (
-    <StickyActionBar>
+    <StickyActionBar
+      active={visible}
+      offscreen={!visible}
+      className="!border-0 !bg-[#0B2A45] !text-white shadow-[0_-6px_20px_rgba(8,22,35,0.22)]"
+    >
       <div className="mx-auto flex max-w-[var(--oak-width-content)] items-center gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0">
           <FinancialNumber
             value={formatPounds(monthlyPayment, { exact: true })}
             size="sm"
-            className="text-[1.35rem] text-ink"
+            className="text-[1.7rem] text-white"
           />
-          <p className="truncate text-[0.7rem] text-muted">
+          <p className="truncate text-[0.72rem] text-white/70">
             {financeType === "pcp" ? "PCP" : "Hire Purchase"} · {formatTerm(term)}
             {displayState === "representative" ? "*" : ""}
           </p>
         </div>
         {telephone ? (
-          <Button
+          <a
             href={toTelHref(telephone)}
-            variant="secondary"
-            size="sm"
             aria-label="Call now"
-            className="h-11 w-11 shrink-0 px-0!"
+            className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-[9px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.34)]"
             onClick={() =>
               trackEvent(analyticsEvents.contactClicked, { channel: "call" })
             }
           >
             <IconPhone width={20} height={20} />
-          </Button>
-        ) : null}
+          </a>
+        ) : (
+          <span className="ml-auto" />
+        )}
         {reservable ? (
           <StartVehicleDealButton
             className="shrink-0"
+            variant="secondary"
             size="sm"
             label="Apply →"
-            buttonClassName="btn-compact min-h-11 px-4!"
+            buttonClassName="!min-h-11 !rounded-[9px] !bg-white !px-4 !text-[#0B2A45]"
           />
         ) : (
-          <Button href={getUsedCarsUrl()} size="sm" className="btn-compact shrink-0">
+          <Button
+            href={getUsedCarsUrl()}
+            variant="secondary"
+            size="sm"
+            className="!min-h-11 !rounded-[9px] !bg-white !text-[#0B2A45]"
+          >
             Similar cars
           </Button>
         )}

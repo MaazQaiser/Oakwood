@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Field, Input } from "@/components/forms/FormControls";
 import { Container, Section } from "@/components/layout/Container";
+import { Button } from "@/components/ui/Button";
 import { getVehicleUrl, routes } from "@/config/routes";
 import { formatNumber } from "@/lib/format/money";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -13,17 +15,18 @@ import { findVehicleByStockId } from "@/lib/vehicles/query";
 import { getVehicleTitle } from "@/lib/vehicles/labels";
 import {
   VE_START_BODY,
+  VE_START_CTA,
   VE_START_HEADING,
-  VE_START_MISSING,
+  VE_START_INTRO,
   VE_VDP_MILES_LABEL,
   VE_VDP_REG_LABEL,
 } from "@/lib/valuation-entry/copy";
 
 export const metadata = createPageMetadata({
   title: "Value my car",
-  description: "Registration and mileage prepared for the next valuation step.",
+  description:
+    "Start a valuation with your registration and mileage. This step does not calculate a price.",
   path: routes.valuationStart,
-  indexable: false,
 });
 
 function first(value: string | string[] | undefined): string {
@@ -40,7 +43,10 @@ export default async function Page({
   const registration = first(params.registration);
   const mileage = first(params.mileage);
   const stockId = first(params.stock);
-  const ready = !registrationError(registration) && !mileageError(mileage);
+  const submitted = Boolean(registration || mileage);
+  const regMessage = submitted ? registrationError(registration) : undefined;
+  const milesMessage = submitted ? mileageError(mileage) : undefined;
+  const ready = !regMessage && !milesMessage && Boolean(registration) && Boolean(mileage);
   const miles = ready ? parseMileage(mileage) : undefined;
   const vehicle = stockId ? findVehicleByStockId(stockId) : undefined;
 
@@ -65,7 +71,46 @@ export default async function Page({
             </dl>
           </>
         ) : (
-          <p className="mt-3 text-body text-muted">{VE_START_MISSING}</p>
+          <>
+            <p className="mt-3 text-body text-muted">{VE_START_INTRO}</p>
+            <form action={routes.valuationStart} method="get" className="mt-6 grid gap-4">
+              {stockId ? <input type="hidden" name="stock" value={stockId} /> : null}
+              <Field
+                label={VE_VDP_REG_LABEL}
+                htmlFor="valuation-registration"
+                error={regMessage}
+              >
+                <Input
+                  id="valuation-registration"
+                  name="registration"
+                  defaultValue={registration}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  error={Boolean(regMessage)}
+                  placeholder="e.g. AB66 PEP"
+                />
+              </Field>
+              <Field
+                label={VE_VDP_MILES_LABEL}
+                htmlFor="valuation-mileage"
+                error={milesMessage}
+              >
+                <Input
+                  id="valuation-mileage"
+                  name="mileage"
+                  inputMode="numeric"
+                  defaultValue={mileage}
+                  autoComplete="off"
+                  error={Boolean(milesMessage)}
+                  placeholder="e.g. 45000"
+                />
+              </Field>
+              <Button type="submit" className="w-fit">
+                {VE_START_CTA}
+              </Button>
+            </form>
+          </>
         )}
         {vehicle ? (
           <p className="mt-6">

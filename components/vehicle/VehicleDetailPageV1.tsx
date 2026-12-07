@@ -93,6 +93,8 @@ export function VehicleDetailPageV1({
                 <VehicleWhyOakwood />
                 <VehicleDocumentation vehicle={vehicle} />
                 <VehicleMoveToNearestSite vehicle={vehicle} />
+                <VehicleLocation vehicle={vehicle} />
+                <SimilarVehicles vehicles={similar} />
               </div>
             </div>
 
@@ -103,10 +105,6 @@ export function VehicleDetailPageV1({
               </div>
             </aside>
           </div>
-        </Container>
-        <VehicleLocation vehicle={vehicle} />
-        <Container width="wide" className="pt-10 md:pt-12">
-          <SimilarVehicles vehicles={similar} />
         </Container>
       </Section>
       {!closed ? <MobileVehicleActionBar /> : null}

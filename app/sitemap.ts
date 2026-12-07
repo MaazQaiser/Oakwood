@@ -55,6 +55,7 @@ function indexableStaticPaths(): string[] {
     routes.whatToExpect,
     routes.deliveryAndCollection,
     routes.thirtyDayGuarantee,
+    routes.valuationStart,
     routes.pricePromise,
     routes.protection,
     routes.careers,

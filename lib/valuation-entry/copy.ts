@@ -11,8 +11,10 @@ export const VE_START_HEADING = "Value my car";
 export const VE_START_BODY =
   "Your registration and mileage are ready for the next step. The valuation questions have not started, and no price has been calculated.";
 
-export const VE_START_MISSING =
-  "Enter a registration and mileage on a vehicle page to start a valuation.";
+export const VE_START_INTRO =
+  "Enter your registration and mileage. No price is calculated on this step.";
+
+export const VE_START_CTA = "Continue";
 
 export const VE_CARD_REASSURANCE =
   "You do not need to give your name or email to see an indicative valuation.";

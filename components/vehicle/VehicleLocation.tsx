@@ -27,15 +27,17 @@ export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
   const address = location ? formatShowroomAddress(location) : "";
   const query = listing
     ? `${listing.name}, ${listing.address}`
-    : [name, location?.postcode, location?.region].filter(Boolean).join(" ");
+    : ["Oakwood Motor Company", name, location?.postcode, location?.region]
+        .filter(Boolean)
+        .join(" ");
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
   return (
     <section
       aria-labelledby="vehicle-location-heading"
-      className="w-full bg-[#002852] text-white"
+      className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 bg-[#002852] px-[var(--oak-page-x)] py-10 text-white md:py-12"
     >
-      <div className="mx-auto w-full max-w-[var(--oak-width-wide)] px-[var(--oak-page-x)] py-10 md:py-12">
+      <div className="mx-auto w-full max-w-[var(--oak-width-wide)]">
         <h2 id="vehicle-location-heading" className="text-h3 text-white">
           {vehicle.availability === "available"
             ? `Available at Oakwood ${name}`

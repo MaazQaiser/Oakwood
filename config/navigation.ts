@@ -89,6 +89,11 @@ export const primaryNavigation: NavigationGroup[] = [
         label: "Sell my car",
         href: routes.sellMyCar,
       },
+      {
+        id: "value-my-car",
+        label: "Value my car",
+        href: routes.valuationStart,
+      },
     ],
   },
   {
@@ -244,6 +249,11 @@ export const footerNavigation: NavigationGroup[] = [
         id: "sell-my-car",
         label: "Sell my car",
         href: routes.sellMyCar,
+      },
+      {
+        id: "value-my-car",
+        label: "Value my car",
+        href: routes.valuationStart,
       },
       { id: "servicing", label: "Servicing", href: routes.service },
       { id: "mot", label: "MOT", href: routes.mot },
