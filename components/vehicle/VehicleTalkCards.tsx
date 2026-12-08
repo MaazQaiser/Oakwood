@@ -1,8 +1,8 @@
 "use client";
 
+import { CarFront, Phone } from "lucide-react";
 import { getStockLocation } from "@/config/locations";
 import { getBookingUrl, supportRoutes } from "@/config/routes";
-import { IconMessage, IconPhone, IconPlay } from "@/components/ui/icons";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { toTelHref } from "@/lib/format/phone";
@@ -22,21 +22,14 @@ export function VehicleTalkCards({ vehicle }: { vehicle: VehicleDetail }) {
         location: location?.isShowroom ? location.slug : undefined,
       }),
       channel: "test-drive" as const,
-      icon: <IconPlay width={18} height={18} />,
+      icon: <CarFront className="h-[18px] w-[18px]" strokeWidth={2.15} />,
     },
     {
       id: "call",
       label: "Call now",
       href: telephone ? toTelHref(telephone) : supportRoutes.bookingEnquiry,
       channel: "call" as const,
-      icon: <IconPhone />,
-    },
-    {
-      id: "back",
-      label: "Call me back",
-      href: supportRoutes.bookingEnquiry,
-      channel: "callback" as const,
-      icon: <IconMessage />,
+      icon: <Phone className="h-[18px] w-[18px]" strokeWidth={2.15} />,
     },
   ];
 
@@ -62,12 +55,7 @@ export function VehicleTalkCards({ vehicle }: { vehicle: VehicleDetail }) {
                 trackEvent(analyticsEvents.contactClicked, { channel: card.channel })
               }
             >
-              <span
-                className={cn(
-                  "grid h-10 w-10 shrink-0 place-items-center rounded-[10px]",
-                  featured ? "bg-white text-[#002852]" : "bg-[#ECF3F8] text-[#002852]",
-                )}
-              >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[linear-gradient(165deg,#ffffff_0%,#f3faff_36%,#c5e6fb_70%,#79bdf2_100%)] text-[#0B78D6]">
                 {card.icon}
               </span>
               <span className="text-sm font-semibold leading-tight">{card.label}</span>

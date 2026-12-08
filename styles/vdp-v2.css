@@ -127,6 +127,12 @@ html[data-vdp-v2="true"] footer.mt-auto {
   overflow-x: clip;
 }
 
+@media (min-width: 64rem) {
+  .vdp-v2 .vdp-v2-mobile-stack {
+    display: none;
+  }
+}
+
 .vdp-v2 .vdp-v2-mobile-stack > * {
   min-width: 0;
 }

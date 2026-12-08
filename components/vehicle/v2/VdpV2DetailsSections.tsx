@@ -22,10 +22,10 @@ export function VdpV2DetailsSections({ vehicle }: { vehicle: VehicleDetail }) {
       </p>
 
       <div className="vdp-v2-accordion-wrap mt-3 overflow-hidden rounded-xl border border-[#DCE4ED] bg-white">
-        <Accordion title="Key specification">
+        <Accordion title="Key specification" defaultOpen>
           <VehicleSpecifications vehicle={vehicle} embedded />
         </Accordion>
-        <Accordion title="History and condition">
+        <Accordion title="History and condition" defaultOpen>
           <div className="[&_#vehicle-docs-heading]:sr-only [&_section]:border-0">
             <VehicleDocumentation vehicle={vehicle} />
           </div>

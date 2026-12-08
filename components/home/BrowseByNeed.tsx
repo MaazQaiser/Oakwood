@@ -3,20 +3,8 @@ import { Container, Section } from "@/components/layout/Container";
 import { Card } from "@/components/cards/Card";
 import { OakwoodPhotoSlot } from "@/components/media/OakwoodPhotoSlot";
 import { SectionIntro } from "@/components/home/SectionIntro";
-import { getSearchUrl } from "@/config/routes";
-import {
-  HOME_HERO_QUICK_AUTOMATIC,
-  HOME_HERO_QUICK_ELECTRIC,
-  HOME_HERO_QUICK_SPORTAGE,
-} from "@/lib/home/copy";
 import { needPhotography } from "@/lib/home/photography";
 import { needCategories } from "@/lib/mock/home";
-
-const QUICK_LINKS = [
-  { label: HOME_HERO_QUICK_AUTOMATIC, href: getSearchUrl({ transmission: "Automatic" }) },
-  { label: HOME_HERO_QUICK_ELECTRIC, href: getSearchUrl({ fuel: "Electric" }) },
-  { label: HOME_HERO_QUICK_SPORTAGE, href: getSearchUrl({ make: "kia", model: "sportage" }) },
-] as const;
 
 export function CategoryCard({
   id,
@@ -72,17 +60,6 @@ export function BrowseByNeed() {
                 href={category.href}
               />
             ))}
-        </div>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {QUICK_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#D7E0E8] bg-white px-4 text-sm font-semibold text-navy no-underline hover:border-[#002852]"
-            >
-              {item.label}
-            </Link>
-          ))}
         </div>
       </Container>
     </Section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button, type ButtonSize } from "@/components/ui/Button";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
 import { useCustomerFinance } from "@/features/eligibility/CustomerFinanceProvider";
@@ -28,7 +28,7 @@ export function StartDealButton({
   term?: number;
   financeType?: FinanceProductType;
   annualMileage?: number;
-  label?: string;
+  label?: ReactNode;
   size?: ButtonSize;
   buttonClassName?: string;
 }) {
@@ -88,7 +88,7 @@ export function StartVehicleDealButton({
 }: {
   className?: string;
   variant?: "primary" | "secondary" | "tertiary";
-  label?: string;
+  label?: ReactNode;
   size?: ButtonSize;
   buttonClassName?: string;
 }) {

@@ -1,5 +1,14 @@
 import Link from "next/link";
 import { Container, Section } from "@/components/layout/Container";
+import {
+  IconAa3D,
+  IconFees3D,
+  IconHours3D,
+  IconService3D,
+  IconWarranty3D,
+  IconWorkshop3D,
+  IconZero3D,
+} from "@/components/home/WhyOakwoodIcons";
 import { routes } from "@/config/routes";
 import {
   WHY_OAKWOOD_HEADING,
@@ -53,6 +62,16 @@ const USPS = [
   },
 ] as const;
 
+const ICONS = [
+  IconAa3D,
+  IconWarranty3D,
+  IconFees3D,
+  IconWorkshop3D,
+  IconService3D,
+  IconZero3D,
+  IconHours3D,
+] as const;
+
 export function WhyOakwood() {
   return (
     <Section id="why-oakwood" aria-label={WHY_OAKWOOD_HEADING}>
@@ -65,22 +84,26 @@ export function WhyOakwood() {
           </p>
         </div>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {USPS.map((item) => (
-            <li key={item.title}>
-              <Link
-                href={item.href}
-                className="group flex h-full flex-col rounded-[24px] bg-[#F7FAFC] px-5 py-6 no-underline ring-1 ring-[#E7EEF4] transition hover:bg-white hover:shadow-[0_14px_32px_rgba(16,40,72,0.06)]"
-              >
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-secondary">{item.body}</p>
-                <span className="mt-5 text-sm font-semibold text-[#00719f] group-hover:underline">
-                  {item.label}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {USPS.map((item, index) => {
+            const Icon = ICONS[index];
+            return (
+              <li key={item.title}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full flex-col rounded-[24px] bg-[#F7FAFC] px-5 py-6 no-underline ring-1 ring-[#E7EEF4] transition hover:bg-white hover:shadow-[0_14px_32px_rgba(16,40,72,0.06)]"
+                >
+                  <Icon />
+                  <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-secondary">{item.body}</p>
+                  <span className="mt-5 text-sm font-semibold text-[#00719f] group-hover:underline">
+                    {item.label}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </Section>

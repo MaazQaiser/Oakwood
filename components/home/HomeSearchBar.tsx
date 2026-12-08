@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Select } from "@/components/forms/FormControls";
 import { MONTHLY_OPTIONS, PRICE_OPTIONS } from "@/components/search/constants";
+import { Container } from "@/components/layout/Container";
 import { IconArrow, IconSearch } from "@/components/ui/icons";
 import { getSearchUrl } from "@/config/routes";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
@@ -237,36 +238,36 @@ const QUICK_CTAS = [
 export function HomeQuickSearch({ className }: { className?: string }) {
   return (
     <section
+      id="quick-search"
       aria-labelledby="home-quick-search-heading"
-      className={cn(
-        "rounded-[28px] border border-[#E4EBF1] bg-white px-4 py-4 shadow-[0_12px_28px_rgba(0,16,40,0.08)] sm:px-5",
-        className,
-      )}
+      className={cn("bg-white", className)}
     >
-      <h2
-        id="home-quick-search-heading"
-        className="text-center text-sm font-semibold text-[#5d6b7a]"
-      >
-        {HOME_HERO_QUICK_SEARCH}
-      </h2>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {QUICK_CTAS.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            onClick={() =>
-              trackEvent(analyticsEvents.searchSubmitted, {
-                category: "car",
-                source: "home_quick_search",
-                q: item.label,
-              })
-            }
-            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[#D7E0E8] bg-white px-1.5 text-center text-[0.8rem] leading-tight font-semibold text-ink no-underline hover:border-[#002852] hover:bg-[#ECF3F8] sm:px-2 sm:text-sm"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </div>
+      <Container className="pt-8 pb-2 md:pt-10">
+        <h2
+          id="home-quick-search-heading"
+          className="text-center text-h2 text-navy"
+        >
+          {HOME_HERO_QUICK_SEARCH}
+        </h2>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {QUICK_CTAS.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={() =>
+                trackEvent(analyticsEvents.searchSubmitted, {
+                  category: "car",
+                  source: "home_quick_search",
+                  q: item.label,
+                })
+              }
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#D7E0E8] bg-white px-4 text-sm font-semibold text-navy no-underline hover:border-[#002852]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }

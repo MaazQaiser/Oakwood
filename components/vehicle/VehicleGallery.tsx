@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconButton } from "@/components/ui/Button";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { IconArrow, IconPlay, IconShare } from "@/components/ui/icons";
 import { CompareVehicleButton } from "@/components/vehicle/CompareVehicleButton";
 import { SaveVehicleButton } from "@/components/vehicle/SaveVehicleButton";
@@ -279,24 +280,32 @@ function GalleryActions({
 }) {
   return (
     <div className="absolute right-2 top-2 flex items-center gap-1.5">
-      <IconButton
+      <Tooltip
         label={shared ? "Link copied" : "Share this car"}
-        className={galleryControlClass}
-        onClick={onShare}
+        side="bottom"
+        align="end"
       >
-        <IconShare />
-      </IconButton>
+        <IconButton
+          label={shared ? "Link copied" : "Share this car"}
+          className={galleryControlClass}
+          onClick={onShare}
+        >
+          <IconShare />
+        </IconButton>
+      </Tooltip>
       <CompareVehicleButton
         vehicleName={vehicleName}
         stockId={vehicle.stockId}
         category={vehicle.category}
         className={galleryControlClass}
+        tooltip
       />
       <SaveVehicleButton
         vehicleName={vehicleName}
         stockId={vehicle.stockId}
         category={vehicle.category}
         className={galleryControlClass}
+        tooltip
       />
     </div>
   );

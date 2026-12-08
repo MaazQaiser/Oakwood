@@ -37,7 +37,7 @@ export function EvRunningCostsPanel({ vehicle }: { vehicle: VehicleDetail }) {
   return (
     <section
       aria-labelledby="ev-running-costs-heading"
-      className="rounded-[24px] bg-white px-5 py-6 shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#E7EEF4] md:px-6"
+      className="rounded-[24px] bg-gradient-to-br from-[#D7EEF8] via-[#EAF6FC] to-[#F7FBFE] px-5 py-6 shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#D5E8F4] md:px-6"
     >
       <h2
         id="ev-running-costs-heading"
@@ -74,7 +74,7 @@ export function EvRunningCostsPanel({ vehicle }: { vehicle: VehicleDetail }) {
           {EV_CHARGE_TIMES.map((item) => (
             <li
               key={item.id}
-              className="rounded-[12px] bg-[#ECF3F8] px-3 py-2 text-body-sm text-ink"
+              className="rounded-[12px] bg-white/80 px-3 py-2 text-body-sm text-ink"
             >
               <span className="block font-semibold">{item.label}</span>
               <span className="text-muted">≈ {item.hoursTo80} hrs</span>

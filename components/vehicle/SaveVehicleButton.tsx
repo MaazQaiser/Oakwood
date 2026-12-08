@@ -2,6 +2,7 @@
 
 import { IconHeart } from "@/components/ui/icons";
 import { IconButton } from "@/components/ui/Button";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useToast } from "@/components/ui/Toast";
 import { routes } from "@/config/routes";
 import { useSavedVehicles } from "@/features/saved/SavedVehiclesProvider";
@@ -15,18 +16,23 @@ export function SaveVehicleButton({
   stockId,
   category = "car",
   className,
+  tooltip = false,
 }: {
   vehicleName: string;
   stockId?: string;
   category?: VehicleCategory;
   className?: string;
+  /** Visible label under the icon. Used on the car photo, where the frame clips a native title. */
+  tooltip?: boolean;
 }) {
   const { has, toggle, ready } = useSavedVehicles();
   const { pushToast } = useToast();
   const saved = Boolean(stockId && ready && has(stockId));
   const listLabel = category === "van" ? "your vans" : "your cars";
 
-  return (
+  const tooltipLabel = saved ? "Saved" : "Save for later";
+
+  const iconButton = (
     <IconButton
       label={
         saved
@@ -34,7 +40,7 @@ export function SaveVehicleButton({
           : `Save ${vehicleName}`
       }
       aria-pressed={saved}
-      title={saved ? "Saved" : "Save for later"}
+      title={tooltip ? undefined : tooltipLabel}
       className={cn(
         "h-8! w-8! min-h-8! min-w-8! bg-surface p-0 shadow-sm [&_svg]:h-3.5! [&_svg]:w-3.5!",
         saved ? "text-primary" : "text-ink hover:bg-page-tint",
@@ -75,5 +81,15 @@ export function SaveVehicleButton({
     >
       <IconHeart filled={saved} className={saved ? "text-primary" : undefined} />
     </IconButton>
+  );
+
+  if (!tooltip) {
+    return iconButton;
+  }
+
+  return (
+    <Tooltip label={tooltipLabel} side="bottom" align="end">
+      {iconButton}
+    </Tooltip>
   );
 }

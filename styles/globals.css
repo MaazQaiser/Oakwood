@@ -450,11 +450,6 @@ select {
   .vdp-listing__aside-sticky {
     position: sticky;
     top: calc(var(--oak-header-height) + 1.25rem);
-    max-height: calc(100dvh - var(--oak-header-height) - 2rem);
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-bottom: 0.5rem;
   }
 }
 

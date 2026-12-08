@@ -241,8 +241,17 @@ export function VehicleDocumentation({ vehicle }: { vehicle: VehicleDetail }) {
       <p className="mt-2 text-[0.95rem] text-muted">
         Every document for this car, in one place.
       </p>
-      <div className="mt-6 rounded-[24px] bg-white px-5 shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#E7EEF4] md:px-6 [&>*:last-child]:border-b-0">
-        <Tabs items={paperworkTabs} label="Vehicle paperwork" />
+      <div className="mt-6 min-w-0 overflow-hidden rounded-[24px] bg-white px-5 shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#E7EEF4] md:px-6 [&>*:last-child]:border-b-0">
+        <div className="lg:hidden">
+          {paperworkTabs.map((item) => (
+            <Accordion key={item.id} title={item.label} className="last:border-b!">
+              {item.content}
+            </Accordion>
+          ))}
+        </div>
+        <div className="hidden lg:block">
+          <Tabs items={paperworkTabs} label="Vehicle paperwork" layout="grid" />
+        </div>
 
         {vehicle.batteryHealth ? (
           <Accordion title="Battery health">

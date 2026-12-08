@@ -1,5 +1,6 @@
 "use client";
 
+import { ClipboardCheck, Shield, Wrench, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AaWarrantyMark } from "@/components/brand/AaWarrantyMark";
 import { MOCK_OPTIONAL_PRODUCTS } from "@/lib/deal/products";
@@ -7,8 +8,38 @@ import { formatPounds } from "@/lib/format/money";
 import { IconChevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
+const COVER_ICONS: Record<string, LucideIcon> = {
+  "service-plan": Wrench,
+  "mot-maintenance": ClipboardCheck,
+  supagard: Shield,
+};
+
+function CoverMark({ id }: { id: string }) {
+  if (id === "aa-warranty") {
+    return (
+      <span
+        className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-gradient-to-b from-[#ffe56a] via-[#ffcc00] to-[#e2a400] text-[#111]"
+        aria-hidden
+      >
+        <AaWarrantyMark className="h-7 w-7" decorative framed={false} />
+      </span>
+    );
+  }
+
+  const Icon = COVER_ICONS[id] ?? Shield;
+
+  return (
+    <span
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-[8px] bg-[linear-gradient(165deg,#ffffff_0%,#f3faff_36%,#c5e6fb_70%,#79bdf2_100%)] text-[#0B78D6]"
+      aria-hidden
+    >
+      <Icon className="h-[18px] w-[18px]" strokeWidth={2.15} />
+    </span>
+  );
+}
+
 export function DealCoverLayer() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [selected, setSelected] = useState<Record<string, boolean>>({});
 
   const selectedCount = useMemo(
@@ -48,13 +79,25 @@ export function DealCoverLayer() {
             <label
               key={product.id}
               className={cn(
-                "flex cursor-pointer gap-3 rounded-[16px] border px-4 py-3",
+                "flex cursor-pointer items-start gap-3 rounded-[16px] border px-3.5 py-3",
                 on ? "border-primary bg-[#ECF3F8]" : "border-[#E7EEF4] bg-[#F7FAFC]",
               )}
             >
+              <CoverMark id={product.id} />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold text-ink">{product.name}</span>
+                  <span className="shrink-0 text-body-sm font-semibold tabular-nums text-primary">
+                    {formatPounds(product.price)}
+                  </span>
+                </span>
+                <span className="mt-1 block text-body-sm leading-snug text-muted">
+                  {product.summary}
+                </span>
+              </span>
               <input
                 type="checkbox"
-                className="mt-1 accent-primary"
+                className="mt-2.5 h-5 w-5 shrink-0 accent-primary"
                 checked={on}
                 onChange={() =>
                   setSelected((current) => ({
@@ -63,22 +106,6 @@ export function DealCoverLayer() {
                   }))
                 }
               />
-              <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-semibold text-ink">
-                    {product.id === "aa-warranty" ? (
-                      <AaWarrantyMark className="h-8 w-8" decorative />
-                    ) : null}
-                    {product.name}
-                  </span>
-                  <span className="text-body-sm font-semibold tabular-nums text-primary">
-                    {formatPounds(product.price)}
-                  </span>
-                </span>
-                <span className="mt-1 block text-body-sm text-muted">
-                  {product.summary}
-                </span>
-              </span>
             </label>
           );
         })}

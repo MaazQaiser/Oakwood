@@ -68,16 +68,16 @@ export function VehicleDetailPageV1({
             <div className="vdp-listing__main min-w-0">
               <VehicleGallery vehicle={vehicle} />
               <div className="mt-4">
-                <VehicleCertBadges vehicle={vehicle} />
-              </div>
-              <div className="mt-4">
-                <GuaranteePanel vehicle={vehicle} />
-              </div>
-              <div className="mt-5">
                 <VehicleHeader vehicle={vehicle} />
                 <div className="mt-2">
                   <VehiclePricePositionLine vehicle={vehicle} />
                 </div>
+              </div>
+              <div className="mt-4">
+                <VehicleCertBadges vehicle={vehicle} />
+              </div>
+              <div className="mt-4">
+                <GuaranteePanel vehicle={vehicle} />
               </div>
 
               <div className="mt-6 space-y-4 lg:hidden">

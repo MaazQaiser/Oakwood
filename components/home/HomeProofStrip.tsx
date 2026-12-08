@@ -1,30 +1,39 @@
-import { IconGuaranteeBadge, IconProofStock } from "@/components/home/HomeProofIcons";
+import { BadgePercent, CalendarDays, CarFront, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { HOME_PROOF_ITEMS } from "@/lib/home/copy";
 import { countAvailableStock, homeStockProofLead } from "@/lib/home/inventory";
 
-function IconZero() {
+function ProofIcon({
+  icon: Icon,
+  tile,
+  lip,
+  ink,
+}: {
+  icon: LucideIcon;
+  tile: string;
+  lip: string;
+  ink: string;
+}) {
   return (
-    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-      <rect width="40" height="40" rx="12" fill="#E7F3C4" />
-      <text
-        x="20"
-        y="25"
-        textAnchor="middle"
-        fontSize="13"
-        fontWeight="700"
-        fill="#002852"
+    <span className="inline-flex [perspective:72px]">
+      <span
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl [transform:rotateX(18deg)]"
+        style={{
+          color: ink,
+          background: `linear-gradient(165deg, #ffffff 0%, ${tile} 48%, ${tile} 100%)`,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 0 ${lip}, 0 8px 12px rgba(0,40,82,0.14)`,
+        }}
       >
-        0%
-      </text>
-    </svg>
+        <Icon size={22} strokeWidth={2.25} aria-hidden="true" />
+      </span>
+    </span>
   );
 }
 
 const PROOF_ICONS = {
-  stock: IconProofStock,
-  zero: IconZero,
-  promise: IconGuaranteeBadge,
+  stock: () => <ProofIcon icon={CarFront} tile="#E6F4FB" lip="#8FBFDC" ink="#0061A2" />,
+  zero: () => <ProofIcon icon={BadgePercent} tile="#E7F3C4" lip="#B5CE6E" ink="#002852" />,
+  promise: () => <ProofIcon icon={CalendarDays} tile="#E6F4FB" lip="#8FBFDC" ink="#0061A2" />,
 } as const;
 
 export function HomeProofStrip({ className }: { className?: string }) {
@@ -56,7 +65,7 @@ export function HomeProofStrip({ className }: { className?: string }) {
               index > 0 && "border-t border-[#E7EEF4] sm:border-t-0 sm:border-l",
             )}
           >
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center">
+            <span className="inline-flex shrink-0 items-center justify-center">
               <Icon />
             </span>
             <div className="min-w-0">

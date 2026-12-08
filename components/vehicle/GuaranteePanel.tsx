@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { GuaranteeBadge } from "@/components/vehicle/GuaranteeBadge";
 import { routes } from "@/config/routes";
 import { guaranteeCopy } from "@/lib/guarantee/copy";
 import { isGuaranteeEligible } from "@/lib/guarantee/eligibility";
@@ -27,7 +26,6 @@ export function GuaranteePanel({
         {guaranteeCopy.vehiclePanel}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <GuaranteeBadge />
         <Button
           href={routes.thirtyDayGuaranteeRequest}
           variant="text"

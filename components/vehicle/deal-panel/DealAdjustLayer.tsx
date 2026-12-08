@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { StartVehicleDealButton } from "@/components/deal/StartDealButton";
 import { Button } from "@/components/ui/Button";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
+import { getEligibilityUrl, getUsedCarsUrl } from "@/config/routes";
+import { DEAL_VDP_CARD_CTA } from "@/lib/deal/copy";
 import { formatPounds, formatTerm } from "@/lib/format/money";
 import { IconChevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
@@ -28,6 +31,8 @@ export function DealAdjustLayer() {
     startValuation,
     clearPartExchange,
     extraDeposit,
+    reservable,
+    vehicle,
   } = useVehicleDeal();
 
   const [reg, setReg] = useState("");
@@ -41,9 +46,12 @@ export function DealAdjustLayer() {
     `${formatPounds(deposit)} deposit`,
   ].join(" · ");
 
+  const reserved = vehicle.availability === "reserved";
+
   return (
+    <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#E7EEF4]">
     <details
-      className="group rounded-[24px] bg-white shadow-[0_10px_24px_rgba(16,40,72,0.06)] ring-1 ring-[#E7EEF4]"
+      className="group"
       open={open}
       onToggle={(event) => setOpen((event.target as HTMLDetailsElement).open)}
     >
@@ -224,5 +232,47 @@ export function DealAdjustLayer() {
         </div>
       </div>
     </details>
+    <div className="relative overflow-hidden px-5 py-5 text-white md:px-6">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_100%_0%,rgba(0,156,224,0.45)_0%,rgba(0,156,224,0)_60%),linear-gradient(150deg,#001c3d_0%,#002852_52%,#0061a2_100%)]"
+      />
+      <div className="relative">
+        <h3 className="text-[1.05rem] font-semibold leading-snug text-white">
+          {reservable ? "Ready to take the next step?" : "Find another car"}
+        </h3>
+        <p className="mt-1.5 text-body-sm text-white/80">
+          {reservable
+            ? "Start with cash, finance, part exchange or a test drive — whichever suits you."
+            : reserved
+              ? "This car is reserved for another customer. Browse similar stock or check your rate."
+              : "Browse the latest cars or check your rate first."}
+        </p>
+        <div className="mt-4">
+          {reservable ? (
+            <StartVehicleDealButton
+              className="w-full"
+              variant="secondary"
+              label={DEAL_VDP_CARD_CTA}
+              buttonClassName="w-full min-h-12"
+            />
+          ) : (
+            <div className="flex flex-col gap-2">
+              <Button href={getUsedCarsUrl()} variant="secondary" className="w-full">
+                Browse all cars
+              </Button>
+              <Button
+                href={getEligibilityUrl()}
+                variant="secondary"
+                className="w-full"
+              >
+                Check my rate
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+    </div>
   );
 }

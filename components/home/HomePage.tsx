@@ -1,4 +1,5 @@
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeQuickSearch } from "@/components/home/HomeSearchBar";
 import { HomeProofStrip } from "@/components/home/HomeProofStrip";
 import { HomeZeroPercent } from "@/components/home/HomeZeroPercent";
 import { BrowseByNeed } from "@/components/home/BrowseByNeed";
@@ -15,6 +16,7 @@ export function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeQuickSearch />
       <Container className="pt-8 pb-2 md:pt-12">
         <HomeProofStrip />
       </Container>

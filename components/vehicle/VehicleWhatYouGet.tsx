@@ -1,4 +1,18 @@
-import { IconCheck } from "@/components/ui/icons";
+import {
+  Bluetooth,
+  CarFront,
+  CircleDot,
+  Cog,
+  DoorOpen,
+  Fuel,
+  Gauge,
+  Radar,
+  Smartphone,
+  Snowflake,
+  Users,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import type { VehicleDetail } from "@/types/vehicle-detail";
 
 const FALLBACK_FEATURES = [
@@ -9,6 +23,35 @@ const FALLBACK_FEATURES = [
   "Alloy wheels",
   "Bluetooth",
 ];
+
+function iconForFeature(feature: string): LucideIcon {
+  const value = feature.toLowerCase();
+  if (value.includes("electric") || value.includes("hybrid")) return Zap;
+  if (value.includes("petrol") || value.includes("diesel") || value.includes("plug")) return Fuel;
+  if (value.includes("automatic") || value.includes("manual") || value.includes("engine")) return Cog;
+  if (value.includes("door")) return DoorOpen;
+  if (value.includes("seat")) return Users;
+  if (value.includes("carplay") || value.includes("android")) return Smartphone;
+  if (value.includes("bluetooth")) return Bluetooth;
+  if (value.includes("climate") || value.includes("air con")) return Snowflake;
+  if (value.includes("park")) return Radar;
+  if (value.includes("cruise")) return Gauge;
+  if (value.includes("wheel") || value.includes("alloy")) return CircleDot;
+  return CarFront;
+}
+
+function FeatureIcon({ feature }: { feature: string }) {
+  const Icon = iconForFeature(feature);
+
+  return (
+    <span
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-[linear-gradient(180deg,#ffffff_0%,#E7F3FA_100%)] text-[#0061A2] shadow-[inset_0_1px_0_#fff,0_1px_0_#D5E4EE]"
+      aria-hidden
+    >
+      <Icon className="h-[18px] w-[18px]" strokeWidth={2.15} />
+    </span>
+  );
+}
 
 export function VehicleWhatYouGet({ vehicle }: { vehicle: VehicleDetail }) {
   const features = [
@@ -38,11 +81,9 @@ export function VehicleWhatYouGet({ vehicle }: { vehicle: VehicleDetail }) {
         {features.map((feature) => (
           <li
             key={feature}
-            className="flex min-h-24 flex-col justify-between gap-3 rounded-[20px] bg-[#ECF3F8] p-4 text-sm font-semibold leading-snug text-[#002852]"
+            className="flex min-h-[6.75rem] flex-col justify-between gap-3 rounded-[20px] bg-[#ECF3F8] p-3.5 text-[0.84rem] font-semibold leading-snug text-[#002852]"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-white text-primary">
-              <IconCheck />
-            </span>
+            <FeatureIcon feature={feature} />
             {feature}
           </li>
         ))}

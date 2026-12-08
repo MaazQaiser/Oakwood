@@ -7,7 +7,14 @@ import { DealPaymentLayer } from "@/components/vehicle/deal-panel/DealPaymentLay
 import { VehicleTalkCards } from "@/components/vehicle/VehicleTalkCards";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
 
-export function VehicleDealPanel({ listingClosed }: { listingClosed?: boolean }) {
+export function VehicleDealPanel({
+  listingClosed,
+  extras = true,
+}: {
+  listingClosed?: boolean;
+  /** Rate check and talk buttons. The new page already has its own. */
+  extras?: boolean;
+}) {
   const { vehicle } = useVehicleDeal();
 
   if (listingClosed) {
@@ -37,8 +44,12 @@ export function VehicleDealPanel({ listingClosed }: { listingClosed?: boolean })
       <DealAdjustLayer />
       <DealCoverLayer />
     </section>
-      <FinanceRateCta variant="compact" source="vdp_compact" />
-      <VehicleTalkCards vehicle={vehicle} />
+      {extras ? (
+        <>
+          <FinanceRateCta variant="compact" source="vdp_compact" />
+          <VehicleTalkCards vehicle={vehicle} />
+        </>
+      ) : null}
     </div>
   );
 }

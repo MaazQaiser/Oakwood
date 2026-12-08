@@ -4,10 +4,13 @@ export function AaWarrantyMark({
   className,
   title = "AA Warranty",
   decorative = false,
+  framed = true,
 }: {
   className?: string;
   title?: string;
   decorative?: boolean;
+  /** Yellow disc. Turn off when the mark sits on its own square. */
+  framed?: boolean;
 }) {
   return (
     <svg
@@ -18,7 +21,7 @@ export function AaWarrantyMark({
       aria-hidden={decorative || undefined}
     >
       {decorative ? null : <title>{title}</title>}
-      <circle cx="32" cy="32" r="32" fill="#FFCC00" />
+      {framed ? <circle cx="32" cy="32" r="32" fill="#FFCC00" /> : null}
       <g fill="#111111" transform="translate(32 33) skewX(-12) translate(-32 -33)">
         <path
           fillRule="evenodd"

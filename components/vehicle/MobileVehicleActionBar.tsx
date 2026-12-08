@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { IconPhone } from "@/components/ui/icons";
+import { IconChevron, IconPhone } from "@/components/ui/icons";
 import { StickyActionBar } from "@/components/ui/StickyActionBar";
 import { StartVehicleDealButton } from "@/components/deal/StartDealButton";
 import { FinancialNumber } from "@/components/finance/FinancePrimitives";
@@ -62,30 +62,35 @@ export function MobileVehicleActionBar() {
           <a
             href={toTelHref(telephone)}
             aria-label="Call now"
-            className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-[9px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.34)]"
+            className="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-[9px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.34)]"
             onClick={() =>
               trackEvent(analyticsEvents.contactClicked, { channel: "call" })
             }
           >
-            <IconPhone width={20} height={20} />
+            <IconPhone width={16} height={16} />
           </a>
         ) : (
           <span className="ml-auto" />
         )}
         {reservable ? (
           <StartVehicleDealButton
-            className="shrink-0"
+            className="h-9 shrink-0"
             variant="secondary"
             size="sm"
-            label="Apply →"
-            buttonClassName="!min-h-11 !rounded-[9px] !bg-white !px-4 !text-[#0B2A45]"
+            label={
+              <>
+                Apply
+                <IconChevron className="-rotate-90" width={16} height={16} />
+              </>
+            }
+            buttonClassName="btn-compact !h-9 !max-h-9 !min-h-9 !w-auto gap-1 !rounded-[9px] !bg-white !px-3 !text-[#0B2A45]"
           />
         ) : (
           <Button
             href={getUsedCarsUrl()}
             variant="secondary"
             size="sm"
-            className="!min-h-11 !rounded-[9px] !bg-white !text-[#0B2A45]"
+            className="btn-compact !h-9 !max-h-9 !min-h-9 !w-auto !rounded-[9px] !bg-white !px-3 !text-[#0B2A45]"
           >
             Similar cars
           </Button>
