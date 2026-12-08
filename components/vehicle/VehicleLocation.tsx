@@ -37,7 +37,7 @@ export function VehicleLocation({ vehicle }: { vehicle: VehicleDetail }) {
       aria-labelledby="vehicle-location-heading"
       className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 bg-[#002852] px-[var(--oak-page-x)] py-10 text-white md:py-12"
     >
-      <div className="mx-auto w-full max-w-[var(--oak-width-wide)]">
+      <div className="mx-auto w-full max-w-[calc(var(--oak-width-wide)-2*var(--oak-page-x))]">
         <h2 id="vehicle-location-heading" className="text-h3 text-white">
           {vehicle.availability === "available"
             ? `Available at Oakwood ${name}`

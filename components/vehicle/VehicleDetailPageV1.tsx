@@ -93,8 +93,6 @@ export function VehicleDetailPageV1({
                 <VehicleWhyOakwood />
                 <VehicleDocumentation vehicle={vehicle} />
                 <VehicleMoveToNearestSite vehicle={vehicle} />
-                <VehicleLocation vehicle={vehicle} />
-                <SimilarVehicles vehicles={similar} />
               </div>
             </div>
 
@@ -104,6 +102,11 @@ export function VehicleDetailPageV1({
                 {!closed ? <VehiclePriceDropAlert vehicle={vehicle} /> : null}
               </div>
             </aside>
+
+            <div className="vdp-listing__after">
+              <VehicleLocation vehicle={vehicle} />
+              <SimilarVehicles vehicles={similar} />
+            </div>
           </div>
         </Container>
       </Section>

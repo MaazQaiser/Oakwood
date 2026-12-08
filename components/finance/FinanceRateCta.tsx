@@ -110,7 +110,7 @@ export function FinanceRateCta({
         <Button
           href={routes.eligibility}
           className={cn(
-            "w-full justify-center bg-[#0061A2]! hover:bg-[#00518a]! sm:w-full",
+            "w-full bg-[#0061A2]! hover:bg-[#00518a]! sm:w-full",
             !compact && "md:w-auto md:min-w-[14rem]",
           )}
           onClick={() => {

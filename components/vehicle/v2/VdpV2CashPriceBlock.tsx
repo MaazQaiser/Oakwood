@@ -15,8 +15,11 @@ export function VdpV2CashPriceBlock() {
         {displayState === "loading" ? (
           <Skeleton className="mt-1 h-9 w-40" />
         ) : (
-          <p className="mt-1 text-[32px] font-bold leading-[38px] text-[#08264B]">
-            <FinancialNumber value={formatPounds(cashPrice)} size="lg" className="text-[#08264B]" />
+          <p className="mt-1 leading-none">
+            <FinancialNumber
+              value={formatPounds(cashPrice)}
+              className="!text-[2rem] !leading-none text-[#08264B]"
+            />
           </p>
         )}
         {displayState === "representative" ? (

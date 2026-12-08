@@ -424,6 +424,12 @@ select {
   gap: 1rem;
 }
 
+.vdp-listing__after {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
 @media (min-width: 64rem) {
   .vdp-listing {
     display: grid;
@@ -435,6 +441,10 @@ select {
   .vdp-listing__aside {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .vdp-listing__after {
+    grid-column: 1 / -1;
   }
 
   .vdp-listing__aside-sticky {

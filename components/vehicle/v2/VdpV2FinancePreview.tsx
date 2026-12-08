@@ -4,7 +4,6 @@ import { FinancialNumber } from "@/components/finance/FinancePrimitives";
 import { StatusDisclosureLink } from "@/components/finance/StatusDisclosureLink";
 import { useVehicleDeal } from "@/components/vehicle/VehicleDealProvider";
 import { FINANCE_CALCULATOR_CONFIG } from "@/lib/finance/calculator-config";
-import { getRatesFromLabel } from "@/lib/finance/representative-example";
 import { formatApr, formatPounds, formatTerm } from "@/lib/format/money";
 import { cn } from "@/lib/cn";
 
@@ -47,10 +46,15 @@ export function VdpV2FinancePreview() {
     depositStep,
   } = useVehicleDeal();
 
-  const aprLabel =
-    FINANCE_CALCULATOR_CONFIG.representativeApr !== undefined
-      ? formatApr(FINANCE_CALCULATOR_CONFIG.representativeApr)
-      : getRatesFromLabel(FINANCE_CALCULATOR_CONFIG.ratesFromApr);
+  const representativeApr = FINANCE_CALCULATOR_CONFIG.representativeApr;
+  const ratesFromApr = FINANCE_CALCULATOR_CONFIG.ratesFromApr;
+  const aprHeading = representativeApr !== undefined ? "Rep. APR" : "From";
+  const aprValue =
+    representativeApr !== undefined
+      ? formatApr(representativeApr)
+      : ratesFromApr !== undefined
+        ? formatApr(ratesFromApr)
+        : undefined;
 
   if (displayState === "missing") {
     return (
@@ -112,30 +116,30 @@ export function VdpV2FinancePreview() {
           </span>
         </p>
 
-        <div className="mt-4 grid grid-cols-3 gap-y-2 md:gap-x-1">
+        <div className="mt-4 grid min-w-0 grid-cols-3 gap-y-2">
           <p className="flex min-h-9 min-w-0 items-end pr-2 text-[12px] leading-[17px] text-[#68778B]">
             Deposit
           </p>
-          <p className="flex min-h-9 min-w-0 items-end border-l border-[#DCE4ED] px-2 text-[12px] leading-[17px] text-[#68778B] sm:px-3">
+          <p className="flex min-h-9 min-w-0 items-end border-l border-[#DCE4ED] px-2 text-[12px] leading-[17px] text-[#68778B]">
             Term
           </p>
           <p
-            className="flex min-h-9 min-w-0 items-end border-l border-[#DCE4ED] pl-2 text-[12px] leading-[17px] text-[#68778B] sm:pl-3"
-            title="Representative APR"
+            className="flex min-h-9 min-w-0 items-end border-l border-[#DCE4ED] pl-2 text-[12px] leading-[17px] text-[#68778B]"
+            title={aprHeading === "From" ? "Rates from" : "Representative APR"}
           >
-            Rep. APR
+            {aprHeading}
           </p>
-          <p className="min-w-0 pr-2 text-[14px] font-semibold leading-[20px] whitespace-nowrap text-[#102747]">
+          <p className="min-w-0 pr-2 text-[14px] font-semibold leading-[20px] break-words text-[#102747]">
             {formatPounds(deposit + extraDeposit)}
           </p>
-          <p className="min-w-0 border-l border-[#DCE4ED] px-2 text-[14px] font-semibold leading-[20px] whitespace-nowrap text-[#102747] sm:px-3">
+          <p className="min-w-0 border-l border-[#DCE4ED] px-2 text-[14px] font-semibold leading-[20px] break-words text-[#102747]">
             {formatTerm(term)}
           </p>
-          <p className="min-w-0 border-l border-[#DCE4ED] pl-2 text-[14px] font-semibold leading-[20px] text-[#102747] sm:pl-3">
-            {aprLabel ? (
-              <span className="whitespace-nowrap">{aprLabel}</span>
+          <p className="min-w-0 border-l border-[#DCE4ED] pl-2 text-[14px] font-semibold leading-[20px] break-words text-[#102747]">
+            {aprValue ? (
+              aprValue
             ) : (
-              <StatusDisclosureLink className="whitespace-nowrap text-[14px] font-semibold no-underline hover:underline">
+              <StatusDisclosureLink className="text-[14px] font-semibold no-underline hover:underline">
                 See disclosure
               </StatusDisclosureLink>
             )}
