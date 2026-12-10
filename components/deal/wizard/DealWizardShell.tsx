@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
 import { DealFailureState } from "@/components/deal/DealFailureState";
 import { FinanceConstraintMessage } from "@/components/deal/FinanceConstraintMessage";
@@ -19,6 +26,13 @@ import type { DealPageModel } from "@/types/deal";
 import { DealAbandonmentModal } from "@/components/deal/DealAbandonmentModal";
 import { cn } from "@/lib/cn";
 
+const DealFooterSlotContext = createContext<HTMLDivElement | null>(null);
+
+/** Full-width bar under the wizard. Steps portal their actions here. */
+export function useDealFooterSlot() {
+  return useContext(DealFooterSlotContext);
+}
+
 function WizardInner({
   step,
   children,
@@ -28,17 +42,19 @@ function WizardInner({
 }) {
   const { vehicle, phase, autosave } = useDealBuilder();
   const meta = DEAL_STEP_META[step];
+  const [footerSlot, setFooterSlot] = useState<HTMLDivElement | null>(null);
 
   return (
-    <>
+    <DealFooterSlotContext.Provider value={footerSlot}>
       <JourneyChrome />
-      <div className="flex min-h-[calc(100dvh-var(--oak-header-height))] flex-col bg-page-tint lg:px-6 lg:pt-6">
-        <section className="deal-wizard mx-auto flex min-w-0 w-full max-w-3xl flex-1 flex-col lg:min-h-[calc(100dvh-var(--oak-header-height)-1.5rem)]">
-          <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 sm:px-6 lg:px-0">
+      <div className="flex min-h-[calc(100dvh-var(--oak-header-height))] flex-col bg-page-tint lg:pt-6">
+        <section className="deal-wizard flex min-w-0 w-full flex-1 flex-col lg:min-h-[calc(100dvh-var(--oak-header-height)-1.5rem)]">
+          <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 sm:px-6 lg:px-6">
+          <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col">
             <header className="pt-6 pb-5 lg:pt-2">
               <DealProgress step={step} layout="row" />
-              <h1 className="mt-4 text-[1.75rem] font-semibold! leading-tight tracking-[-0.03em] text-navy sm:text-[2.15rem]">
-                {meta.title}
+              <h1 className="mt-4 text-[1.35rem] font-semibold! leading-tight tracking-[-0.02em] text-navy">
+                Build your deal
               </h1>
               <p className="mt-2 text-body-sm text-secondary">
                 {meta.supporting}
@@ -69,13 +85,15 @@ function WizardInner({
 
             <div className="flex flex-1 flex-col">{children}</div>
           </div>
+          </div>
+          <div ref={setFooterSlot} className="sticky bottom-0 z-20 w-full empty:hidden" />
         </section>
       </div>
       <DealAbandonmentModal
         vehicleHref={getVehicleUrl(vehicle.slug)}
         step={step}
       />
-    </>
+    </DealFooterSlotContext.Provider>
   );
 }
 

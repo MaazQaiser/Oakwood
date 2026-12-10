@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/Button";
 import { IconClose } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
 
 function useDialog(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -56,12 +57,16 @@ export function Modal({
   children,
   onClose,
   size = "default",
+  titleClassName,
+  headerClassName,
 }: {
   open: boolean;
   title: string;
   children: ReactNode;
   onClose: () => void;
-  size?: "default" | "wide";
+  size?: "default" | "medium" | "wide";
+  titleClassName?: string;
+  headerClassName?: string;
 }) {
   const { ref, handleClose } = useDialog(open, onClose);
 
@@ -72,7 +77,9 @@ export function Modal({
   const width =
     size === "wide"
       ? "w-[min(100%-1rem,72rem)]"
-      : "w-[min(100%-2rem,32rem)]";
+      : size === "medium"
+        ? "w-[min(100%-2rem,44rem)]"
+        : "w-[min(100%-2rem,32rem)]";
 
   return (
     <dialog
@@ -80,8 +87,13 @@ export function Modal({
       className={`oak-modal z-[var(--oak-z-modal)] ${width} rounded-xl border border-border bg-surface p-0 shadow-lg backdrop:bg-[var(--oak-overlay)]`}
       onClose={handleClose}
     >
-      <div className="flex items-start justify-between gap-4 px-5 py-4">
-        <h2 className="text-h3">{title}</h2>
+      <div
+        className={cn(
+          "flex items-start justify-between gap-4 px-5 py-4",
+          headerClassName,
+        )}
+      >
+        <h2 className={titleClassName ?? "text-h3"}>{title}</h2>
         <IconButton label="Close" onClick={onClose}>
           <IconClose />
         </IconButton>

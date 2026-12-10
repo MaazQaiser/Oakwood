@@ -22,10 +22,12 @@ export function HomeZeroPercent() {
     <Section id="zero-percent" aria-label="0% finance on every car" className="pt-6! md:pt-8!">
       <Container>
         <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(105deg,#031C40_0%,#062E56_58%,#0B3E72_100%)] px-5 py-4 text-white shadow-[0_20px_50px_rgba(3,28,64,0.18)] sm:px-7 lg:px-8 lg:py-5">
-          <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-            <div className="@container min-w-0 flex-1">
-              <h2 className="whitespace-nowrap text-[clamp(0.82rem,3.4vw,2.5rem)] font-light uppercase leading-none tracking-[-0.02em] lg:text-[clamp(1rem,5.5cqi,2.5rem)]">
-                0% finance. Every car. Your choice.
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+            <div className="@container w-full min-w-0 lg:w-auto lg:flex-1">
+              <h2 className="text-[1.45rem] font-light uppercase leading-[1.08] tracking-[-0.02em] sm:text-[1.7rem] lg:text-[clamp(1rem,5.5cqi,2.5rem)] lg:leading-none lg:whitespace-nowrap">
+                0% finance. Every car.
+                <br className="lg:hidden" />
+                Your choice.
               </h2>
               <p className="mt-2 max-w-[34rem] text-[0.9rem] leading-snug text-white/80 sm:text-[0.95rem]">
                 0% APR finance on every car in stock. Choose your next car and

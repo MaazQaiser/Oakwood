@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import { Field, Input } from "@/components/forms/FormControls";
 import { Button } from "@/components/ui/Button";
 import { useDealBuilder } from "@/components/deal/DealBuilderProvider";
@@ -11,6 +12,7 @@ import {
 import { requestDealAbandonment } from "@/components/deal/DealAbandonmentModal";
 import {
   DealCard,
+  useDealFooterSlot,
   useDealStepNavigation,
 } from "@/components/deal/wizard/DealWizardShell";
 import { getDealUrl, getVehicleUrl } from "@/config/routes";
@@ -105,6 +107,7 @@ export function DealPartExchangeStep() {
   const { dealId, draft, vehicle, applyPartExchange, clearPartExchange, navigateTo } =
     useDealBuilder();
   const { goNext } = useDealStepNavigation("part-exchange");
+  const footerSlot = useDealFooterSlot();
   const px = draft.px;
   const regId = useId();
   const milesId = useId();
@@ -317,6 +320,20 @@ export function DealPartExchangeStep() {
     goNext("budget");
   }
 
+  function resetVehicle() {
+    setRegistration("");
+    setMileage("");
+    setCondition(undefined);
+    setServiceHistory(undefined);
+    setFinanceOutstanding(undefined);
+    setSettlementText("");
+    setLender("");
+    setExtras([]);
+    setOtherNotes("");
+    setErrors({});
+    document.getElementById(regId)?.focus();
+  }
+
   function requestCallback() {
     const input = toInput();
     if (input) {
@@ -328,27 +345,6 @@ export function DealPartExchangeStep() {
   return (
     <div className="flex flex-1 flex-col">
       <DealCard className="space-y-5">
-        <div className="flex justify-end">
-          <button
-            type="button"
-            className="min-h-11 text-caption font-semibold! text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            onClick={() => {
-              setRegistration("");
-              setMileage("");
-              setCondition(undefined);
-              setServiceHistory(undefined);
-              setFinanceOutstanding(undefined);
-              setSettlementText("");
-              setLender("");
-              setExtras([]);
-              setOtherNotes("");
-              setErrors({});
-              document.getElementById(regId)?.focus();
-            }}
-          >
-            {DEAL_PX_NOT_YOUR_VEHICLE}
-          </button>
-        </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field
             htmlFor={regId}
@@ -357,7 +353,7 @@ export function DealPartExchangeStep() {
           >
             <Input
               id={regId}
-              className="font-semibold! tracking-wider uppercase"
+              className="font-semibold! tracking-wider uppercase placeholder:tracking-normal placeholder:normal-case"
               value={registration}
               autoComplete="off"
               autoCapitalize="characters"
@@ -626,36 +622,91 @@ export function DealPartExchangeStep() {
         ) : null}
       </DealCard>
 
-      <div className="sticky bottom-0 z-10 -mx-4 mt-6 bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_rgb(16_40_72/0.06)] backdrop-blur sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-[22px] lg:px-4">
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
-          <Button
-            type="button"
-            variant="tertiary"
-            className="btn-compact w-full px-4 sm:w-auto"
-            onClick={() =>
-              requestDealAbandonment(getVehicleUrl(vehicle.slug))
-            }
-          >
-            {DEAL_BACK}
-          </Button>
-          <Button
-            type="button"
-            variant="text"
-            className="min-h-11 w-full text-body font-semibold! text-primary"
-            onClick={skipToFinance}
-          >
-            Skip part exchange
-          </Button>
-          <Button
-            type="button"
-            className="btn-compact w-full"
-            disabled={formReady && (blocked || quote?.ok === false)}
-            onClick={continueToFinance}
-          >
-            <span className="truncate">{DEAL_CONTINUE}</span>
-          </Button>
-        </div>
-      </div>
+      {footerSlot
+        ? createPortal(
+            <div className="bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_rgb(16_40_72/0.06)] backdrop-blur sm:px-6">
+              <div className="flex flex-col gap-3 lg:hidden">
+                <div className="grid grid-cols-3 items-center gap-1">
+                  <Button
+                    type="button"
+                    variant="tertiary"
+                    className="btn-compact w-auto justify-self-start px-3"
+                    onClick={() =>
+                      requestDealAbandonment(getVehicleUrl(vehicle.slug))
+                    }
+                  >
+                    {DEAL_BACK}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="text"
+                    className="h-auto min-h-11 w-full min-w-0 whitespace-normal px-1 text-center text-[0.8125rem] leading-tight font-semibold! text-primary"
+                    onClick={resetVehicle}
+                  >
+                    {DEAL_PX_NOT_YOUR_VEHICLE}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="text"
+                    className="h-auto min-h-11 w-full min-w-0 whitespace-normal px-1 text-center text-[0.8125rem] leading-tight font-semibold! text-primary"
+                    onClick={skipToFinance}
+                  >
+                    Skip part exchange
+                  </Button>
+                </div>
+                <Button
+                  type="button"
+                  className="btn-compact w-full"
+                  disabled={formReady && (blocked || quote?.ok === false)}
+                  onClick={continueToFinance}
+                >
+                  {DEAL_CONTINUE}
+                </Button>
+              </div>
+              <div className="hidden items-center justify-between gap-4 lg:flex">
+                <Button
+                  type="button"
+                  variant="tertiary"
+                  className="btn-compact w-auto shrink-0 px-4"
+                  onClick={() =>
+                    requestDealAbandonment(getVehicleUrl(vehicle.slug))
+                  }
+                >
+                  {DEAL_BACK}
+                </Button>
+                <div className="flex items-center">
+                  <Button
+                    type="button"
+                    variant="text"
+                    className="min-h-11 w-auto shrink-0 px-3 text-body font-semibold! text-primary"
+                    onClick={resetVehicle}
+                  >
+                    {DEAL_PX_NOT_YOUR_VEHICLE}
+                  </Button>
+                  <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+                  <Button
+                    type="button"
+                    variant="text"
+                    className="min-h-11 w-auto shrink-0 px-3 text-body font-semibold! text-primary"
+                    onClick={skipToFinance}
+                  >
+                    Skip part exchange
+                  </Button>
+                  <span className="mx-3 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+                  <Button
+                    type="button"
+                    className="btn-compact w-auto shrink-0"
+                    disabled={formReady && (blocked || quote?.ok === false)}
+                    onClick={continueToFinance}
+                  >
+                    {DEAL_CONTINUE}
+                  </Button>
+                </div>
+              </div>
+            </div>,
+            footerSlot,
+          )
+        : null}
     </div>
   );
 }

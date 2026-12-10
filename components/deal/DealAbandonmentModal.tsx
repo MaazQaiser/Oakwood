@@ -228,37 +228,49 @@ export function DealAbandonmentModal({
       />
       <DealAbandonmentBridge requestLeave={requestLeave} />
 
-      <Modal open={saveOpen} title={DEAL_SAVE_PROGRESS_TITLE} onClose={stay}>
-        <div className="space-y-4">
+      <Modal
+        open={saveOpen}
+        title={DEAL_SAVE_PROGRESS_TITLE}
+        onClose={stay}
+        size="medium"
+        titleClassName="text-[1.25rem] leading-tight font-semibold tracking-[-0.02em]"
+        headerClassName="items-center py-3"
+      >
+        <div className="space-y-3">
           <p className="text-body-sm text-muted">{DEAL_SAVE_PROGRESS_BODY}</p>
-          {showSave ? (
-            <SaveDeal defaultOpen compact />
-          ) : (
-            <Button
-              type="button"
-              className="w-full"
-              onClick={() => setShowSave(true)}
-            >
-              {DEAL_ABANDON_SAVE}
-            </Button>
-          )}
-          <div className="flex flex-col gap-2 sm:flex-row-reverse">
-            <Button
-              type="button"
-              variant="secondary"
-              className="w-full sm:w-auto"
-              onClick={stay}
-            >
-              {DEAL_ABANDON_STAY}
-            </Button>
+          {showSave ? <SaveDeal defaultOpen compact /> : null}
+          <div className="flex items-center justify-between gap-3">
             <Button
               type="button"
               variant="text"
-              className="w-full sm:w-auto"
+              size="sm"
+              className="h-11 w-auto shrink-0 px-1 text-[0.8125rem]"
+              style={{ height: 44, minHeight: 44 }}
               onClick={leave}
             >
               {DEAL_ABANDON_LEAVE}
             </Button>
+            <div className="flex shrink-0 items-center justify-end gap-2 [&>button]:h-11! [&>button]:min-h-11!">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="w-auto shrink-0 px-3.5 text-[0.8125rem]"
+                style={{ height: 44, minHeight: 44 }}
+                onClick={stay}
+              >
+                {DEAL_ABANDON_STAY}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                className="w-auto shrink-0 px-3.5 text-[0.8125rem]"
+                style={{ height: 44, minHeight: 44 }}
+                onClick={() => setShowSave(true)}
+              >
+                {DEAL_ABANDON_SAVE}
+              </Button>
+            </div>
           </div>
         </div>
       </Modal>
